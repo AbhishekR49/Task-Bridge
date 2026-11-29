@@ -147,7 +147,6 @@ function ExploreTasks() {
     }
 
     if (!isAuthenticated || user?.role !== "applicant") {
-      setSavedTaskIds(new Set());
       return () => {
         isMounted = false;
       };
