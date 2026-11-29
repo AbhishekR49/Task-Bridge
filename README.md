@@ -24,6 +24,7 @@ TaskBridge helps companies, startups, and project posters publish engineering ta
 - Public task exploration with server-side search, status/category/difficulty filters, sorting, and pagination
 - Structured challenge briefs with category, difficulty, required skills, and optional application deadlines
 - Applicants can save and remove challenges from a personal shortlist
+- In-app notifications for new applications, decisions, and completed challenges
 - Task status management: Open, In Progress, Completed, and Closed
 - Poster dashboard for managing published tasks
 
@@ -166,6 +167,9 @@ The frontend should now be available at `http://localhost:5173`.
 | GET | `/api/saved-tasks` | Get applicant's saved tasks |
 | POST | `/api/saved-tasks/:taskId` | Save a task |
 | DELETE | `/api/saved-tasks/:taskId` | Remove a saved task |
+| GET | `/api/notifications` | Get recent notifications and unread count |
+| PATCH | `/api/notifications/:notificationId/read` | Mark one notification as read |
+| PATCH | `/api/notifications/read-all` | Mark all notifications as read |
 | GET | `/api/dashboard/applicant` | Applicant dashboard data |
 | GET | `/api/dashboard/poster` | Poster dashboard data |
 
