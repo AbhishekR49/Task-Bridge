@@ -12,7 +12,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 
-import { useAuth } from "../context/AuthContext";
+import { useAuth } from "../context/authContext";
 
 function Login() {
   const [showPassword, setShowPassword] = useState(false);
