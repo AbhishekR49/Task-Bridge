@@ -7,6 +7,7 @@ const authRoutes = require('./routes/auth.route')
 const taskRoutes = require('./routes/task.route')
 const applicationRoutes = require('./routes/application.route');
 const dashboardRoutes = require('./routes/dashboard.route');
+const savedTaskRoutes = require('./routes/savedTask.route');
 
 const app = express();
 
@@ -55,5 +56,7 @@ app.use('/api/tasks', taskRoutes);
 app.use('/api/application', applicationRoutes);
 
 app.use('/api/dashboard', dashboardRoutes);
+
+app.use('/api/saved-tasks', savedTaskRoutes);
 
 module.exports = app;
