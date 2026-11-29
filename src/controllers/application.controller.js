@@ -149,7 +149,7 @@ const getTaskApplications = async(req, res, next)=>{
     }
 
    //find Task and select only Task id and poster_id
-    const task = await Task.findById(taskId).select(" _id posterId");
+    const task = await Task.findById(taskId).select("_id posterId title paymentAmount currency status category difficulty requiredSkills deadline").lean();
     if(!task){
       return res.status(404).json({
         success:false,
@@ -175,6 +175,7 @@ const getTaskApplications = async(req, res, next)=>{
   return res.status(200).json({
     success:true,
     count:applications.length,
+    task,
     applications
   });
 
