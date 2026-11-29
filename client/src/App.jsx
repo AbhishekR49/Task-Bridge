@@ -46,6 +46,7 @@ function App() {
                  element={<PosterDashboard />}
               />
               <Route path="/tasks/create" element={<CreateTask />} />
+              <Route path="/tasks/:id/edit" element={<CreateTask />} />
 
               <Route path="/my-tasks" element={<MyTasks />} />
 
