@@ -33,6 +33,9 @@ jobs:
           node --check server.js
           find src -type f -name '*.js' -print0 | xargs -0 -n1 node --check
 
+      - name: Run backend validation tests
+        run: npm test
+
       - name: Install frontend dependencies
         working-directory: client
         run: npm ci
