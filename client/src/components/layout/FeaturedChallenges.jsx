@@ -37,7 +37,11 @@ function FeaturedChallenges() {
   }, []);
 
   useEffect(() => {
-    fetchTasks();
+    const timeoutId = window.setTimeout(() => {
+      fetchTasks();
+    }, 0);
+
+    return () => window.clearTimeout(timeoutId);
   }, [fetchTasks]);
 
   return (
