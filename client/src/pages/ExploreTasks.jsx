@@ -4,6 +4,8 @@ import { Link } from "react-router-dom";
 import {
   ArrowRight,
   ArrowUpRight,
+  Bookmark,
+  BookmarkCheck,
   BriefcaseBusiness,
   CalendarDays,
   ChevronLeft,
@@ -16,7 +18,13 @@ import {
   Sparkles,
 } from "lucide-react";
 
-import { getTasks } from "../services/authService";
+import {
+  getTasks,
+  getSavedTasks,
+  saveTask,
+  removeSavedTask,
+} from "../services/authService";
+import { useAuth } from "../context/AuthContext";
 
 const FILTERS = [
   { label: "Open challenges", value: "open" },
@@ -61,7 +69,11 @@ const formatStatus = (status) =>
   status?.replace("_", " ") || "Unknown";
 
 function ExploreTasks() {
+  const { user, isAuthenticated, isLoading: isAuthLoading } = useAuth();
   const [tasks, setTasks] = useState([]);
+  const [savedTaskIds, setSavedTaskIds] = useState(() => new Set());
+  const [savingTaskId, setSavingTaskId] = useState(null);
+  const [saveError, setSaveError] = useState("");
   const [pagination, setPagination] = useState({
     page: 1,
     limit: 6,
@@ -124,6 +136,69 @@ function ExploreTasks() {
   useEffect(() => {
     fetchTasks();
   }, [fetchTasks]);
+
+  useEffect(() => {
+    let isMounted = true;
+
+    if (isAuthLoading) {
+      return () => {
+        isMounted = false;
+      };
+    }
+
+    if (!isAuthenticated || user?.role !== "applicant") {
+      setSavedTaskIds(new Set());
+      return () => {
+        isMounted = false;
+      };
+    }
+
+    getSavedTasks()
+      .then((response) => {
+        if (isMounted) {
+          setSavedTaskIds(
+            new Set((response.savedTasks || []).map((task) => task._id))
+          );
+        }
+      })
+      .catch(() => {
+        if (isMounted) {
+          setSaveError("Saved tasks could not be loaded. Refresh the page to try again.");
+        }
+      });
+
+    return () => {
+      isMounted = false;
+    };
+  }, [isAuthLoading, isAuthenticated, user?.role]);
+
+  const handleToggleSaved = async (taskId) => {
+    const isSaved = savedTaskIds.has(taskId);
+
+    try {
+      setSavingTaskId(taskId);
+      setSaveError("");
+
+      if (isSaved) {
+        await removeSavedTask(taskId);
+        setSavedTaskIds((current) => {
+          const next = new Set(current);
+          next.delete(taskId);
+          return next;
+        });
+      } else {
+        await saveTask(taskId);
+        setSavedTaskIds((current) => new Set(current).add(taskId));
+      }
+    } catch (requestError) {
+      setSaveError(
+        requestError.response?.data?.message ||
+          "We couldn't update your saved tasks. Please try again."
+      );
+    } finally {
+      setSavingTaskId(null);
+    }
+  };
 
   const filteredTasks = tasks;
 
@@ -341,6 +416,15 @@ function ExploreTasks() {
           </p>
         </div>
 
+        {saveError && (
+          <div
+            role="alert"
+            className="mt-5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800"
+          >
+            {saveError}
+          </div>
+        )}
+
         {/* Results */}
         <div className="mt-9">
           {isLoading ? (
@@ -429,6 +513,27 @@ function ExploreTasks() {
                       <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-700 transition group-hover:bg-blue-100">
                         <Code2 size={21} />
                       </div>
+
+                      {isAuthenticated && user?.role === "applicant" && (
+                        <button
+                          type="button"
+                          onClick={() => handleToggleSaved(task._id)}
+                          disabled={savingTaskId === task._id}
+                          aria-label={savedTaskIds.has(task._id) ? "Remove saved task" : "Save task"}
+                          title={savedTaskIds.has(task._id) ? "Remove from saved tasks" : "Save task"}
+                          className={
+                            savedTaskIds.has(task._id)
+                              ? "inline-flex h-9 w-9 items-center justify-center rounded-full border border-blue-200 bg-blue-50 text-blue-700 disabled:opacity-50"
+                              : "inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-500 transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700 disabled:opacity-50"
+                          }
+                        >
+                          {savedTaskIds.has(task._id) ? (
+                            <BookmarkCheck size={17} />
+                          ) : (
+                            <Bookmark size={17} />
+                          )}
+                        </button>
+                      )}
 
                       <span
                         className={`rounded-full border px-3 py-1.5 text-xs font-semibold capitalize ${
