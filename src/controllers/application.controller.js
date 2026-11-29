@@ -436,9 +436,10 @@ const getMyApplications = async (req, res, next) => {
     const applications = await Application.find({
       applicantId: req.user.id,
     })
+      .select("taskId applicantId message status createdAt")
       .populate({
         path: "taskId",
-        select: "title paymentAmount currency status posterId",
+        select: "title paymentAmount currency status posterId category difficulty requiredSkills deadline createdAt",
         populate: {
           path: "posterId",
           select: "name",
