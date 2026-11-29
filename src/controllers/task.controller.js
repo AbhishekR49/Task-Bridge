@@ -35,6 +35,9 @@ const createTask = async(req, res, next)=>{
 }
 
       
+const escapeRegex = (value) =>
+  value.replace(/[.*+?^${}()|[\]\\]/g, "\\const getTasks = async (req, res, next) => {");
+
 const getTasks = async (req, res, next) => {
   try {
     const page = req.query.page === undefined
@@ -67,11 +70,34 @@ const getTasks = async (req, res, next) => {
     ];
 
     const status = req.query.status;
+    const query = typeof req.query.q === "string" ? req.query.q.trim() : "";
+    const sortKey = req.query.sort || "newest";
 
     if (status && !allowedStatuses.includes(status)) {
       return res.status(400).json({
         success: false,
         message: 'Invalid task status',
+      });
+    }
+
+    if (query.length > 80) {
+      return res.status(400).json({
+        success: false,
+        message: "Search query must be 80 characters or fewer",
+      });
+    }
+
+    const sortOptions = {
+      newest: { createdAt: -1 },
+      oldest: { createdAt: 1 },
+      reward_low: { paymentAmount: 1, createdAt: -1 },
+      reward_high: { paymentAmount: -1, createdAt: -1 },
+    };
+
+    if (!Object.prototype.hasOwnProperty.call(sortOptions, sortKey)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid sort option",
       });
     }
 
@@ -81,11 +107,16 @@ const getTasks = async (req, res, next) => {
       filter.status = status;
     }
 
+    if (query) {
+      const safeQuery = new RegExp(escapeRegex(query), "i");
+      filter.$or = [{ title: safeQuery }, { description: safeQuery }];
+    }
+
     const skip = (page - 1) * limit;
 
     const [tasks, total] = await Promise.all([
       Task.find(filter)
-        .sort({ createdAt: -1 })
+        .sort(sortOptions[sortKey])
         .skip(skip)
         .limit(limit)
         .populate('posterId', 'name')
@@ -167,7 +198,7 @@ const updateTask = async(req, res, next)=>{
       });
     }
 
-    const task = await Task.findByIdAndUpdate(
+    const task = await Task.findOneAndUpdate(
       {
         _id:id,
         posterId:req.user.id,
@@ -181,18 +212,25 @@ const updateTask = async(req, res, next)=>{
     );
 
     if(!task){
-      
-      const existingTask = await Task.exists({_id:id});
+      const existingTask = await Task.findById(id).select("posterId status");
+
       if(!existingTask){
         return res.status(404).json({
           success:false,
-          message:"Task does not exists"
+          message:"Task not found"
         });
       }
 
-      return res.status(403).json({
+      if(existingTask.posterId.toString() !== req.user.id){
+        return res.status(403).json({
+          success:false,
+          message:"You are not authorized to update this task"
+        });
+      }
+
+      return res.status(409).json({
         success:false,
-        message:"Task not found, not owned by you, or no longer editable"
+        message:"Only open tasks can be updated"
       });
     }
 
