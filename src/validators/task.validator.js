@@ -5,6 +5,10 @@ const {
 } = require("../constants/task.constants");
 
 const taskSkillSchema = z.string().trim().min(1).max(30);
+const futureDeadlineSchema = z.coerce.date().refine(
+  (date) => date.getTime() > Date.now(),
+  { message: "Deadline must be in the future" }
+);
 
 const createTaskSchema = z.object({
   title: z.string().trim().min(5).max(120),
@@ -14,7 +18,7 @@ const createTaskSchema = z.object({
   category: z.enum(TASK_CATEGORIES).default("Web Development"),
   difficulty: z.enum(TASK_DIFFICULTIES).default("Intermediate"),
   requiredSkills: z.array(taskSkillSchema).max(10).default([]),
-  deadline: z.coerce.date().optional(),
+  deadline: futureDeadlineSchema.optional(),
 });
 
 const updateTaskSchema = z.object({
@@ -25,7 +29,7 @@ const updateTaskSchema = z.object({
   category: z.enum(TASK_CATEGORIES).optional(),
   difficulty: z.enum(TASK_DIFFICULTIES).optional(),
   requiredSkills: z.array(taskSkillSchema).max(10).optional(),
-  deadline: z.coerce.date().nullable().optional(),
+  deadline: futureDeadlineSchema.nullable().optional(),
 }).strict().refine(
   (data) => Object.keys(data).length > 0,
   { message: "Provide at least one field to update" }
