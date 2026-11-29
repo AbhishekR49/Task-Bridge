@@ -473,10 +473,17 @@ const getMyTasks = async (req, res, next) => {
       .sort({ createdAt: -1 })
       .lean();
 
+    const tasksWithDeadlineState = tasks.map((task) => ({
+      ...task,
+      isDeadlinePassed: Boolean(
+        task.deadline && new Date(task.deadline).getTime() < Date.now()
+      ),
+    }));
+
     return res.status(200).json({
       success: true,
       message: "Your tasks fetched successfully",
-      tasks,
+      tasks: tasksWithDeadlineState,
     });
   } catch (error) {
     next(error);
