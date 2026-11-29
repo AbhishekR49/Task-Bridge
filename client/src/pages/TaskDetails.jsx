@@ -95,6 +95,43 @@ function TaskDetails() {
     };
   }, [id]);
 
+  useEffect(() => {
+    if (isAuthLoading) return undefined;
+
+    if (!isAuthenticated || user?.role !== "applicant") {
+      setExistingApplication(null);
+      setIsCheckingApplication(false);
+      return undefined;
+    }
+
+    let isMounted = true;
+    const timeoutId = window.setTimeout(async () => {
+      try {
+        setIsCheckingApplication(true);
+        setApplicationStatusError("");
+        const response = await getMyApplications();
+        const application = (response.applications || []).find((item) => {
+          const appliedTaskId = item.taskId?._id || item.taskId;
+          return String(appliedTaskId) === String(id);
+        });
+        if (isMounted) setExistingApplication(application || null);
+      } catch (requestError) {
+        if (isMounted) {
+          setApplicationStatusError(
+            requestError.response?.data?.message ||
+              "Unable to verify whether you have already applied."
+          );
+        }
+      } finally {
+        if (isMounted) setIsCheckingApplication(false);
+      }
+    }, 0);
+
+    return () => {
+      isMounted = false;
+      window.clearTimeout(timeoutId);
+    };
+  }, [id, isAuthLoading, isAuthenticated, user?.role]);
   const handleApplicationSubmit = async (event) => {
     event.preventDefault();
 
@@ -124,6 +161,7 @@ function TaskDetails() {
       setApplicationSuccess(
         response.message || "Your application was submitted successfully."
       );
+      setExistingApplication(response.application || { status: "pending" });
 
       setMessage("");
       setResume(null);
