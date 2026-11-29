@@ -73,7 +73,7 @@ const getSavedTasks = async (req, res, next) => {
       .sort({ createdAt: -1 })
       .populate({
         path: "taskId",
-        select: "title description paymentAmount currency status posterId createdAt",
+        select: "title description paymentAmount currency status posterId createdAt category difficulty requiredSkills deadline",
         populate: {
           path: "posterId",
           select: "name",
