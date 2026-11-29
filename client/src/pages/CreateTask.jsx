@@ -4,12 +4,20 @@ import { useNavigate, Link } from "react-router-dom";
 import { ArrowLeft, IndianRupee, LoaderCircle } from "lucide-react";
 
 import { createTask } from "../services/authService";
+import { TASK_CATEGORIES, TASK_DIFFICULTIES, MAX_TASK_SKILLS } from "../constants/taskOptions";
 
 const initialFormData = {
   title: "",
   description: "",
   paymentAmount: "",
+  category: "Web Development",
+  difficulty: "Intermediate",
+  requiredSkills: "",
+  deadline: "",
 };
+
+const toDateInputValue = (date) =>
+  `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
 
 function CreateTask() {
   const navigate = useNavigate();
@@ -19,6 +27,9 @@ function CreateTask() {
   const [error, setError] = useState("");
 
   const descriptionLength = formData.description.trim().length;
+  const minimumDeadline = new Date();
+  minimumDeadline.setDate(minimumDeadline.getDate() + 1);
+  const minimumDeadlineValue = toDateInputValue(minimumDeadline);
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -38,6 +49,15 @@ function CreateTask() {
     const title = formData.title.trim();
     const description = formData.description.trim();
     const paymentAmount = Number(formData.paymentAmount);
+    const requiredSkills = [
+      ...new Set(
+        formData.requiredSkills
+          .split(",")
+          .map((skill) => skill.trim())
+          .filter(Boolean)
+          .map((skill) => skill.slice(0, 30))
+      ),
+    ];
 
     // Frontend validation matching the backend Zod schema
     if (title.length < 5 || title.length > 120) {
@@ -55,6 +75,25 @@ function CreateTask() {
       return;
     }
 
+    if (requiredSkills.length > MAX_TASK_SKILLS) {
+      setError(`Add no more than ${MAX_TASK_SKILLS} required skills.`);
+      return;
+    }
+
+    if (formData.requiredSkills.split(",").some((skill) => skill.trim().length > 30)) {
+      setError("Each required skill must be 30 characters or fewer.");
+      return;
+    }
+
+    let deadline;
+    if (formData.deadline) {
+      deadline = new Date(`${formData.deadline}T23:59:59`);
+      if (Number.isNaN(deadline.getTime()) || formData.deadline < minimumDeadlineValue) {
+        setError("Choose a deadline at least one day in the future.");
+        return;
+      }
+    }
+
     try {
       setIsSubmitting(true);
 
@@ -63,6 +102,10 @@ function CreateTask() {
         description,
         paymentAmount,
         currency: "INR",
+        category: formData.category,
+        difficulty: formData.difficulty,
+        requiredSkills,
+        ...(deadline ? { deadline } : {}),
       };
 
       await createTask(taskData);
@@ -177,6 +220,82 @@ function CreateTask() {
                 {descriptionLength}/5000
               </span>
             </div>
+          </div>
+
+          {/* Challenge classification */}
+          <div className="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label htmlFor="category" className="mb-2 block text-sm font-semibold text-heading">
+                Category
+              </label>
+              <select
+                id="category"
+                name="category"
+                value={formData.category}
+                onChange={handleChange}
+                className="w-full rounded-lg border border-border bg-white px-4 py-3 text-sm text-heading outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/10"
+              >
+                {TASK_CATEGORIES.map((category) => (
+                  <option key={category} value={category}>{category}</option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label htmlFor="difficulty" className="mb-2 block text-sm font-semibold text-heading">
+                Difficulty level
+              </label>
+              <select
+                id="difficulty"
+                name="difficulty"
+                value={formData.difficulty}
+                onChange={handleChange}
+                className="w-full rounded-lg border border-border bg-white px-4 py-3 text-sm text-heading outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/10"
+              >
+                {TASK_DIFFICULTIES.map((difficulty) => (
+                  <option key={difficulty} value={difficulty}>{difficulty}</option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          {/* Required skills */}
+          <div>
+            <label htmlFor="requiredSkills" className="mb-2 block text-sm font-semibold text-heading">
+              Required skills <span className="font-normal text-muted">(optional)</span>
+            </label>
+            <input
+              id="requiredSkills"
+              name="requiredSkills"
+              type="text"
+              value={formData.requiredSkills}
+              onChange={handleChange}
+              maxLength={MAX_TASK_SKILLS * 31}
+              placeholder="React, Node.js, MongoDB, REST APIs"
+              className="w-full rounded-lg border border-border bg-white px-4 py-3 text-sm text-heading outline-none transition placeholder:text-slate-400 focus:border-brand focus:ring-2 focus:ring-brand/10"
+            />
+            <p className="mt-1.5 text-xs text-muted">
+              Separate skills with commas. Add up to {MAX_TASK_SKILLS} skills; each can be up to 30 characters.
+            </p>
+          </div>
+
+          {/* Optional deadline */}
+          <div>
+            <label htmlFor="deadline" className="mb-2 block text-sm font-semibold text-heading">
+              Application deadline <span className="font-normal text-muted">(optional)</span>
+            </label>
+            <input
+              id="deadline"
+              name="deadline"
+              type="date"
+              min={minimumDeadlineValue}
+              value={formData.deadline}
+              onChange={handleChange}
+              className="w-full rounded-lg border border-border bg-white px-4 py-3 text-sm text-heading outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/10 sm:max-w-xs"
+            />
+            <p className="mt-1.5 text-xs text-muted">
+              Leave blank if the challenge has no fixed deadline.
+            </p>
           </div>
 
           {/* Payment */}
