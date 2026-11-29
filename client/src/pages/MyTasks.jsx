@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import {
   ArrowLeft,
   Plus,
+  Pencil,
   BriefcaseBusiness,
   IndianRupee,
   CalendarDays,
@@ -283,6 +284,16 @@ function MyTasks() {
     <Users size={16} />
     View Applicants
   </Link>
+
+  {task.status === "open" && (
+    <Link
+      to={`/tasks/${task._id}/edit`}
+      className="inline-flex items-center gap-2 rounded-lg border border-border bg-white px-4 py-2.5 text-sm font-semibold text-heading transition hover:border-blue-200 hover:bg-blue-50"
+    >
+      <Pencil size={15} />
+      Edit Task
+    </Link>
+  )}
 
   {task.status === "open" && (
     <button
