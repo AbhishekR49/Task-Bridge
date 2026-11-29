@@ -1,5 +1,5 @@
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
@@ -23,6 +23,13 @@ const FILTERS = [
   { label: "In progress", value: "in_progress" },
   { label: "Completed", value: "completed" },
   { label: "All challenges", value: "all" },
+];
+
+const SORT_OPTIONS = [
+  { label: "Newest first", value: "newest" },
+  { label: "Oldest first", value: "oldest" },
+  { label: "Reward: low to high", value: "reward_low" },
+  { label: "Reward: high to low", value: "reward_high" },
 ];
 
 const formatAmount = (amount, currency) => {
@@ -64,6 +71,8 @@ function ExploreTasks() {
 
   const [activeFilter, setActiveFilter] = useState("open");
   const [searchTerm, setSearchTerm] = useState("");
+  const [debouncedSearch, setDebouncedSearch] = useState("");
+  const [sortOption, setSortOption] = useState("newest");
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
 
@@ -75,6 +84,8 @@ function ExploreTasks() {
       const params = {
         page: pagination.page,
         limit: pagination.limit,
+        q: debouncedSearch || undefined,
+        sort: sortOption,
       };
 
       if (activeFilter !== "all") {
@@ -99,29 +110,22 @@ function ExploreTasks() {
     } finally {
       setIsLoading(false);
     }
-  }, [activeFilter, pagination.page, pagination.limit]);
+  }, [activeFilter, debouncedSearch, pagination.page, pagination.limit, sortOption]);
+
+  useEffect(() => {
+    const timeoutId = window.setTimeout(() => {
+      setDebouncedSearch(searchTerm.trim());
+      setPagination((previous) => ({ ...previous, page: 1 }));
+    }, 300);
+
+    return () => window.clearTimeout(timeoutId);
+  }, [searchTerm]);
 
   useEffect(() => {
     fetchTasks();
   }, [fetchTasks]);
 
-  const filteredTasks = useMemo(() => {
-    const query = searchTerm.trim().toLowerCase();
-
-    if (!query) return tasks;
-
-    return tasks.filter((task) => {
-      const title = task.title?.toLowerCase() || "";
-      const description = task.description?.toLowerCase() || "";
-      const poster = task.posterId?.name?.toLowerCase() || "";
-
-      return (
-        title.includes(query) ||
-        description.includes(query) ||
-        poster.includes(query)
-      );
-    });
-  }, [tasks, searchTerm]);
+  const filteredTasks = tasks;
 
   const handleFilterChange = (value) => {
     setActiveFilter(value);
@@ -295,24 +299,45 @@ function ExploreTasks() {
               })}
             </div>
 
-            <div className="relative w-full lg:max-w-sm">
-              <Search
-                size={18}
-                className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
-              />
+            <div className="flex w-full flex-col gap-3 sm:flex-row lg:max-w-xl">
+              <label className="relative min-w-0 flex-1">
+                <span className="sr-only">Search all challenges</span>
+                <Search
+                  size={18}
+                  className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
+                />
+                <input
+                  type="search"
+                  value={searchTerm}
+                  onChange={(event) => setSearchTerm(event.target.value)}
+                  placeholder="Search all challenges..."
+                  maxLength={80}
+                  className="w-full rounded-xl border border-slate-200 bg-[#F8FAFD] py-3 pl-11 pr-4 text-sm text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-blue-400 focus:ring-4 focus:ring-blue-50"
+                />
+              </label>
 
-              <input
-                type="search"
-                value={searchTerm}
-                onChange={(event) => setSearchTerm(event.target.value)}
-                placeholder="Search these results..."
-                className="w-full rounded-xl border border-slate-200 bg-[#F8FAFD] py-3 pl-11 pr-4 text-sm text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-blue-400 focus:ring-4 focus:ring-blue-50"
-              />
+              <label className="sm:w-52">
+                <span className="sr-only">Sort challenges</span>
+                <select
+                  value={sortOption}
+                  onChange={(event) => {
+                    setSortOption(event.target.value);
+                    setPagination((previous) => ({ ...previous, page: 1 }));
+                  }}
+                  className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-medium text-slate-700 outline-none transition focus:border-blue-400 focus:ring-4 focus:ring-blue-50"
+                >
+                  {SORT_OPTIONS.map((option) => (
+                    <option key={option.value} value={option.value}>
+                      {option.label}
+                    </option>
+                  ))}
+                </select>
+              </label>
             </div>
           </div>
 
           <p className="mt-3 text-xs text-slate-400">
-            Search filters the challenges on the current page.
+            Search matches task titles and descriptions across all pages.
           </p>
         </div>
 
