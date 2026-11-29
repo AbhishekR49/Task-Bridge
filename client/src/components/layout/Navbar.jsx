@@ -16,7 +16,7 @@ function Navbar() {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8">
 
         {/* Logo */}
-        <Link to="/" className="flex items-center gap-2.5">
+        <Link to="/tasks" className="flex items-center gap-2.5">
           <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-brand to-green text-white">
             <BriefcaseBusiness size={19} />
           </div>
