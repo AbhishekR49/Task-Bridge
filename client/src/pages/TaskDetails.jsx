@@ -66,7 +66,10 @@ function TaskDetails() {
         const response = await getTaskById(id);
 
         if (isMounted) {
-          setTask(response.task);
+          setTask({
+            ...response.task,
+            isDeadlinePassed: response.isDeadlinePassed,
+          });
         }
       } catch (error) {
         if (isMounted) {
@@ -176,9 +179,7 @@ function TaskDetails() {
     );
   }
 
-  const deadlinePassed = Boolean(
-    task.deadline && new Date(task.deadline).getTime() < Date.now()
-  );
+  const deadlinePassed = Boolean(task.isDeadlinePassed);
   const isOpen = task.status === "open" && !deadlinePassed;
   const isApplicant = user?.role === "applicant";
 
