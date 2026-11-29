@@ -46,7 +46,7 @@ function CreateTask() {
           category: task.category || "Web Development",
           difficulty: task.difficulty || "Intermediate",
           requiredSkills: (task.requiredSkills || []).join(", "),
-          deadline: task.deadline
+          deadline: task.deadline && !response.isDeadlinePassed
             ? toDateInputValue(new Date(task.deadline))
             : "",
         });
