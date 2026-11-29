@@ -122,28 +122,67 @@ const getTasks = async (req, res, next) => {
       });
     }
 
-    const filter = {};
+    const conditions = [];
 
     if (status) {
-      filter.status = status;
+      conditions.push({ status });
     }
 
+    // Legacy tasks created before metadata was introduced use these defaults.
     if (category) {
-      filter.category = category;
+      conditions.push(
+        category === "Web Development"
+          ? {
+              $or: [
+                { category: "Web Development" },
+                { category: { $exists: false } },
+                { category: null },
+              ],
+            }
+          : { category }
+      );
     }
 
     if (difficulty) {
-      filter.difficulty = difficulty;
+      conditions.push(
+        difficulty === "Intermediate"
+          ? {
+              $or: [
+                { difficulty: "Intermediate" },
+                { difficulty: { $exists: false } },
+                { difficulty: null },
+              ],
+            }
+          : { difficulty }
+      );
+    }
+
+    if (status === "open") {
+      const now = new Date();
+      conditions.push({
+        $or: [
+          { deadline: { $exists: false } },
+          { deadline: null },
+          { deadline: { $gt: now } },
+        ],
+      });
     }
 
     if (query) {
       const safeQuery = new RegExp(escapeRegex(query), "i");
-      filter.$or = [
-        { title: safeQuery },
-        { description: safeQuery },
-        { requiredSkills: safeQuery },
-      ];
+      conditions.push({
+        $or: [
+          { title: safeQuery },
+          { description: safeQuery },
+          { requiredSkills: safeQuery },
+        ],
+      });
     }
+
+    const filter =
+      conditions.length > 1
+        ? { $and: conditions }
+        : conditions[0] || {};
 
     const skip = (page - 1) * limit;
 
