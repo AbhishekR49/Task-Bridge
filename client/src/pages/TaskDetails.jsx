@@ -99,8 +99,6 @@ function TaskDetails() {
     if (isAuthLoading) return undefined;
 
     if (!isAuthenticated || user?.role !== "applicant") {
-      setExistingApplication(null);
-      setIsCheckingApplication(false);
       return undefined;
     }
 
