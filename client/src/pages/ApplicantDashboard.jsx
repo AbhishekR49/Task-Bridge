@@ -144,7 +144,7 @@ const [applicationsError, setApplicationsError] = useState("");
         </div>
 
         <Link
-          to="/"
+          to="/tasks"
           className="inline-flex items-center gap-2 self-start rounded-lg bg-brand px-5 py-3 text-sm font-semibold text-white transition hover:bg-brand-hover"
         >
           Explore Tasks
