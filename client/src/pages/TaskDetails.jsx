@@ -20,7 +20,7 @@ import {
 } from "lucide-react";
 
 import { getTaskById, applyToTask } from "../services/authService";
-import { useAuth } from "../context/AuthContext";
+import { useAuth } from "../context/authContext";
 
 const formatAmount = (amount, currency) => {
   const value = Number(amount).toLocaleString("en-IN");
