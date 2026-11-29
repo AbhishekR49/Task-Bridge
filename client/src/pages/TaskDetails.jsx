@@ -159,7 +159,6 @@ function TaskDetails() {
       setApplicationSuccess(
         response.message || "Your application was submitted successfully."
       );
-      setExistingApplication(response.application || { status: "pending" });
 
       setMessage("");
       setResume(null);
