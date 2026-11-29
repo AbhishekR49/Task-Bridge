@@ -8,6 +8,7 @@ const taskRoutes = require('./routes/task.route')
 const applicationRoutes = require('./routes/application.route');
 const dashboardRoutes = require('./routes/dashboard.route');
 const savedTaskRoutes = require('./routes/savedTask.route');
+const { notFoundHandler, errorHandler } = require('./middlewares/error.middleware');
 
 const app = express();
 
@@ -58,5 +59,8 @@ app.use('/api/application', applicationRoutes);
 app.use('/api/dashboard', dashboardRoutes);
 
 app.use('/api/saved-tasks', savedTaskRoutes);
+
+app.use(notFoundHandler);
+app.use(errorHandler);
 
 module.exports = app;
