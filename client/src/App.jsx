@@ -13,6 +13,7 @@ import MyTasks from "./pages/MyTasks";
 import ExploreTasks from "./pages/ExploreTasks";
 import TaskDetails from "./pages/TaskDetails";
 import TaskApplications from "./pages/TaskApplications";
+import SavedTasks from "./pages/SavedTasks";
 
 function App() {
   return (
@@ -34,6 +35,7 @@ function App() {
              path="/applicant/dashboard"
              element={<ApplicantDashboard />}
            />
+           <Route path="/saved-tasks" element={<SavedTasks />} />
           </Route>
 
           <Route element={<RoleBasedRoute allowedRole="poster" />}>
