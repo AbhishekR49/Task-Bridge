@@ -62,6 +62,12 @@ function Navbar() {
             </NavLink>
           )}
 
+          {isAuthenticated && user?.role === "applicant" && (
+            <NavLink to="/saved-tasks" className={linkClass}>
+              Saved tasks
+            </NavLink>
+          )}
+
           {isAuthenticated && user?.role === "poster" && (
             <NavLink to="/my-tasks" className={linkClass}>
               My tasks
@@ -155,6 +161,12 @@ function Navbar() {
                   <LayoutDashboard size={16} />
                   Dashboard
                 </span>
+              </NavLink>
+            )}
+
+            {isAuthenticated && user?.role === "applicant" && (
+              <NavLink to="/saved-tasks" onClick={closeMobileMenu} className={linkClass}>
+                Saved tasks
               </NavLink>
             )}
 
