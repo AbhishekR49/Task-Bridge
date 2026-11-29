@@ -21,7 +21,8 @@ TaskBridge helps companies, startups, and project posters publish engineering ta
 
 ### Task Management
 - Posters can create, update, and manage engineering tasks
-- Public task exploration with server-side search, status filters, sorting, and pagination
+- Public task exploration with server-side search, status/category/difficulty filters, sorting, and pagination
+- Structured challenge briefs with category, difficulty, required skills, and optional application deadlines
 - Applicants can save and remove challenges from a personal shortlist
 - Task status management: Open, In Progress, Completed, and Closed
 - Poster dashboard for managing published tasks
@@ -153,7 +154,7 @@ The frontend should now be available at `http://localhost:5173`.
 | POST | `/api/auth/refresh` | Refresh authentication |
 | POST | `/api/auth/logout` | Logout |
 | GET | `/api/auth/me` | Get authenticated user |
-| GET | `/api/tasks` | Explore tasks (supports `status`, `q`, `sort`, `page`, and `limit`) |
+| GET | `/api/tasks` | Explore tasks (supports `status`, `category`, `difficulty`, `q`, `sort`, `page`, and `limit`) |
 | POST | `/api/tasks` | Create a task |
 | GET | `/api/tasks/my-tasks` | Get poster's tasks |
 | GET | `/api/tasks/:id` | Get task details |
