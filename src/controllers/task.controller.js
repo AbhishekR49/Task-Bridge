@@ -1,5 +1,7 @@
 const { default: mongoose } = require("mongoose");
 const Task = require("../models/Task");
+const Application = require("../models/Application");
+const { createNotificationSafely } = require("../services/notification.service");
 const {createTaskSchema, updateTaskSchema} = require("../validators/task.validator");
 const { TASK_CATEGORIES, TASK_DIFFICULTIES } = require("../constants/task.constants");
 
@@ -373,6 +375,30 @@ const completeTask = async (req, res, next) => {
         success: false,
         message: "Only in-progress tasks can be completed",
       });
+    }
+
+    try {
+      const acceptedApplication = await Application.findOne({
+        taskId: task._id,
+        status: "accepted",
+      })
+        .select("_id applicantId")
+        .lean();
+
+      if (acceptedApplication) {
+        await createNotificationSafely({
+          recipientId: acceptedApplication.applicantId,
+          actorId: req.user.id,
+          type: "task_completed",
+          title: "Challenge completed",
+          message: "The poster marked \"" + task.title + "\" as completed.",
+          href: "/tasks/" + task._id,
+          taskId: task._id,
+          applicationId: acceptedApplication._id,
+        });
+      }
+    } catch (notificationError) {
+      console.error("Unable to notify the accepted applicant:", notificationError.message);
     }
 
     return res.status(200).json({
