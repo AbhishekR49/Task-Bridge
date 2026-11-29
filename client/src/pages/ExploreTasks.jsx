@@ -64,6 +64,7 @@ const statusStyles = {
   in_progress: "bg-blue-50 text-blue-700 border-blue-100",
   completed: "bg-violet-50 text-violet-700 border-violet-100",
   closed: "bg-slate-100 text-slate-600 border-slate-200",
+  expired: "bg-amber-50 text-amber-700 border-amber-100",
 };
 
 const formatStatus = (status) =>
@@ -593,11 +594,11 @@ function ExploreTasks() {
 
                       <span
                         className={`rounded-full border px-3 py-1.5 text-xs font-semibold capitalize ${
-                          statusStyles[task.status] ||
+                          statusStyles[task.isDeadlinePassed ? "expired" : task.status] ||
                           "border-slate-200 bg-slate-50 text-slate-600"
                         }`}
                       >
-                        {formatStatus(task.status)}
+                        {task.isDeadlinePassed ? "Deadline passed" : formatStatus(task.status)}
                       </span>
                     </div>
 
