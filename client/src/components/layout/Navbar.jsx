@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 
 import { useAuth } from "../../context/authContext";
+import NotificationBell from "../notifications/NotificationBell";
 
 const linkClass = ({ isActive }) =>
   [
@@ -90,6 +91,7 @@ function Navbar() {
                 </Link>
               )}
 
+              <NotificationBell />
               <div className="flex items-center gap-3 border-l border-slate-200 pl-4">
                 <div className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-50 text-sm font-bold text-blue-700">
                   {user?.name?.trim()?.charAt(0)?.toUpperCase() || "U"}
@@ -156,12 +158,17 @@ function Navbar() {
             </NavLink>
 
             {isAuthenticated && (
-              <NavLink to={dashboardPath} onClick={closeMobileMenu} className={linkClass}>
-                <span className="inline-flex items-center gap-2">
-                  <LayoutDashboard size={16} />
-                  Dashboard
-                </span>
-              </NavLink>
+              <>
+                <NavLink to={dashboardPath} onClick={closeMobileMenu} className={linkClass}>
+                  <span className="inline-flex items-center gap-2">
+                    <LayoutDashboard size={16} />
+                    Dashboard
+                  </span>
+                </NavLink>
+                <NavLink to="/notifications" onClick={closeMobileMenu} className={linkClass}>
+                  Notifications
+                </NavLink>
+              </>
             )}
 
             {isAuthenticated && user?.role === "applicant" && (
