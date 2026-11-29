@@ -40,8 +40,6 @@ const escapeRegex = (value) =>
     "\\^$.*+?()[]{}|".includes(character) ? "\\" + character : character
   ).join("");
 
-const getTasks = async (req, res, next) => {");
-
 const getTasks = async (req, res, next) => {
   try {
     const page = req.query.page === undefined
