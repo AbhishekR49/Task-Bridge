@@ -1,6 +1,7 @@
 const { default: mongoose } = require("mongoose");
 const Task = require("../models/Task");
 const {createTaskSchema, updateTaskSchema} = require("../validators/task.validator");
+const { TASK_CATEGORIES, TASK_DIFFICULTIES } = require("../constants/task.constants");
 
 const createTask = async(req, res, next)=>{
     try{
@@ -72,6 +73,8 @@ const getTasks = async (req, res, next) => {
     ];
 
     const status = req.query.status;
+    const category = req.query.category;
+    const difficulty = req.query.difficulty;
     const query = typeof req.query.q === "string" ? req.query.q.trim() : "";
     const sortKey = req.query.sort || "newest";
 
@@ -79,6 +82,20 @@ const getTasks = async (req, res, next) => {
       return res.status(400).json({
         success: false,
         message: 'Invalid task status',
+      });
+    }
+
+    if (category && !TASK_CATEGORIES.includes(category)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid task category",
+      });
+    }
+
+    if (difficulty && !TASK_DIFFICULTIES.includes(difficulty)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid task difficulty",
       });
     }
 
@@ -109,9 +126,21 @@ const getTasks = async (req, res, next) => {
       filter.status = status;
     }
 
+    if (category) {
+      filter.category = category;
+    }
+
+    if (difficulty) {
+      filter.difficulty = difficulty;
+    }
+
     if (query) {
       const safeQuery = new RegExp(escapeRegex(query), "i");
-      filter.$or = [{ title: safeQuery }, { description: safeQuery }];
+      filter.$or = [
+        { title: safeQuery },
+        { description: safeQuery },
+        { requiredSkills: safeQuery },
+      ];
     }
 
     const skip = (page - 1) * limit;
