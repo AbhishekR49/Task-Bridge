@@ -53,6 +53,13 @@ const createApplication = async(req, res, next)=>{
         });
     }
 
+    if (task.deadline && task.deadline.getTime() < Date.now()) {
+        return res.status(409).json({
+            success: false,
+            message: "The application deadline for this challenge has passed",
+        });
+    }
+
     //Prevent Applying to your own Task
     if(task.posterId.toString() === req.user.id){
         return res.status(403).json({
