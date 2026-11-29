@@ -496,6 +496,29 @@ function TaskDetails() {
                     account to apply for challenges.
                   </p>
                 </div>
+              ) : isCheckingApplication ? (
+                <div className="rounded-2xl bg-slate-50 p-6 text-center">
+                  <LoaderCircle size={24} className="mx-auto animate-spin text-blue-600" />
+                  <p className="mt-3 text-sm font-semibold text-slate-700">Checking your application...</p>
+                </div>
+              ) : applicationStatusError ? (
+                <div role="alert" className="rounded-2xl border border-red-100 bg-red-50 p-5 text-center">
+                  <p className="text-sm leading-6 text-red-700">{applicationStatusError}</p>
+                  <button type="button" onClick={() => window.location.reload()} className="mt-3 text-sm font-bold text-red-800 underline">Refresh and try again</button>
+                </div>
+              ) : existingApplication ? (
+                <div className="rounded-2xl border border-blue-100 bg-blue-50/70 p-5">
+                  <div className="flex items-center gap-2 text-blue-800">
+                    <CheckCircle2 size={20} />
+                    <h3 className="font-bold">You have already applied</h3>
+                  </div>
+                  <p className="mt-2 text-sm leading-6 text-slate-600">Your application is on record. You can follow its progress from your applicant dashboard.</p>
+                  <div className="mt-4 flex items-center justify-between gap-3 rounded-xl bg-white px-4 py-3">
+                    <span className="text-xs font-semibold uppercase tracking-wide text-slate-500">Application status</span>
+                    <span className={existingApplication.status === "accepted" ? "rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold capitalize text-emerald-700" : existingApplication.status === "rejected" ? "rounded-full bg-red-50 px-3 py-1 text-xs font-bold capitalize text-red-700" : "rounded-full bg-amber-50 px-3 py-1 text-xs font-bold capitalize text-amber-700"}>{existingApplication.status || "pending"}</span>
+                  </div>
+                  <Link to="/applicant/dashboard" className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#102443] px-5 py-3 text-sm font-bold text-white transition hover:bg-blue-900">View my applications <ArrowUpRight size={16} /></Link>
+                </div>
               ) : applicationSuccess ? (
                 <div className="rounded-2xl border border-emerald-100 bg-emerald-50 p-5 text-center">
                   <CheckCircle2
