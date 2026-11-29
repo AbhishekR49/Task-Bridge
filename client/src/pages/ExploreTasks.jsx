@@ -25,6 +25,7 @@ import {
   removeSavedTask,
 } from "../services/authService";
 import { useAuth } from "../context/authContext";
+import { TASK_CATEGORIES, TASK_DIFFICULTIES } from "../constants/taskOptions";
 
 const FILTERS = [
   { label: "Open challenges", value: "open" },
@@ -85,6 +86,8 @@ function ExploreTasks() {
   const [searchTerm, setSearchTerm] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
   const [sortOption, setSortOption] = useState("newest");
+  const [categoryFilter, setCategoryFilter] = useState("");
+  const [difficultyFilter, setDifficultyFilter] = useState("");
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
 
@@ -98,6 +101,8 @@ function ExploreTasks() {
         limit: pagination.limit,
         q: debouncedSearch || undefined,
         sort: sortOption,
+        category: categoryFilter || undefined,
+        difficulty: difficultyFilter || undefined,
       };
 
       if (activeFilter !== "all") {
@@ -122,7 +127,15 @@ function ExploreTasks() {
     } finally {
       setIsLoading(false);
     }
-  }, [activeFilter, debouncedSearch, pagination.page, pagination.limit, sortOption]);
+  }, [
+    activeFilter,
+    categoryFilter,
+    debouncedSearch,
+    difficultyFilter,
+    pagination.page,
+    pagination.limit,
+    sortOption,
+  ]);
 
   useEffect(() => {
     const timeoutId = window.setTimeout(() => {
@@ -414,8 +427,48 @@ function ExploreTasks() {
             </div>
           </div>
 
+          <div className="mt-4 grid gap-3 border-t border-slate-100 pt-4 sm:grid-cols-2">
+            <label>
+              <span className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-slate-500">
+                Category
+              </span>
+              <select
+                value={categoryFilter}
+                onChange={(event) => {
+                  setCategoryFilter(event.target.value);
+                  setPagination((previous) => ({ ...previous, page: 1 }));
+                }}
+                className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-medium text-slate-700 outline-none transition focus:border-blue-400 focus:ring-4 focus:ring-blue-50"
+              >
+                <option value="">All categories</option>
+                {TASK_CATEGORIES.map((category) => (
+                  <option key={category} value={category}>{category}</option>
+                ))}
+              </select>
+            </label>
+
+            <label>
+              <span className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-slate-500">
+                Difficulty
+              </span>
+              <select
+                value={difficultyFilter}
+                onChange={(event) => {
+                  setDifficultyFilter(event.target.value);
+                  setPagination((previous) => ({ ...previous, page: 1 }));
+                }}
+                className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-medium text-slate-700 outline-none transition focus:border-blue-400 focus:ring-4 focus:ring-blue-50"
+              >
+                <option value="">All difficulty levels</option>
+                {TASK_DIFFICULTIES.map((difficulty) => (
+                  <option key={difficulty} value={difficulty}>{difficulty}</option>
+                ))}
+              </select>
+            </label>
+          </div>
+
           <p className="mt-3 text-xs text-slate-400">
-            Search matches task titles and descriptions across all pages.
+            Search matches titles, descriptions, and required skills across all pages.
           </p>
         </div>
 
