@@ -157,3 +157,8 @@ export const markAllNotificationsRead = async () => {
   const response = await apiClient.patch("/notifications/read-all");
   return response.data;
 };
+
+export const updateTask = async (taskId, taskData) => {
+  const response = await apiClient.patch("/tasks/" + taskId, taskData);
+  return response.data;
+};
