@@ -236,10 +236,15 @@ const getTaskById = async(req, res, next)=>{
       });
     }    
     
+    const isDeadlinePassed = Boolean(
+      task.deadline && new Date(task.deadline).getTime() < Date.now()
+    );
+
     return res.status(200).json({
       success:true,
       message:"Task fetched successfully..",
-      task
+      task,
+      isDeadlinePassed,
     });
 
   }catch(error){
