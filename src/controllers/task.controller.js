@@ -36,7 +36,11 @@ const createTask = async(req, res, next)=>{
 
       
 const escapeRegex = (value) =>
-  value.replace(/[.*+?^${}()|[\]\\]/g, "\\const getTasks = async (req, res, next) => {");
+  [...value].map((character) =>
+    "\\^$.*+?()[]{}|".includes(character) ? "\\" + character : character
+  ).join("");
+
+const getTasks = async (req, res, next) => {");
 
 const getTasks = async (req, res, next) => {
   try {
