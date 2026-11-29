@@ -18,6 +18,7 @@ const statusStyles = {
   in_progress: "bg-blue-50 text-blue-700",
   completed: "bg-violet-50 text-violet-700",
   closed: "bg-slate-100 text-slate-600",
+  expired: "bg-amber-50 text-amber-700",
 };
 
 const formatStatus = (status = "unknown") =>
@@ -170,9 +171,9 @@ function SavedTasks() {
                       Engineering challenge
                     </span>
                     <span
-                      className={`rounded-full px-3 py-1 text-xs font-bold ${statusStyles[task.status] || "bg-slate-100 text-slate-600"}`}
+                      className={`rounded-full px-3 py-1 text-xs font-bold ${statusStyles[task.isDeadlinePassed ? "expired" : task.status] || "bg-slate-100 text-slate-600"}`}
                     >
-                      {formatStatus(task.status)}
+                      {task.isDeadlinePassed ? "Deadline passed" : formatStatus(task.status)}
                     </span>
                   </div>
 
