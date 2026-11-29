@@ -237,6 +237,26 @@ function MyTasks() {
                     </span>
                   </div>
 
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    <span className="rounded-full bg-blue-50 px-2.5 py-1 text-xs font-semibold text-blue-700">
+                      {task.category || "Web Development"}
+                    </span>
+                    <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600">
+                      {task.difficulty || "Intermediate"}
+                    </span>
+                    {task.deadline && (
+                      <span className="rounded-full bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-700">
+                        Due {new Date(task.deadline).toLocaleDateString("en-IN")}
+                      </span>
+                    )}
+                  </div>
+
+                  {task.requiredSkills?.length > 0 && (
+                    <p className="mt-3 text-xs text-muted">
+                      Skills: {task.requiredSkills.join(", ")}
+                    </p>
+                  )}
+
                   <p className="mt-3 line-clamp-3 text-sm leading-6 text-body">
                     {task.description}
                   </p>
