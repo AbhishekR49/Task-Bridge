@@ -24,7 +24,7 @@ import {
   saveTask,
   removeSavedTask,
 } from "../services/authService";
-import { useAuth } from "../context/AuthContext";
+import { useAuth } from "../context/authContext";
 
 const FILTERS = [
   { label: "Open challenges", value: "open" },
