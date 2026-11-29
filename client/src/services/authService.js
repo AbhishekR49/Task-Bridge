@@ -123,3 +123,18 @@ export const getApplicationResume = async (applicationId) => {
 
   return response.data;
 };
+
+export const getSavedTasks = async () => {
+  const response = await apiClient.get("/saved-tasks");
+  return response.data;
+};
+
+export const saveTask = async (taskId) => {
+  const response = await apiClient.post(`/saved-tasks/${taskId}`);
+  return response.data;
+};
+
+export const removeSavedTask = async (taskId) => {
+  const response = await apiClient.delete(`/saved-tasks/${taskId}`);
+  return response.data;
+};
