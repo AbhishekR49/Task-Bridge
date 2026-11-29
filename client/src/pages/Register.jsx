@@ -81,7 +81,12 @@ const handleSubmit = async (e) => {
   try {
     setIsLoading(true);
 
-    const { confirmPassword, ...userData } = formData;
+    const userData = {
+      name: formData.name,
+      email: formData.email,
+      password: formData.password,
+      role: formData.role,
+    };
 
     const response = await registerUser(userData);
 
