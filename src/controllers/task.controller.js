@@ -2,7 +2,7 @@ const { default: mongoose } = require("mongoose");
 const Task = require("../models/Task");
 const {createTaskSchema, updateTaskSchema} = require("../validators/task.validator");
 
-const createTask = async(req, res)=>{
+const createTask = async(req, res, next)=>{
     try{
 
         const result = createTaskSchema.safeParse(req.body);
@@ -151,7 +151,7 @@ const updateTask = async(req, res, next)=>{
     if(!mongoose.isValidObjectId(id)){
       return res.status(400).json({
         success:false,
-        message:"Invalid Tasd id"
+        message:"Invalid task ID"
       });
     }
 
@@ -160,7 +160,7 @@ const updateTask = async(req, res, next)=>{
       return res.status(400).json({
         success:false,
         message:"Validation failed",
-        errors: result.error.issue.map((issues)=>({
+        errors: result.error.issues.map((issues)=>({
           field:issues.path.join('.'),
           message:issues.message
         }))
@@ -190,9 +190,9 @@ const updateTask = async(req, res, next)=>{
         });
       }
 
-      res.status(403).json({
+      return res.status(403).json({
         success:false,
-        message:"Task not found, not owened by you, no longer exists"
+        message:"Task not found, not owned by you, or no longer editable"
       });
     }
 
