@@ -85,6 +85,10 @@ const getSavedTasks = async (req, res, next) => {
       .filter((entry) => entry.taskId)
       .map((entry) => ({
         ...entry.taskId,
+        isDeadlinePassed: Boolean(
+          entry.taskId.deadline &&
+            new Date(entry.taskId.deadline).getTime() < Date.now()
+        ),
         savedId: entry._id,
         savedAt: entry.createdAt,
       }));
