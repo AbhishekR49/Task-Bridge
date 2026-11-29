@@ -46,7 +46,11 @@ function SavedTasks() {
   }, []);
 
   useEffect(() => {
-    fetchSavedTasks();
+    const timeoutId = window.setTimeout(() => {
+      fetchSavedTasks();
+    }, 0);
+
+    return () => window.clearTimeout(timeoutId);
   }, [fetchSavedTasks]);
 
   const handleRemove = async (taskId) => {
