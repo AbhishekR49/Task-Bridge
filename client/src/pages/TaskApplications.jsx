@@ -52,7 +52,11 @@ const TaskApplications = () => {
   }, [taskId]);
 
   useEffect(() => {
-    fetchApplications();
+    const timeoutId = window.setTimeout(() => {
+      fetchApplications();
+    }, 0);
+
+    return () => window.clearTimeout(timeoutId);
   }, [fetchApplications]);
 
   // Accept or reject an application
