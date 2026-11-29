@@ -20,7 +20,7 @@ import {
   Upload,
 } from "lucide-react";
 
-import { getTaskById, applyToTask } from "../services/authService";
+import { getTaskById, applyToTask, getMyApplications } from "../services/authService";
 import { useAuth } from "../context/authContext";
 
 const formatAmount = (amount, currency) => {
@@ -43,7 +43,7 @@ const formatDate = (date) => {
 
 function TaskDetails() {
   const { id } = useParams();
-  const { user, isAuthenticated } = useAuth();
+  const { user, isAuthenticated, isLoading: isAuthLoading } = useAuth();
 
   const [task, setTask] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -54,6 +54,9 @@ function TaskDetails() {
   const [applicationError, setApplicationError] = useState("");
   const [applicationSuccess, setApplicationSuccess] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [existingApplication, setExistingApplication] = useState(null);
+  const [isCheckingApplication, setIsCheckingApplication] = useState(false);
+  const [applicationStatusError, setApplicationStatusError] = useState("");
 
   useEffect(() => {
     let isMounted = true;
