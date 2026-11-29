@@ -1,82 +1,212 @@
+import { useState } from "react";
+import { Link, NavLink } from "react-router-dom";
+import {
+  ArrowUpRight,
+  BriefcaseBusiness,
+  LayoutDashboard,
+  LogOut,
+  Menu,
+  Plus,
+  X,
+} from "lucide-react";
 
-import { Link } from "react-router-dom";
-import { BriefcaseBusiness } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
+
+const linkClass = ({ isActive }) =>
+  [
+    "rounded-lg px-3 py-2 text-sm font-semibold transition-colors",
+    isActive
+      ? "bg-slate-100 text-slate-950"
+      : "text-slate-600 hover:bg-slate-50 hover:text-slate-950",
+  ].join(" ");
 
 function Navbar() {
   const { user, isAuthenticated, isLoading, logout } = useAuth();
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   const dashboardPath =
-    user?.role === "poster"
-      ? "/poster/dashboard"
-      : "/applicant/dashboard";
+    user?.role === "poster" ? "/poster/dashboard" : "/applicant/dashboard";
+
+  const closeMobileMenu = () => setMobileOpen(false);
+
+  const handleLogout = async () => {
+    closeMobileMenu();
+    await logout();
+  };
 
   return (
-    <nav className="sticky top-0 z-50 border-b border-blue-100 bg-[#EFF6FF] text-[#1E293B]">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8">
-
-        {/* Logo */}
-        <Link to="/tasks" className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-brand to-green text-white">
-            <BriefcaseBusiness size={19} />
-          </div>
-
-          <span className="text-xl font-bold tracking-tight text-heading">
-            Task<span className="text-brand">Bridge</span>
+    <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 text-slate-900 shadow-[0_1px_3px_rgba(15,23,42,0.03)] backdrop-blur-xl">
+      <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 sm:px-8">
+        <Link
+          to="/"
+          onClick={closeMobileMenu}
+          className="group flex shrink-0 items-center gap-3"
+          aria-label="TaskBridge home"
+        >
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-950 text-white shadow-lg shadow-slate-900/10 transition-transform group-hover:-translate-y-0.5">
+            <BriefcaseBusiness size={19} strokeWidth={2.2} />
+          </span>
+          <span className="text-[21px] font-extrabold tracking-tight text-slate-950">
+            Task<span className="text-blue-600">Bridge</span>
           </span>
         </Link>
 
-        {/* Navigation */}
-        <div className="flex items-center gap-4 sm:gap-7">
-          <Link
-            to="/"
-            className="hidden text-sm font-medium text-body transition-colors hover:text-brand sm:block"
-          >
-            Explore Tasks
-          </Link>
+        <nav className="hidden items-center gap-1 lg:flex" aria-label="Main navigation">
+          <NavLink to="/tasks" className={linkClass}>
+            Explore challenges
+          </NavLink>
 
+          {isAuthenticated && (
+            <NavLink to={dashboardPath} className={linkClass}>
+              Dashboard
+            </NavLink>
+          )}
+
+          {isAuthenticated && user?.role === "poster" && (
+            <NavLink to="/my-tasks" className={linkClass}>
+              My tasks
+            </NavLink>
+          )}
+        </nav>
+
+        <div className="hidden items-center gap-3 lg:flex">
           {isLoading ? (
-            <div className="h-9 w-24 animate-pulse rounded-lg bg-blue-100" />
+            <div className="h-10 w-36 animate-pulse rounded-xl bg-slate-100" />
           ) : isAuthenticated ? (
             <>
-              <Link
-                to={dashboardPath}
-                className="text-sm font-medium text-body transition-colors hover:text-brand"
-              >
-                Dashboard
-              </Link>
+              {user?.role === "poster" && (
+                <Link
+                  to="/tasks/create"
+                  className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-bold text-white shadow-md shadow-blue-600/15 transition hover:bg-blue-700"
+                >
+                  <Plus size={16} />
+                  Post a challenge
+                </Link>
+              )}
 
-              <span className="hidden text-sm font-medium text-heading sm:block">
-                Hi, {user?.name?.split(" ")[0]}
-              </span>
-
-              <button
-                onClick={logout}
-                className="rounded-lg border border-blue-200 px-4 py-2.5 text-sm font-semibold text-body transition-colors hover:bg-blue-100"
-              >
-                Logout
-              </button>
+              <div className="flex items-center gap-3 border-l border-slate-200 pl-4">
+                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-50 text-sm font-bold text-blue-700">
+                  {user?.name?.trim()?.charAt(0)?.toUpperCase() || "U"}
+                </div>
+                <div className="max-w-32">
+                  <p className="truncate text-sm font-bold text-slate-900">
+                    {user?.name?.split(" ")[0] || "Account"}
+                  </p>
+                  <p className="text-xs capitalize text-slate-500">
+                    {user?.role || "member"}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  className="ml-1 inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 transition hover:bg-red-50 hover:text-red-600"
+                  aria-label="Log out"
+                  title="Log out"
+                >
+                  <LogOut size={17} />
+                </button>
+              </div>
             </>
           ) : (
             <>
               <Link
                 to="/login"
-                className="text-sm font-medium text-body transition-colors hover:text-brand"
+                className="rounded-lg px-3 py-2.5 text-sm font-semibold text-slate-600 transition hover:text-slate-950"
               >
                 Log in
               </Link>
-
               <Link
                 to="/register"
-                className="rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-hover"
+                className="inline-flex items-center gap-2 rounded-xl bg-slate-950 px-4 py-2.5 text-sm font-bold text-white shadow-md shadow-slate-900/10 transition hover:bg-blue-700"
               >
                 Get started
+                <ArrowUpRight size={16} />
               </Link>
             </>
           )}
         </div>
+
+        <button
+          type="button"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-slate-700 transition hover:bg-slate-50 lg:hidden"
+          onClick={() => setMobileOpen((open) => !open)}
+          aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={mobileOpen}
+          aria-controls="mobile-navigation"
+        >
+          {mobileOpen ? <X size={20} /> : <Menu size={20} />}
+        </button>
       </div>
-    </nav>
+
+      {mobileOpen && (
+        <nav
+          id="mobile-navigation"
+          className="border-t border-slate-100 bg-white px-5 py-4 shadow-lg lg:hidden sm:px-8"
+          aria-label="Mobile navigation"
+        >
+          <div className="mx-auto flex max-w-7xl flex-col gap-1">
+            <NavLink to="/tasks" onClick={closeMobileMenu} className={linkClass}>
+              Explore challenges
+            </NavLink>
+
+            {isAuthenticated && (
+              <NavLink to={dashboardPath} onClick={closeMobileMenu} className={linkClass}>
+                <span className="inline-flex items-center gap-2">
+                  <LayoutDashboard size={16} />
+                  Dashboard
+                </span>
+              </NavLink>
+            )}
+
+            {isAuthenticated && user?.role === "poster" && (
+              <>
+                <NavLink to="/my-tasks" onClick={closeMobileMenu} className={linkClass}>
+                  My tasks
+                </NavLink>
+                <Link
+                  to="/tasks/create"
+                  onClick={closeMobileMenu}
+                  className="mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-3 text-sm font-bold text-white transition hover:bg-blue-700"
+                >
+                  <Plus size={16} />
+                  Post a challenge
+                </Link>
+              </>
+            )}
+
+            {isLoading ? (
+              <div className="mt-2 h-10 animate-pulse rounded-xl bg-slate-100" />
+            ) : isAuthenticated ? (
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="mt-2 inline-flex items-center gap-2 rounded-xl px-3 py-3 text-left text-sm font-semibold text-red-600 transition hover:bg-red-50"
+              >
+                <LogOut size={16} />
+                Log out
+              </button>
+            ) : (
+              <div className="mt-3 grid grid-cols-2 gap-2 border-t border-slate-100 pt-4">
+                <Link
+                  to="/login"
+                  onClick={closeMobileMenu}
+                  className="rounded-xl border border-slate-200 px-4 py-3 text-center text-sm font-bold text-slate-700"
+                >
+                  Log in
+                </Link>
+                <Link
+                  to="/register"
+                  onClick={closeMobileMenu}
+                  className="rounded-xl bg-slate-950 px-4 py-3 text-center text-sm font-bold text-white"
+                >
+                  Get started
+                </Link>
+              </div>
+            )}
+          </div>
+        </nav>
+      )}
+    </header>
   );
 }
 
