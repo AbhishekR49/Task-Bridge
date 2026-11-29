@@ -12,6 +12,7 @@ import {
   Clock3,
   Code2,
   FileText,
+  Layers3,
   LoaderCircle,
   LockKeyhole,
   Send,
@@ -267,6 +268,61 @@ function TaskDetails() {
               </div>
             </div>
           </div>
+
+          {/* Challenge metadata */}
+          <article className="rounded-3xl border border-slate-200/80 bg-white p-7 shadow-sm sm:p-9">
+            <div className="grid gap-5 sm:grid-cols-3">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                  Category
+                </p>
+                <p className="mt-2 inline-flex items-center gap-2 text-sm font-bold text-slate-800">
+                  <Layers3 size={16} className="text-blue-600" />
+                  {task.category || "Web Development"}
+                </p>
+              </div>
+
+              <div>
+                <p className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                  Difficulty
+                </p>
+                <p className="mt-2 text-sm font-bold text-slate-800">
+                  {task.difficulty || "Intermediate"}
+                </p>
+              </div>
+
+              <div>
+                <p className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                  Application deadline
+                </p>
+                <p className="mt-2 text-sm font-bold text-slate-800">
+                  {task.deadline ? formatDate(task.deadline) : "No fixed deadline"}
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-6 border-t border-slate-100 pt-5">
+              <p className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                Required skills
+              </p>
+              {task.requiredSkills?.length > 0 ? (
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {task.requiredSkills.map((skill) => (
+                    <span
+                      key={skill}
+                      className="rounded-lg border border-blue-100 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              ) : (
+                <p className="mt-2 text-sm text-slate-500">
+                  The poster has not listed specific required skills.
+                </p>
+              )}
+            </div>
+          </article>
 
           {/* Description */}
           <article className="rounded-3xl border border-slate-200/80 bg-white p-7 shadow-sm sm:p-9">
