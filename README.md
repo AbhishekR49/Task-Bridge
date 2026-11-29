@@ -21,7 +21,8 @@ TaskBridge helps companies, startups, and project posters publish engineering ta
 
 ### Task Management
 - Posters can create, update, and manage engineering tasks
-- Public task exploration
+- Public task exploration with server-side search, status filters, sorting, and pagination
+- Applicants can save and remove challenges from a personal shortlist
 - Task status management: Open, In Progress, Completed, and Closed
 - Poster dashboard for managing published tasks
 
@@ -34,6 +35,7 @@ TaskBridge helps companies, startups, and project posters publish engineering ta
 
 ### Additional Features
 - Role-specific dashboards and statistics
+- Applicant saved-challenges page with persistent saved items
 - Secure resume access for task posters
 - ImageKit integration for file storage
 - API validation and centralized error handling
@@ -151,7 +153,7 @@ The frontend should now be available at `http://localhost:5173`.
 | POST | `/api/auth/refresh` | Refresh authentication |
 | POST | `/api/auth/logout` | Logout |
 | GET | `/api/auth/me` | Get authenticated user |
-| GET | `/api/tasks` | Explore tasks |
+| GET | `/api/tasks` | Explore tasks (supports `status`, `q`, `sort`, `page`, and `limit`) |
 | POST | `/api/tasks` | Create a task |
 | GET | `/api/tasks/my-tasks` | Get poster's tasks |
 | GET | `/api/tasks/:id` | Get task details |
@@ -160,7 +162,11 @@ The frontend should now be available at `http://localhost:5173`.
 | PATCH | `/api/tasks/:id/complete` | Complete a task |
 | POST | `/api/application/task/:id` | Apply to a task |
 | GET | `/api/application/my-applications` | Get applicant's applications |
-| GET | `/api/dashboard` | Dashboard data |
+| GET | `/api/saved-tasks` | Get applicant's saved tasks |
+| POST | `/api/saved-tasks/:taskId` | Save a task |
+| DELETE | `/api/saved-tasks/:taskId` | Remove a saved task |
+| GET | `/api/dashboard/applicant` | Applicant dashboard data |
+| GET | `/api/dashboard/poster` | Poster dashboard data |
 
 **Note:** Some endpoints require authentication and specific user roles.
 
