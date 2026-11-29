@@ -176,7 +176,10 @@ function TaskDetails() {
     );
   }
 
-  const isOpen = task.status === "open";
+  const deadlinePassed = Boolean(
+    task.deadline && new Date(task.deadline).getTime() < Date.now()
+  );
+  const isOpen = task.status === "open" && !deadlinePassed;
   const isApplicant = user?.role === "applicant";
 
   return (
@@ -210,7 +213,7 @@ function TaskDetails() {
                     : "bg-white/10 text-slate-300"
                 }`}
               >
-                {task.status?.replace("_", " ")}
+                {deadlinePassed ? "deadline passed" : task.status?.replace("_", " ")}
               </span>
             </div>
 
@@ -409,7 +412,7 @@ function TaskDetails() {
                   </h3>
 
                   <p className="mt-2 text-sm leading-6 text-slate-500">
-                    This challenge is no longer accepting applications.
+                    {deadlinePassed ? "The application deadline has passed." : "This challenge is no longer accepting applications."}
                   </p>
                 </div>
               ) : !isAuthenticated ? (
