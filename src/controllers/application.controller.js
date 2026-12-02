@@ -131,6 +131,26 @@ const createApplication = async(req, res, next)=>{
           message:"you already applied."
         });
       }
+
+      // ImageKit rejects uploads when the staging API-key pair is invalid,
+      // expired, or lacks media upload permission. Return an actionable
+      // service error without exposing provider details to applicants.
+      if (
+        /your account cannot be authenticated/i.test(error.message || "") ||
+        [401, 403].includes(error.statusCode || error.status)
+      ) {
+        console.error("ImageKit resume upload authentication failed:", {
+          statusCode: error.statusCode || error.status,
+          message: error.message,
+          help: error.help,
+        });
+
+        return res.status(503).json({
+          success: false,
+          message: "Resume uploads are temporarily unavailable. Please try again later or contact support.",
+        });
+      }
+
         next(error);
         
     }
