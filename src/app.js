@@ -15,6 +15,16 @@ const app = express();
 
 app.use(helmet());
 
+// Keep the platform health check outside the API rate limiter.
+// Render probes this endpoint repeatedly; counting those probes against
+// the public API limit can return 429 and cause unnecessary restarts.
+app.get('/health', (req, res) => {
+    res.status(200).json({
+        success: true,
+        message: "Task-Bridge is running successfully"
+    });
+});
+
 const allowedOrigins = (
   process.env.CLIENT_ORIGINS || "http://localhost:5173"
 ).split(",").map((origin) => origin.trim()).filter(Boolean);
@@ -43,13 +53,6 @@ app.use(rateLimit({
 }));
 
 app.use(cookieParser());
-
-app.get('/health', (req,res)=>{
-    res.status(200).json({
-        success:true,
-        message:"Task-Bridge is running successfully"
-    });
-});
 
 app.use('/api/auth', authRoutes);
 
