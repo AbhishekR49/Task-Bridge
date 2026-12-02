@@ -256,7 +256,7 @@ function TaskDetails() {
               </span>
             </div>
 
-            <h1 className="mt-6 text-3xl font-bold leading-tight tracking-tight text-white sm:text-5xl">
+            <h1 className="mt-6 min-w-0 break-words [overflow-wrap:anywhere] text-3xl font-bold leading-tight tracking-tight text-white sm:text-5xl">
               {task.title}
             </h1>
 
@@ -384,7 +384,7 @@ function TaskDetails() {
               </div>
             </div>
 
-            <div className="mt-7 whitespace-pre-wrap text-sm leading-8 text-slate-600 sm:text-base">
+            <div className="mt-7 min-w-0 whitespace-pre-wrap break-words [overflow-wrap:anywhere] text-sm leading-8 text-slate-600 sm:text-base">
               {task.description}
             </div>
           </article>
