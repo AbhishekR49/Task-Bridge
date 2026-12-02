@@ -629,11 +629,11 @@ function ExploreTasks() {
                     )}
 
                     {/* Content */}
-                    <h3 className="mt-6 text-xl font-bold leading-7 text-[#172B4D] transition group-hover:text-blue-700">
+                    <h3 className="mt-6 min-w-0 break-words [overflow-wrap:anywhere] line-clamp-2 text-xl font-bold leading-7 text-[#172B4D] transition group-hover:text-blue-700">
                       {task.title}
                     </h3>
 
-                    <p className="mt-3 line-clamp-3 flex-1 text-sm leading-7 text-slate-500">
+                    <p className="mt-3 min-w-0 line-clamp-3 flex-1 break-words [overflow-wrap:anywhere] text-sm leading-7 text-slate-500">
                       {task.description}
                     </p>
 
