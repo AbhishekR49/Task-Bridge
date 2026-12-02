@@ -127,7 +127,7 @@ function FeaturedChallenges() {
             {tasks.map((task) => (
               <article
                 key={task._id}
-                className="flex flex-col rounded-2xl border border-blue-100 bg-white p-6 transition-all duration-200 hover:-translate-y-1 hover:border-blue-200 hover:shadow-xl hover:shadow-blue-900/5"
+                className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-blue-100 bg-white p-6 transition-all duration-200 hover:-translate-y-1 hover:border-blue-200 hover:shadow-xl hover:shadow-blue-900/5"
               >
                 {/* Status */}
                 <div className="flex items-center justify-between">
@@ -141,11 +141,11 @@ function FeaturedChallenges() {
                 </div>
 
                 {/* Title and Description */}
-                <h3 className="mt-5 text-lg font-semibold leading-7 text-[#172B4D]">
+                <h3 className="mt-5 min-w-0 break-words [overflow-wrap:anywhere] line-clamp-2 text-lg font-semibold leading-7 text-[#172B4D]">
                   {task.title}
                 </h3>
 
-                <p className="mt-3 flex-1 text-sm leading-6 text-slate-600">
+                <p className="mt-3 min-w-0 flex-1 break-words [overflow-wrap:anywhere] line-clamp-3 text-sm leading-6 text-slate-600">
                   {task.description}
                 </p>
 
