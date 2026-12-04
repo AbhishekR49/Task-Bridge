@@ -1,22 +1,23 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand: #315cf5;
-  --color-brand-hover: #2449d8;
-  --color-accent: #119b83;
-  --color-accent-hover: #0c806d;
-  /* Legacy aliases retained while remaining screens adopt the new accent token. */
-  --color-green: #119b83;
-  --color-green-hover: #0c806d;
-  --color-ink: #101b33;
-  --color-page: #f6f8fc;
+  --color-brand: #4058d6;
+  --color-brand-hover: #3047bd;
+  --color-accent: #248269;
+  --color-accent-hover: #1b6d58;
+  --color-ink: #191d27;
+  --color-page: #f7f6f2;
   --color-surface: #ffffff;
-  --color-soft-blue: #eef2ff;
-  --color-soft-green: #e9f7f3;
-  --color-heading: #172033;
-  --color-body: #475467;
-  --color-muted: #667085;
-  --color-border: #e6eaf0;
+  --color-soft-blue: #f1f2f8;
+  --color-soft-green: #e8f2ed;
+  --color-heading: #191d27;
+  --color-body: #626873;
+  --color-muted: #858992;
+  --color-border: #e8e6e0;
+
+  /* Retain aliases used by screens being refreshed in later passes. */
+  --color-green: #248269;
+  --color-green-hover: #1b6d58;
 }
 
 :root {
@@ -37,8 +38,8 @@ html {
 body {
   min-width: 320px;
   margin: 0;
-  background: #f6f8fc;
-  color: #475467;
+  background: #f7f6f2;
+  color: #626873;
   font-family: Inter, ui-sans-serif, system-ui, -apple-system,
     BlinkMacSystemFont, "Segoe UI", sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -58,13 +59,13 @@ a {
 }
 
 :focus-visible {
-  outline: 3px solid rgb(49 92 245 / 35%);
+  outline: 2px solid rgb(64 88 214 / 55%);
   outline-offset: 3px;
 }
 
 ::selection {
-  background: rgb(49 92 245 / 18%);
-  color: #101b33;
+  background: rgb(64 88 214 / 18%);
+  color: #191d27;
 }
 
 @media (prefers-reduced-motion: reduce) {
