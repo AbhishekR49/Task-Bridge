@@ -5,6 +5,9 @@
   --color-brand-hover: #2449d8;
   --color-accent: #119b83;
   --color-accent-hover: #0c806d;
+  /* Legacy aliases retained while remaining screens adopt the new accent token. */
+  --color-green: #119b83;
+  --color-green-hover: #0c806d;
   --color-ink: #101b33;
   --color-page: #f6f8fc;
   --color-surface: #ffffff;
