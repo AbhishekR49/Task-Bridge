@@ -3,7 +3,6 @@ import {
   ArrowUpRight,
   BriefcaseBusiness,
   Code2,
-  Github,
 } from "lucide-react";
 
 function Footer() {
@@ -62,7 +61,7 @@ function Footer() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 text-sm text-slate-400 transition hover:text-white"
                 >
-                  <Github size={15} /> GitHub <ArrowUpRight size={13} />
+                  <Code2 size={15} /> GitHub <ArrowUpRight size={13} />
                 </a>
               </li>
               <li>
