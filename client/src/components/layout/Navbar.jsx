@@ -15,10 +15,10 @@ import NotificationBell from "../notifications/NotificationBell";
 
 const linkClass = ({ isActive }) =>
   [
-    "rounded-lg px-3 py-2 text-sm font-semibold transition-colors",
+    "relative px-3 py-2 text-[13px] font-medium transition-colors after:absolute after:bottom-0 after:left-3 after:right-3 after:h-px after:origin-center after:scale-x-0 after:bg-[#4058d6] after:transition-transform",
     isActive
-      ? "bg-slate-100 text-slate-950"
-      : "text-slate-600 hover:bg-slate-50 hover:text-slate-950",
+      ? "text-[#191d27] after:scale-x-100"
+      : "text-[#777b83] hover:text-[#191d27]",
   ].join(" ");
 
 function Navbar() {
@@ -36,7 +36,7 @@ function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 text-slate-900 shadow-[0_1px_3px_rgba(15,23,42,0.03)] backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-[#e4e2dc] bg-[#f7f6f2]/95 text-[#191d27] backdrop-blur-xl">
       <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 sm:px-8">
         <Link
           to="/"
@@ -44,10 +44,10 @@ function Navbar() {
           className="group flex shrink-0 items-center gap-3"
           aria-label="TaskBridge home"
         >
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-950 text-white shadow-lg shadow-slate-900/10 transition-transform group-hover:-translate-y-0.5">
+          <span className="flex h-9 w-9 items-center justify-center rounded-md bg-[#191d27] text-white transition-transform group-hover:-translate-y-0.5">
             <BriefcaseBusiness size={19} strokeWidth={2.2} />
           </span>
-          <span className="text-[21px] font-extrabold tracking-tight text-slate-950">
+          <span className="text-[20px] font-bold tracking-[-0.04em] text-[#191d27]">
             Task<span className="text-blue-600">Bridge</span>
           </span>
         </Link>
@@ -84,7 +84,7 @@ function Navbar() {
               {user?.role === "poster" && (
                 <Link
                   to="/tasks/create"
-                  className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-bold text-white shadow-md shadow-blue-600/15 transition hover:bg-blue-700"
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#4058d6] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#3047bd]"
                 >
                   <Plus size={16} />
                   Post a challenge
@@ -93,7 +93,7 @@ function Navbar() {
 
               <NotificationBell />
               <div className="flex items-center gap-3 border-l border-slate-200 pl-4">
-                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-50 text-sm font-bold text-blue-700">
+                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#e9eaf3] text-sm font-semibold text-[#4058d6]">
                   {user?.name?.trim()?.charAt(0)?.toUpperCase() || "U"}
                 </div>
                 <div className="max-w-32">
@@ -125,7 +125,7 @@ function Navbar() {
               </Link>
               <Link
                 to="/register"
-                className="inline-flex items-center gap-2 rounded-xl bg-slate-950 px-4 py-2.5 text-sm font-bold text-white shadow-md shadow-slate-900/10 transition hover:bg-blue-700"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#4058d6] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#3047bd]"
               >
                 Get started
                 <ArrowUpRight size={16} />
@@ -136,7 +136,7 @@ function Navbar() {
 
         <button
           type="button"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-slate-700 transition hover:bg-slate-50 lg:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#dedcd5] text-[#555b66] transition hover:bg-white lg:hidden"
           onClick={() => setMobileOpen((open) => !open)}
           aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={mobileOpen}
