@@ -28,6 +28,7 @@ const TaskApplications = () => {
   const { taskId } = useParams();
 
   const [applications, setApplications] = useState([]);
+  const [task, setTask] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
   const [processingId, setProcessingId] = useState(null);
@@ -40,6 +41,7 @@ const TaskApplications = () => {
 
       const response = await getTaskApplications(taskId);
 
+      setTask(response.task || null);
       setApplications(response.applications || []);
     } catch (error) {
       setError(
@@ -52,7 +54,11 @@ const TaskApplications = () => {
   }, [taskId]);
 
   useEffect(() => {
-    fetchApplications();
+    const timeoutId = window.setTimeout(() => {
+      fetchApplications();
+    }, 0);
+
+    return () => window.clearTimeout(timeoutId);
   }, [fetchApplications]);
 
   // Accept or reject an application
@@ -191,6 +197,17 @@ const TaskApplications = () => {
             <p className="mt-2 text-sm text-muted">
               Review applicants and decide who gets the opportunity.
             </p>
+            {task && (
+              <div className="mt-4 rounded-xl border border-border bg-surface px-4 py-3">
+                <p className="font-semibold text-heading">{task.title}</p>
+                <div className="mt-2 flex flex-wrap gap-2 text-xs text-muted">
+                  <span className="rounded-full bg-blue-50 px-2.5 py-1 font-semibold text-blue-700">{task.category || "Web Development"}</span>
+                  <span className="rounded-full bg-slate-100 px-2.5 py-1 font-semibold text-slate-600">{task.difficulty || "Intermediate"}</span>
+                  <span className="rounded-full bg-emerald-50 px-2.5 py-1 font-semibold text-emerald-700">{task.currency === "INR" ? "₹" : ""}{Number(task.paymentAmount || 0).toLocaleString("en-IN")}</span>
+                  {task.deadline && <span className="rounded-full bg-amber-50 px-2.5 py-1 font-semibold text-amber-700">Deadline {formatDate(task.deadline)}</span>}
+                </div>
+              </div>
+            )}
           </div>
 
           <div className="flex items-center gap-3 rounded-xl border border-border bg-surface px-4 py-3">

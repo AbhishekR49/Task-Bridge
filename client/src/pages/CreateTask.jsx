@@ -1,24 +1,77 @@
 
-import { useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { useNavigate, Link, useParams } from "react-router-dom";
 import { ArrowLeft, IndianRupee, LoaderCircle } from "lucide-react";
 
-import { createTask } from "../services/authService";
+import { createTask, updateTask, getTaskById } from "../services/authService";
+import { TASK_CATEGORIES, TASK_DIFFICULTIES, MAX_TASK_SKILLS } from "../constants/taskOptions";
 
 const initialFormData = {
   title: "",
   description: "",
   paymentAmount: "",
+  category: "Web Development",
+  difficulty: "Intermediate",
+  requiredSkills: "",
+  deadline: "",
 };
+
+const toDateInputValue = (date) =>
+  `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
 
 function CreateTask() {
   const navigate = useNavigate();
+  const { id: taskId } = useParams();
+  const isEditing = Boolean(taskId);
 
   const [formData, setFormData] = useState(initialFormData);
+  const [isLoadingTask, setIsLoadingTask] = useState(isEditing);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState("");
 
+  useEffect(() => {
+    if (!taskId) return undefined;
+
+    let isMounted = true;
+    const timeoutId = window.setTimeout(async () => {
+      try {
+        const response = await getTaskById(taskId);
+        if (!isMounted) return;
+
+        const task = response.task;
+        setFormData({
+          title: task.title || "",
+          description: task.description || "",
+          paymentAmount: String(task.paymentAmount ?? ""),
+          category: task.category || "Web Development",
+          difficulty: task.difficulty || "Intermediate",
+          requiredSkills: (task.requiredSkills || []).join(", "),
+          deadline: task.deadline && !response.isDeadlinePassed
+            ? toDateInputValue(new Date(task.deadline))
+            : "",
+        });
+      } catch (requestError) {
+        if (isMounted) {
+          setError(
+            requestError.response?.data?.message ||
+              "Unable to load this task for editing."
+          );
+        }
+      } finally {
+        if (isMounted) setIsLoadingTask(false);
+      }
+    }, 0);
+
+    return () => {
+      isMounted = false;
+      window.clearTimeout(timeoutId);
+    };
+  }, [taskId]);
+
   const descriptionLength = formData.description.trim().length;
+  const minimumDeadline = new Date();
+  minimumDeadline.setDate(minimumDeadline.getDate() + 1);
+  const minimumDeadlineValue = toDateInputValue(minimumDeadline);
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -38,6 +91,15 @@ function CreateTask() {
     const title = formData.title.trim();
     const description = formData.description.trim();
     const paymentAmount = Number(formData.paymentAmount);
+    const requiredSkills = [
+      ...new Set(
+        formData.requiredSkills
+          .split(",")
+          .map((skill) => skill.trim())
+          .filter(Boolean)
+          .map((skill) => skill.slice(0, 30))
+      ),
+    ];
 
     // Frontend validation matching the backend Zod schema
     if (title.length < 5 || title.length > 120) {
@@ -55,6 +117,25 @@ function CreateTask() {
       return;
     }
 
+    if (requiredSkills.length > MAX_TASK_SKILLS) {
+      setError(`Add no more than ${MAX_TASK_SKILLS} required skills.`);
+      return;
+    }
+
+    if (formData.requiredSkills.split(",").some((skill) => skill.trim().length > 30)) {
+      setError("Each required skill must be 30 characters or fewer.");
+      return;
+    }
+
+    let deadline;
+    if (formData.deadline) {
+      deadline = new Date(`${formData.deadline}T23:59:59`);
+      if (Number.isNaN(deadline.getTime()) || formData.deadline < minimumDeadlineValue) {
+        setError("Choose a deadline at least one day in the future.");
+        return;
+      }
+    }
+
     try {
       setIsSubmitting(true);
 
@@ -63,12 +144,23 @@ function CreateTask() {
         description,
         paymentAmount,
         currency: "INR",
+        category: formData.category,
+        difficulty: formData.difficulty,
+        requiredSkills,
+        ...(isEditing
+          ? { deadline: deadline || null }
+          : deadline
+            ? { deadline }
+            : {}),
       };
 
-      await createTask(taskData);
-
-      // Return to poster dashboard after successful creation
-      navigate("/poster/dashboard");
+      if (isEditing) {
+        await updateTask(taskId, taskData);
+        navigate("/my-tasks", { replace: true });
+      } else {
+        await createTask(taskData);
+        navigate("/poster/dashboard", { replace: true });
+      }
     } catch (error) {
       setError(
         error.response?.data?.message ||
@@ -79,12 +171,21 @@ function CreateTask() {
     }
   };
 
+  if (isLoadingTask) {
+    return (
+      <main className="mx-auto max-w-3xl px-5 py-12 sm:px-8">
+        <div className="h-8 w-56 animate-pulse rounded bg-slate-200" />
+        <div className="mt-8 h-96 animate-pulse rounded-2xl bg-slate-100" />
+      </main>
+    );
+  }
+
   return (
     <main className="min-h-[calc(100vh-64px)] bg-page px-5 py-10 sm:px-8">
       <div className="mx-auto max-w-3xl">
         {/* Back navigation */}
         <Link
-          to="/poster/dashboard"
+          to={isEditing ? "/my-tasks" : "/poster/dashboard"}
           className="inline-flex items-center gap-2 text-sm font-medium text-body transition hover:text-brand"
         >
           <ArrowLeft size={16} />
@@ -94,15 +195,17 @@ function CreateTask() {
         {/* Header */}
         <div className="mt-8">
           <p className="text-sm font-semibold text-brand">
-            CREATE A CHALLENGE
+            {isEditing ? "UPDATE A CHALLENGE" : "CREATE A CHALLENGE"}
           </p>
 
           <h1 className="mt-2 text-3xl font-bold tracking-tight text-heading">
-            Post a New Task
+            {isEditing ? "Edit Task" : "Post a New Task"}
           </h1>
 
           <p className="mt-3 text-body">
-            Describe your challenge clearly so the right applicants can find it.
+            {isEditing
+              ? "Update the challenge brief, requirements, reward, and deadline."
+              : "Describe your challenge clearly so the right applicants can find it."}
           </p>
         </div>
 
@@ -179,6 +282,82 @@ function CreateTask() {
             </div>
           </div>
 
+          {/* Challenge classification */}
+          <div className="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label htmlFor="category" className="mb-2 block text-sm font-semibold text-heading">
+                Category
+              </label>
+              <select
+                id="category"
+                name="category"
+                value={formData.category}
+                onChange={handleChange}
+                className="w-full rounded-lg border border-border bg-white px-4 py-3 text-sm text-heading outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/10"
+              >
+                {TASK_CATEGORIES.map((category) => (
+                  <option key={category} value={category}>{category}</option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label htmlFor="difficulty" className="mb-2 block text-sm font-semibold text-heading">
+                Difficulty level
+              </label>
+              <select
+                id="difficulty"
+                name="difficulty"
+                value={formData.difficulty}
+                onChange={handleChange}
+                className="w-full rounded-lg border border-border bg-white px-4 py-3 text-sm text-heading outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/10"
+              >
+                {TASK_DIFFICULTIES.map((difficulty) => (
+                  <option key={difficulty} value={difficulty}>{difficulty}</option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          {/* Required skills */}
+          <div>
+            <label htmlFor="requiredSkills" className="mb-2 block text-sm font-semibold text-heading">
+              Required skills <span className="font-normal text-muted">(optional)</span>
+            </label>
+            <input
+              id="requiredSkills"
+              name="requiredSkills"
+              type="text"
+              value={formData.requiredSkills}
+              onChange={handleChange}
+              maxLength={MAX_TASK_SKILLS * 31}
+              placeholder="React, Node.js, MongoDB, REST APIs"
+              className="w-full rounded-lg border border-border bg-white px-4 py-3 text-sm text-heading outline-none transition placeholder:text-slate-400 focus:border-brand focus:ring-2 focus:ring-brand/10"
+            />
+            <p className="mt-1.5 text-xs text-muted">
+              Separate skills with commas. Add up to {MAX_TASK_SKILLS} skills; each can be up to 30 characters.
+            </p>
+          </div>
+
+          {/* Optional deadline */}
+          <div>
+            <label htmlFor="deadline" className="mb-2 block text-sm font-semibold text-heading">
+              Application deadline <span className="font-normal text-muted">(optional)</span>
+            </label>
+            <input
+              id="deadline"
+              name="deadline"
+              type="date"
+              min={minimumDeadlineValue}
+              value={formData.deadline}
+              onChange={handleChange}
+              className="w-full rounded-lg border border-border bg-white px-4 py-3 text-sm text-heading outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/10 sm:max-w-xs"
+            />
+            <p className="mt-1.5 text-xs text-muted">
+              Leave blank if the challenge has no fixed deadline.
+            </p>
+          </div>
+
           {/* Payment */}
           <div>
             <label
@@ -233,15 +412,17 @@ function CreateTask() {
               {isSubmitting ? (
                 <>
                   <LoaderCircle size={17} className="animate-spin" />
-                  Creating Task...
+                  {isEditing ? "Saving Changes..." : "Creating Task..."}
                 </>
               ) : (
-                "Publish Task"
+                isEditing ? "Save Changes" : "Publish Task"
               )}
             </button>
 
             <p className="mt-3 text-xs text-muted">
-              Your task will be published with an open status.
+              {isEditing
+                ? "Only open challenges can be edited. Existing applications are preserved."
+                : "Your task will be published with an open status."}
             </p>
           </div>
         </form>

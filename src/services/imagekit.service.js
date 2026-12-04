@@ -19,7 +19,7 @@ const uploadResumeToImageKit = async(file)=>{
         file: file.buffer,
         fileName:`${fileId}.${ file.mimetype === 'application/pdf' ? 'pdf': 'docx'}` ,
 
-        folder:"/task-bridge/resumes",
+        folder: process.env.IK_RESUME_FOLDER || "/task-bridge/resumes",
         useUniqueFileName:false,
         isPrivateFile:true
     });

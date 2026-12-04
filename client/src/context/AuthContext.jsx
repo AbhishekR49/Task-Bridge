@@ -1,7 +1,5 @@
 
 import {
-  createContext,
-  useContext,
   useState,
   useEffect,
 } from "react";
@@ -17,7 +15,7 @@ import apiClient, {
   registerAuthFailureHandler,
 } from "../services/apiClient";
 
-const AuthContext = createContext(null);
+import { AuthContext } from "./authContext";
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
@@ -40,7 +38,7 @@ export const AuthProvider = ({ children }) => {
         if (isMounted) {
           setUser(userResponse.user);
         }
-      } catch (error) {
+      } catch {
         setAccessToken(null);
 
         if (isMounted) {
@@ -107,4 +105,3 @@ export const AuthProvider = ({ children }) => {
   );
 };
 
-export const useAuth = () => useContext(AuthContext);

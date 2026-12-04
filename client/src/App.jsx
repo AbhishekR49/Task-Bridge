@@ -13,6 +13,8 @@ import MyTasks from "./pages/MyTasks";
 import ExploreTasks from "./pages/ExploreTasks";
 import TaskDetails from "./pages/TaskDetails";
 import TaskApplications from "./pages/TaskApplications";
+import SavedTasks from "./pages/SavedTasks";
+import Notifications from "./pages/Notifications";
 
 function App() {
   return (
@@ -29,11 +31,13 @@ function App() {
 
          {/* Protected routes */}
         <Route element={<ProtectedRoute />}>
+          <Route path="/notifications" element={<Notifications />} />
           <Route element={<RoleBasedRoute  allowedRole ="applicant"/>}  >
            <Route
              path="/applicant/dashboard"
              element={<ApplicantDashboard />}
            />
+           <Route path="/saved-tasks" element={<SavedTasks />} />
           </Route>
 
           <Route element={<RoleBasedRoute allowedRole="poster" />}>
@@ -42,6 +46,7 @@ function App() {
                  element={<PosterDashboard />}
               />
               <Route path="/tasks/create" element={<CreateTask />} />
+              <Route path="/tasks/:id/edit" element={<CreateTask />} />
 
               <Route path="/my-tasks" element={<MyTasks />} />
 

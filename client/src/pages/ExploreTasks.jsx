@@ -1,9 +1,11 @@
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
   ArrowUpRight,
+  Bookmark,
+  BookmarkCheck,
   BriefcaseBusiness,
   CalendarDays,
   ChevronLeft,
@@ -16,13 +18,27 @@ import {
   Sparkles,
 } from "lucide-react";
 
-import { getTasks } from "../services/authService";
+import {
+  getTasks,
+  getSavedTasks,
+  saveTask,
+  removeSavedTask,
+} from "../services/authService";
+import { useAuth } from "../context/authContext";
+import { TASK_CATEGORIES, TASK_DIFFICULTIES } from "../constants/taskOptions";
 
 const FILTERS = [
   { label: "Open challenges", value: "open" },
   { label: "In progress", value: "in_progress" },
   { label: "Completed", value: "completed" },
   { label: "All challenges", value: "all" },
+];
+
+const SORT_OPTIONS = [
+  { label: "Newest first", value: "newest" },
+  { label: "Oldest first", value: "oldest" },
+  { label: "Reward: low to high", value: "reward_low" },
+  { label: "Reward: high to low", value: "reward_high" },
 ];
 
 const formatAmount = (amount, currency) => {
@@ -48,13 +64,18 @@ const statusStyles = {
   in_progress: "bg-blue-50 text-blue-700 border-blue-100",
   completed: "bg-violet-50 text-violet-700 border-violet-100",
   closed: "bg-slate-100 text-slate-600 border-slate-200",
+  expired: "bg-amber-50 text-amber-700 border-amber-100",
 };
 
 const formatStatus = (status) =>
   status?.replace("_", " ") || "Unknown";
 
 function ExploreTasks() {
+  const { user, isAuthenticated, isLoading: isAuthLoading } = useAuth();
   const [tasks, setTasks] = useState([]);
+  const [savedTaskIds, setSavedTaskIds] = useState(() => new Set());
+  const [savingTaskId, setSavingTaskId] = useState(null);
+  const [saveError, setSaveError] = useState("");
   const [pagination, setPagination] = useState({
     page: 1,
     limit: 6,
@@ -64,6 +85,10 @@ function ExploreTasks() {
 
   const [activeFilter, setActiveFilter] = useState("open");
   const [searchTerm, setSearchTerm] = useState("");
+  const [debouncedSearch, setDebouncedSearch] = useState("");
+  const [sortOption, setSortOption] = useState("newest");
+  const [categoryFilter, setCategoryFilter] = useState("");
+  const [difficultyFilter, setDifficultyFilter] = useState("");
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
 
@@ -75,6 +100,10 @@ function ExploreTasks() {
       const params = {
         page: pagination.page,
         limit: pagination.limit,
+        q: debouncedSearch || undefined,
+        sort: sortOption,
+        category: categoryFilter || undefined,
+        difficulty: difficultyFilter || undefined,
       };
 
       if (activeFilter !== "all") {
@@ -99,29 +128,96 @@ function ExploreTasks() {
     } finally {
       setIsLoading(false);
     }
-  }, [activeFilter, pagination.page, pagination.limit]);
+  }, [
+    activeFilter,
+    categoryFilter,
+    debouncedSearch,
+    difficultyFilter,
+    pagination.page,
+    pagination.limit,
+    sortOption,
+  ]);
 
   useEffect(() => {
-    fetchTasks();
+    const timeoutId = window.setTimeout(() => {
+      setDebouncedSearch(searchTerm.trim());
+      setPagination((previous) => ({ ...previous, page: 1 }));
+    }, 300);
+
+    return () => window.clearTimeout(timeoutId);
+  }, [searchTerm]);
+
+  useEffect(() => {
+    const timeoutId = window.setTimeout(() => {
+      fetchTasks();
+    }, 0);
+
+    return () => window.clearTimeout(timeoutId);
   }, [fetchTasks]);
 
-  const filteredTasks = useMemo(() => {
-    const query = searchTerm.trim().toLowerCase();
+  useEffect(() => {
+    let isMounted = true;
 
-    if (!query) return tasks;
+    if (isAuthLoading) {
+      return () => {
+        isMounted = false;
+      };
+    }
 
-    return tasks.filter((task) => {
-      const title = task.title?.toLowerCase() || "";
-      const description = task.description?.toLowerCase() || "";
-      const poster = task.posterId?.name?.toLowerCase() || "";
+    if (!isAuthenticated || user?.role !== "applicant") {
+      return () => {
+        isMounted = false;
+      };
+    }
 
-      return (
-        title.includes(query) ||
-        description.includes(query) ||
-        poster.includes(query)
+    getSavedTasks()
+      .then((response) => {
+        if (isMounted) {
+          setSavedTaskIds(
+            new Set((response.savedTasks || []).map((task) => task._id))
+          );
+        }
+      })
+      .catch(() => {
+        if (isMounted) {
+          setSaveError("Saved tasks could not be loaded. Refresh the page to try again.");
+        }
+      });
+
+    return () => {
+      isMounted = false;
+    };
+  }, [isAuthLoading, isAuthenticated, user?.role]);
+
+  const handleToggleSaved = async (taskId) => {
+    const isSaved = savedTaskIds.has(taskId);
+
+    try {
+      setSavingTaskId(taskId);
+      setSaveError("");
+
+      if (isSaved) {
+        await removeSavedTask(taskId);
+        setSavedTaskIds((current) => {
+          const next = new Set(current);
+          next.delete(taskId);
+          return next;
+        });
+      } else {
+        await saveTask(taskId);
+        setSavedTaskIds((current) => new Set(current).add(taskId));
+      }
+    } catch (requestError) {
+      setSaveError(
+        requestError.response?.data?.message ||
+          "We couldn't update your saved tasks. Please try again."
       );
-    });
-  }, [tasks, searchTerm]);
+    } finally {
+      setSavingTaskId(null);
+    }
+  };
+
+  const filteredTasks = tasks;
 
   const handleFilterChange = (value) => {
     setActiveFilter(value);
@@ -295,26 +391,96 @@ function ExploreTasks() {
               })}
             </div>
 
-            <div className="relative w-full lg:max-w-sm">
-              <Search
-                size={18}
-                className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
-              />
+            <div className="flex w-full flex-col gap-3 sm:flex-row lg:max-w-xl">
+              <label className="relative min-w-0 flex-1">
+                <span className="sr-only">Search all challenges</span>
+                <Search
+                  size={18}
+                  className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
+                />
+                <input
+                  type="search"
+                  value={searchTerm}
+                  onChange={(event) => setSearchTerm(event.target.value)}
+                  placeholder="Search all challenges..."
+                  maxLength={80}
+                  className="w-full rounded-xl border border-slate-200 bg-[#F8FAFD] py-3 pl-11 pr-4 text-sm text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-blue-400 focus:ring-4 focus:ring-blue-50"
+                />
+              </label>
 
-              <input
-                type="search"
-                value={searchTerm}
-                onChange={(event) => setSearchTerm(event.target.value)}
-                placeholder="Search these results..."
-                className="w-full rounded-xl border border-slate-200 bg-[#F8FAFD] py-3 pl-11 pr-4 text-sm text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-blue-400 focus:ring-4 focus:ring-blue-50"
-              />
+              <label className="sm:w-52">
+                <span className="sr-only">Sort challenges</span>
+                <select
+                  value={sortOption}
+                  onChange={(event) => {
+                    setSortOption(event.target.value);
+                    setPagination((previous) => ({ ...previous, page: 1 }));
+                  }}
+                  className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-medium text-slate-700 outline-none transition focus:border-blue-400 focus:ring-4 focus:ring-blue-50"
+                >
+                  {SORT_OPTIONS.map((option) => (
+                    <option key={option.value} value={option.value}>
+                      {option.label}
+                    </option>
+                  ))}
+                </select>
+              </label>
             </div>
           </div>
 
+          <div className="mt-4 grid gap-3 border-t border-slate-100 pt-4 sm:grid-cols-2">
+            <label>
+              <span className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-slate-500">
+                Category
+              </span>
+              <select
+                value={categoryFilter}
+                onChange={(event) => {
+                  setCategoryFilter(event.target.value);
+                  setPagination((previous) => ({ ...previous, page: 1 }));
+                }}
+                className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-medium text-slate-700 outline-none transition focus:border-blue-400 focus:ring-4 focus:ring-blue-50"
+              >
+                <option value="">All categories</option>
+                {TASK_CATEGORIES.map((category) => (
+                  <option key={category} value={category}>{category}</option>
+                ))}
+              </select>
+            </label>
+
+            <label>
+              <span className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-slate-500">
+                Difficulty
+              </span>
+              <select
+                value={difficultyFilter}
+                onChange={(event) => {
+                  setDifficultyFilter(event.target.value);
+                  setPagination((previous) => ({ ...previous, page: 1 }));
+                }}
+                className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-medium text-slate-700 outline-none transition focus:border-blue-400 focus:ring-4 focus:ring-blue-50"
+              >
+                <option value="">All difficulty levels</option>
+                {TASK_DIFFICULTIES.map((difficulty) => (
+                  <option key={difficulty} value={difficulty}>{difficulty}</option>
+                ))}
+              </select>
+            </label>
+          </div>
+
           <p className="mt-3 text-xs text-slate-400">
-            Search filters the challenges on the current page.
+            Search matches titles, descriptions, and required skills across all pages.
           </p>
         </div>
+
+        {saveError && (
+          <div
+            role="alert"
+            className="mt-5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800"
+          >
+            {saveError}
+          </div>
+        )}
 
         {/* Results */}
         <div className="mt-9">
@@ -405,22 +571,69 @@ function ExploreTasks() {
                         <Code2 size={21} />
                       </div>
 
+                      {isAuthenticated && user?.role === "applicant" && (
+                        <button
+                          type="button"
+                          onClick={() => handleToggleSaved(task._id)}
+                          disabled={savingTaskId === task._id}
+                          aria-label={savedTaskIds.has(task._id) ? "Remove saved task" : "Save task"}
+                          title={savedTaskIds.has(task._id) ? "Remove from saved tasks" : "Save task"}
+                          className={
+                            savedTaskIds.has(task._id)
+                              ? "inline-flex h-9 w-9 items-center justify-center rounded-full border border-blue-200 bg-blue-50 text-blue-700 disabled:opacity-50"
+                              : "inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-500 transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700 disabled:opacity-50"
+                          }
+                        >
+                          {savedTaskIds.has(task._id) ? (
+                            <BookmarkCheck size={17} />
+                          ) : (
+                            <Bookmark size={17} />
+                          )}
+                        </button>
+                      )}
+
                       <span
                         className={`rounded-full border px-3 py-1.5 text-xs font-semibold capitalize ${
-                          statusStyles[task.status] ||
+                          statusStyles[task.isDeadlinePassed ? "expired" : task.status] ||
                           "border-slate-200 bg-slate-50 text-slate-600"
                         }`}
                       >
-                        {formatStatus(task.status)}
+                        {task.isDeadlinePassed ? "Deadline passed" : formatStatus(task.status)}
                       </span>
                     </div>
 
+                    {/* Challenge metadata */}
+                    <div className="mt-4 flex flex-wrap items-center gap-2">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-2.5 py-1 text-xs font-semibold text-blue-700">
+                        <Layers3 size={12} />
+                        {task.category || "Web Development"}
+                      </span>
+                      <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600">
+                        {task.difficulty || "Intermediate"}
+                      </span>
+                    </div>
+
+                    {task.requiredSkills?.length > 0 && (
+                      <div className="mt-3 flex flex-wrap gap-1.5">
+                        {task.requiredSkills.slice(0, 3).map((skill) => (
+                          <span key={skill} className="rounded-md border border-slate-200 px-2 py-1 text-[11px] font-medium text-slate-500">
+                            {skill}
+                          </span>
+                        ))}
+                        {task.requiredSkills.length > 3 && (
+                          <span className="px-1 py-1 text-[11px] font-semibold text-slate-400">
+                            +{task.requiredSkills.length - 3} more
+                          </span>
+                        )}
+                      </div>
+                    )}
+
                     {/* Content */}
-                    <h3 className="mt-6 text-xl font-bold leading-7 text-[#172B4D] transition group-hover:text-blue-700">
+                    <h3 className="mt-6 min-w-0 break-words [overflow-wrap:anywhere] line-clamp-2 text-xl font-bold leading-7 text-[#172B4D] transition group-hover:text-blue-700">
                       {task.title}
                     </h3>
 
-                    <p className="mt-3 line-clamp-3 flex-1 text-sm leading-7 text-slate-500">
+                    <p className="mt-3 min-w-0 line-clamp-3 flex-1 break-words [overflow-wrap:anywhere] text-sm leading-7 text-slate-500">
                       {task.description}
                     </p>
 

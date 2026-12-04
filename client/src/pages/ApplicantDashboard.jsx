@@ -144,7 +144,7 @@ const [applicationsError, setApplicationsError] = useState("");
         </div>
 
         <Link
-          to="/"
+          to="/tasks"
           className="inline-flex items-center gap-2 self-start rounded-lg bg-brand px-5 py-3 text-sm font-semibold text-white transition hover:bg-brand-hover"
         >
           Explore Tasks
@@ -215,6 +215,13 @@ const [applicationsError, setApplicationsError] = useState("");
       <p className="text-sm font-medium text-red-700">
         {applicationsError}
       </p>
+      <button
+        type="button"
+        onClick={() => window.location.reload()}
+        className="mt-3 text-sm font-bold text-red-700 underline"
+      >
+        Reload dashboard
+      </button>
     </div>
   ) : applications.length === 0 ? (
     <div className="mt-6 rounded-2xl border border-border bg-surface px-6 py-10 text-center">
@@ -269,6 +276,22 @@ const [applicationsError, setApplicationsError] = useState("");
                   Posted by{" "}
                   {task?.posterId?.name || "Unknown poster"}
                 </p>
+
+                {task && (
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    <span className="rounded-full bg-blue-50 px-2.5 py-1 text-xs font-semibold text-blue-700">
+                      {task.category || "Web Development"}
+                    </span>
+                    <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600">
+                      {task.difficulty || "Intermediate"}
+                    </span>
+                    {task.deadline && (
+                      <span className="rounded-full bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-700">
+                        Deadline {new Date(task.deadline).toLocaleDateString("en-IN")}
+                      </span>
+                    )}
+                  </div>
+                )}
 
                 <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted">
                   <span className="flex items-center gap-1.5">
@@ -326,31 +349,7 @@ const [applicationsError, setApplicationsError] = useState("");
   )}
 </section>
 
-      {/* Empty state */}
-      {stats?.total === 0 && (
-        <section className="mt-10 rounded-2xl border border-border bg-surface px-6 py-12 text-center">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-soft-blue">
-            <BriefcaseBusiness size={26} className="text-brand" />
-          </div>
 
-          <h2 className="mt-4 text-xl font-semibold text-heading">
-            Your journey starts here
-          </h2>
-
-          <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-body">
-            You haven't applied to any challenges yet. Explore available
-            tasks and find opportunities to showcase your skills.
-          </p>
-
-          <Link
-            to="/"
-            className="mt-6 inline-flex items-center gap-2 rounded-lg bg-brand px-5 py-3 text-sm font-semibold text-white transition hover:bg-brand-hover"
-          >
-            Find your first task
-            <ArrowRight size={16} />
-          </Link>
-        </section>
-      )}
     </main>
   );
 }

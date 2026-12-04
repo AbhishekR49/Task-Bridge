@@ -12,6 +12,7 @@ import {
   Clock3,
   Code2,
   FileText,
+  Layers3,
   LoaderCircle,
   LockKeyhole,
   Send,
@@ -19,8 +20,8 @@ import {
   Upload,
 } from "lucide-react";
 
-import { getTaskById, applyToTask } from "../services/authService";
-import { useAuth } from "../context/AuthContext";
+import { getTaskById, applyToTask, getMyApplications } from "../services/authService";
+import { useAuth } from "../context/authContext";
 
 const formatAmount = (amount, currency) => {
   const value = Number(amount).toLocaleString("en-IN");
@@ -42,7 +43,7 @@ const formatDate = (date) => {
 
 function TaskDetails() {
   const { id } = useParams();
-  const { user, isAuthenticated } = useAuth();
+  const { user, isAuthenticated, isLoading: isAuthLoading } = useAuth();
 
   const [task, setTask] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -53,6 +54,9 @@ function TaskDetails() {
   const [applicationError, setApplicationError] = useState("");
   const [applicationSuccess, setApplicationSuccess] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [existingApplication, setExistingApplication] = useState(null);
+  const [isCheckingApplication, setIsCheckingApplication] = useState(false);
+  const [applicationStatusError, setApplicationStatusError] = useState("");
 
   useEffect(() => {
     let isMounted = true;
@@ -65,7 +69,10 @@ function TaskDetails() {
         const response = await getTaskById(id);
 
         if (isMounted) {
-          setTask(response.task);
+          setTask({
+            ...response.task,
+            isDeadlinePassed: response.isDeadlinePassed,
+          });
         }
       } catch (error) {
         if (isMounted) {
@@ -88,6 +95,41 @@ function TaskDetails() {
     };
   }, [id]);
 
+  useEffect(() => {
+    if (isAuthLoading) return undefined;
+
+    if (!isAuthenticated || user?.role !== "applicant") {
+      return undefined;
+    }
+
+    let isMounted = true;
+    const timeoutId = window.setTimeout(async () => {
+      try {
+        setIsCheckingApplication(true);
+        setApplicationStatusError("");
+        const response = await getMyApplications();
+        const application = (response.applications || []).find((item) => {
+          const appliedTaskId = item.taskId?._id || item.taskId;
+          return String(appliedTaskId) === String(id);
+        });
+        if (isMounted) setExistingApplication(application || null);
+      } catch (requestError) {
+        if (isMounted) {
+          setApplicationStatusError(
+            requestError.response?.data?.message ||
+              "Unable to verify whether you have already applied."
+          );
+        }
+      } finally {
+        if (isMounted) setIsCheckingApplication(false);
+      }
+    }, 0);
+
+    return () => {
+      isMounted = false;
+      window.clearTimeout(timeoutId);
+    };
+  }, [id, isAuthLoading, isAuthenticated, user?.role]);
   const handleApplicationSubmit = async (event) => {
     event.preventDefault();
 
@@ -175,7 +217,8 @@ function TaskDetails() {
     );
   }
 
-  const isOpen = task.status === "open";
+  const deadlinePassed = Boolean(task.isDeadlinePassed);
+  const isOpen = task.status === "open" && !deadlinePassed;
   const isApplicant = user?.role === "applicant";
 
   return (
@@ -209,11 +252,11 @@ function TaskDetails() {
                     : "bg-white/10 text-slate-300"
                 }`}
               >
-                {task.status?.replace("_", " ")}
+                {deadlinePassed ? "deadline passed" : task.status?.replace("_", " ")}
               </span>
             </div>
 
-            <h1 className="mt-6 text-3xl font-bold leading-tight tracking-tight text-white sm:text-5xl">
+            <h1 className="mt-6 min-w-0 break-words [overflow-wrap:anywhere] text-3xl font-bold leading-tight tracking-tight text-white sm:text-5xl">
               {task.title}
             </h1>
 
@@ -268,6 +311,61 @@ function TaskDetails() {
             </div>
           </div>
 
+          {/* Challenge metadata */}
+          <article className="rounded-3xl border border-slate-200/80 bg-white p-7 shadow-sm sm:p-9">
+            <div className="grid gap-5 sm:grid-cols-3">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                  Category
+                </p>
+                <p className="mt-2 inline-flex items-center gap-2 text-sm font-bold text-slate-800">
+                  <Layers3 size={16} className="text-blue-600" />
+                  {task.category || "Web Development"}
+                </p>
+              </div>
+
+              <div>
+                <p className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                  Difficulty
+                </p>
+                <p className="mt-2 text-sm font-bold text-slate-800">
+                  {task.difficulty || "Intermediate"}
+                </p>
+              </div>
+
+              <div>
+                <p className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                  Application deadline
+                </p>
+                <p className="mt-2 text-sm font-bold text-slate-800">
+                  {task.deadline ? formatDate(task.deadline) : "No fixed deadline"}
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-6 border-t border-slate-100 pt-5">
+              <p className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                Required skills
+              </p>
+              {task.requiredSkills?.length > 0 ? (
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {task.requiredSkills.map((skill) => (
+                    <span
+                      key={skill}
+                      className="rounded-lg border border-blue-100 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              ) : (
+                <p className="mt-2 text-sm text-slate-500">
+                  The poster has not listed specific required skills.
+                </p>
+              )}
+            </div>
+          </article>
+
           {/* Description */}
           <article className="rounded-3xl border border-slate-200/80 bg-white p-7 shadow-sm sm:p-9">
             <div className="flex items-center gap-3">
@@ -286,7 +384,7 @@ function TaskDetails() {
               </div>
             </div>
 
-            <div className="mt-7 whitespace-pre-wrap text-sm leading-8 text-slate-600 sm:text-base">
+            <div className="mt-7 min-w-0 whitespace-pre-wrap break-words [overflow-wrap:anywhere] text-sm leading-8 text-slate-600 sm:text-base">
               {task.description}
             </div>
           </article>
@@ -353,7 +451,7 @@ function TaskDetails() {
                   </h3>
 
                   <p className="mt-2 text-sm leading-6 text-slate-500">
-                    This challenge is no longer accepting applications.
+                    {deadlinePassed ? "The application deadline has passed." : "This challenge is no longer accepting applications."}
                   </p>
                 </div>
               ) : !isAuthenticated ? (
@@ -394,6 +492,29 @@ function TaskDetails() {
                     You are signed in as a poster. Switch to an applicant
                     account to apply for challenges.
                   </p>
+                </div>
+              ) : isCheckingApplication ? (
+                <div className="rounded-2xl bg-slate-50 p-6 text-center">
+                  <LoaderCircle size={24} className="mx-auto animate-spin text-blue-600" />
+                  <p className="mt-3 text-sm font-semibold text-slate-700">Checking your application...</p>
+                </div>
+              ) : applicationStatusError ? (
+                <div role="alert" className="rounded-2xl border border-red-100 bg-red-50 p-5 text-center">
+                  <p className="text-sm leading-6 text-red-700">{applicationStatusError}</p>
+                  <button type="button" onClick={() => window.location.reload()} className="mt-3 text-sm font-bold text-red-800 underline">Refresh and try again</button>
+                </div>
+              ) : existingApplication ? (
+                <div className="rounded-2xl border border-blue-100 bg-blue-50/70 p-5">
+                  <div className="flex items-center gap-2 text-blue-800">
+                    <CheckCircle2 size={20} />
+                    <h3 className="font-bold">You have already applied</h3>
+                  </div>
+                  <p className="mt-2 text-sm leading-6 text-slate-600">Your application is on record. You can follow its progress from your applicant dashboard.</p>
+                  <div className="mt-4 flex items-center justify-between gap-3 rounded-xl bg-white px-4 py-3">
+                    <span className="text-xs font-semibold uppercase tracking-wide text-slate-500">Application status</span>
+                    <span className={existingApplication.status === "accepted" ? "rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold capitalize text-emerald-700" : existingApplication.status === "rejected" ? "rounded-full bg-red-50 px-3 py-1 text-xs font-bold capitalize text-red-700" : "rounded-full bg-amber-50 px-3 py-1 text-xs font-bold capitalize text-amber-700"}>{existingApplication.status || "pending"}</span>
+                  </div>
+                  <Link to="/applicant/dashboard" className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#102443] px-5 py-3 text-sm font-bold text-white transition hover:bg-blue-900">View my applications <ArrowUpRight size={16} /></Link>
                 </div>
               ) : applicationSuccess ? (
                 <div className="rounded-2xl border border-emerald-100 bg-emerald-50 p-5 text-center">

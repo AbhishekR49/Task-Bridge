@@ -12,11 +12,10 @@ import {
   CheckCircle2,
 } from "lucide-react";
 
-import { useAuth } from "../context/AuthContext";
+import { useAuth } from "../context/authContext";
 
 function Login() {
   const [showPassword, setShowPassword] = useState(false);
-  const [rememberMe, setRememberMe] = useState(false);
 
   const [formData, setFormData] = useState({
     email: "",
@@ -79,10 +78,7 @@ const handleSubmit = async (e) => {
     });
 
     setSuccessMessage(response.message);
-
-    console.log("Logged-in user:", response.user);
-
-    navigate("/", { replace: true });
+    navigate("/tasks", { replace: true });
 
   } catch (error) {
     console.error("Login error:", error);
@@ -273,31 +269,6 @@ const handleSubmit = async (e) => {
                   {errors.password}
                 </p>
               )}
-            </div>
-
-            {/* Remember me and forgot password */}
-            <div className="flex items-center justify-between gap-3">
-
-              <label className="flex cursor-pointer items-center gap-2 text-sm text-body">
-                <input
-                  type="checkbox"
-                  checked={rememberMe}
-                  onChange={(e) => setRememberMe(e.target.checked)}
-                  className="h-4 w-4 rounded border-border accent-blue-600"
-                />
-                Remember me
-              </label>
-
-              <button
-                type="button"
-                onClick={() =>
-                  alert("Forgot password functionality will be implemented later.")
-                }
-                className="text-sm font-medium text-brand transition hover:text-brand-hover"
-              >
-                Forgot password?
-              </button>
-
             </div>
 
             {/* Success message */}
