@@ -131,11 +131,11 @@ const handleSubmit = async (e) => {
 
 
   return (
-    <div  className="min-h-screen bg-[#EAF1FB] px-4 py-6 sm:px-6 lg:py-8">
-     <div className="mx-auto grid w-full max-w-5xl overflow-hidden rounded-2xl border border-blue-100 bg-[#F4F8FF] shadow-lg lg:grid-cols-2">
+    <div  className="min-h-screen bg-[#f5f8fc] px-4 py-6 sm:px-6 lg:py-8">
+     <div className="mx-auto grid w-full max-w-5xl overflow-hidden rounded-2xl border border-blue-100 bg-[#ffffff] shadow-lg lg:grid-cols-2">
 
         {/* Left: Branding panel */}
-        <div className="relative hidden flex-col justify-between overflow-hidden bg-[#0F2347] p-7 text-white lg:flex xl:p-8">
+        <div className="relative hidden flex-col justify-between overflow-hidden bg-[#121a2d] p-7 text-white lg:flex xl:p-8">
 
           <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-blue-500/10 blur-3xl" />
 

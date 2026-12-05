@@ -6,7 +6,7 @@ import {
   LogOut,
   Menu,
   Plus,
-  Sparkles,
+  Bridge,
   X,
 } from "lucide-react";
 
@@ -17,15 +17,15 @@ const navLinkClass = ({ isActive }) =>
   [
     "rounded-full px-3.5 py-2 text-[13px] font-semibold transition-colors",
     isActive
-      ? "bg-[#f0edff] text-[#5636d8]"
-      : "text-[#4f566e] hover:bg-[#f7f5ff] hover:text-[#171b32]",
+      ? "bg-[#eff4ff] text-[#315fea]"
+      : "text-[#4f566e] hover:bg-[#f5f8ff] hover:text-[#171b32]",
   ].join(" ");
 
 function Brand() {
   return (
     <Link to="/" className="group inline-flex shrink-0 items-center gap-2.5" aria-label="TaskBridge home">
-      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#7958f4] to-[#4e35c7] text-white shadow-md shadow-violet-500/20 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-105">
-        <Sparkles size={19} strokeWidth={2.3} />
+      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#315fea] to-[#244fd4] text-white shadow-md shadow-blue-500/20 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-105">
+        <Bridge size={19} weight="regular" />
       </span>
       <span className="text-[19px] font-extrabold tracking-[-0.055em] text-[#11162a]">
         TaskBridge
@@ -57,10 +57,10 @@ function Navbar() {
           <NavLink to="/tasks" className={navLinkClass}>
             Explore Challenges
           </NavLink>
-          <Link to="/#how-it-works" className="rounded-full px-3.5 py-2 text-[13px] font-semibold text-[#4f566e] transition-colors hover:bg-[#f7f5ff] hover:text-[#171b32]">
+          <Link to="/#how-it-works" className="rounded-full px-3.5 py-2 text-[13px] font-semibold text-[#4f566e] transition-colors hover:bg-[#f5f8ff] hover:text-[#171b32]">
             How it Works
           </Link>
-          <Link to="/#audiences" className="rounded-full px-3.5 py-2 text-[13px] font-semibold text-[#4f566e] transition-colors hover:bg-[#f7f5ff] hover:text-[#171b32]">
+          <Link to="/#audiences" className="rounded-full px-3.5 py-2 text-[13px] font-semibold text-[#4f566e] transition-colors hover:bg-[#f5f8ff] hover:text-[#171b32]">
             For Companies
           </Link>
         </nav>
@@ -73,15 +73,15 @@ function Navbar() {
               {user?.role === "poster" && (
                 <Link
                   to="/tasks/create"
-                  className="tb-button inline-flex items-center gap-2 rounded-xl bg-[#6544e8] px-4 py-2.5 text-sm font-bold text-white"
+                  className="tb-button inline-flex items-center gap-2 rounded-xl bg-[#315fea] px-4 py-2.5 text-sm font-bold text-white"
                 >
                   <Plus size={16} />
                   Post a Challenge
                 </Link>
               )}
               <NotificationBell />
-              <Link to={dashboardPath} className="flex items-center gap-2.5 rounded-full border border-[#ececf4] bg-white py-1.5 pl-1.5 pr-3 transition hover:border-[#d8d2f8] hover:bg-[#fbfaff]">
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#e9e4ff] text-sm font-extrabold text-[#5b3bda]">
+              <Link to={dashboardPath} className="flex items-center gap-2.5 rounded-full border border-[#ececf4] bg-white py-1.5 pl-1.5 pr-3 transition hover:border-[#dce7ff] hover:bg-[#fbfcff]">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#e2ebff] text-sm font-extrabold text-[#315fea]">
                   {user?.name?.trim()?.charAt(0)?.toUpperCase() || "U"}
                 </span>
                 <span className="max-w-24 truncate text-sm font-bold text-[#252a40]">
@@ -101,7 +101,7 @@ function Navbar() {
             </>
           ) : (
             <>
-              <Link to="/login" className="rounded-full px-4 py-2.5 text-sm font-bold text-[#242940] transition hover:bg-[#f7f5ff]">
+              <Link to="/login" className="rounded-full px-4 py-2.5 text-sm font-bold text-[#242940] transition hover:bg-[#f5f8ff]">
                 Log in
               </Link>
               <Link to="/register" className="tb-button inline-flex items-center gap-2 rounded-xl bg-[#11162a] px-5 py-2.5 text-sm font-bold text-white shadow-sm">
@@ -114,7 +114,7 @@ function Navbar() {
 
         <button
           type="button"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#e6e5ef] text-[#424961] transition hover:bg-[#f5f3ff] lg:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#e6e5ef] text-[#424961] transition hover:bg-[#eff4ff] lg:hidden"
           onClick={() => setMobileOpen((open) => !open)}
           aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={mobileOpen}
@@ -134,20 +134,20 @@ function Navbar() {
             <NavLink to="/tasks" onClick={closeMobileMenu} className={navLinkClass}>
               Explore Challenges
             </NavLink>
-            <Link to="/#how-it-works" onClick={closeMobileMenu} className="rounded-full px-3.5 py-2.5 text-sm font-semibold text-[#4f566e] hover:bg-[#f7f5ff]">
+            <Link to="/#how-it-works" onClick={closeMobileMenu} className="rounded-full px-3.5 py-2.5 text-sm font-semibold text-[#4f566e] hover:bg-[#f5f8ff]">
               How it Works
             </Link>
-            <Link to="/#audiences" onClick={closeMobileMenu} className="rounded-full px-3.5 py-2.5 text-sm font-semibold text-[#4f566e] hover:bg-[#f7f5ff]">
+            <Link to="/#audiences" onClick={closeMobileMenu} className="rounded-full px-3.5 py-2.5 text-sm font-semibold text-[#4f566e] hover:bg-[#f5f8ff]">
               For Companies
             </Link>
 
             {isAuthenticated ? (
               <>
-                <Link to={dashboardPath} onClick={closeMobileMenu} className="mt-2 rounded-xl bg-[#f3f0ff] px-4 py-3 text-sm font-bold text-[#5636d8]">
+                <Link to={dashboardPath} onClick={closeMobileMenu} className="mt-2 rounded-xl bg-[#eff4ff] px-4 py-3 text-sm font-bold text-[#315fea]">
                   <span className="inline-flex items-center gap-2"><LayoutDashboard size={16} /> Dashboard</span>
                 </Link>
                 {user?.role === "poster" && (
-                  <Link to="/tasks/create" onClick={closeMobileMenu} className="mt-2 rounded-xl bg-[#6544e8] px-4 py-3 text-sm font-bold text-white">
+                  <Link to="/tasks/create" onClick={closeMobileMenu} className="mt-2 rounded-xl bg-[#315fea] px-4 py-3 text-sm font-bold text-white">
                     <span className="inline-flex items-center gap-2"><Plus size={16} /> Post a Challenge</span>
                   </Link>
                 )}

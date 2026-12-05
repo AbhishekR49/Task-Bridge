@@ -177,7 +177,7 @@ function TaskDetails() {
 
   if (isLoading) {
     return (
-      <div className="flex min-h-[70vh] items-center justify-center bg-[#F4F7FC]">
+      <div className="flex min-h-[70vh] items-center justify-center bg-[#f5f8fc]">
         <div className="text-center">
           <LoaderCircle
             size={34}
@@ -193,11 +193,11 @@ function TaskDetails() {
 
   if (pageError || !task) {
     return (
-      <div className="flex min-h-[70vh] items-center justify-center bg-[#F4F7FC] px-5">
+      <div className="flex min-h-[70vh] items-center justify-center bg-[#f5f8fc] px-5">
         <div className="max-w-md rounded-3xl border border-slate-200 bg-white p-9 text-center shadow-sm">
           <Code2 size={35} className="mx-auto text-slate-400" />
 
-          <h2 className="mt-5 text-2xl font-bold text-[#172B4D]">
+          <h2 className="mt-5 text-2xl font-bold text-[#121a2d]">
             Challenge not found
           </h2>
 
@@ -207,7 +207,7 @@ function TaskDetails() {
 
           <Link
             to="/tasks"
-            className="mt-7 inline-flex items-center gap-2 rounded-xl bg-[#102443] px-5 py-3 text-sm font-semibold text-white hover:bg-blue-900"
+            className="mt-7 inline-flex items-center gap-2 rounded-xl bg-[#121a2d] px-5 py-3 text-sm font-semibold text-white hover:bg-blue-900"
           >
             <ArrowLeft size={16} />
             Back to challenges
@@ -222,10 +222,10 @@ function TaskDetails() {
   const isApplicant = user?.role === "applicant";
 
   return (
-    <main className="min-h-screen bg-[#F4F7FC]">
+    <main className="min-h-screen bg-[#f5f8fc]">
 
       {/* Header */}
-      <section className="relative overflow-hidden bg-[#102443]">
+      <section className="relative overflow-hidden bg-[#121a2d]">
         <div className="pointer-events-none absolute -right-20 -top-40 h-96 w-96 rounded-full bg-blue-500/20 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-40 left-1/3 h-80 w-80 rounded-full bg-emerald-400/10 blur-3xl" />
 
@@ -287,7 +287,7 @@ function TaskDetails() {
         <div className="space-y-7">
 
           {/* Reward */}
-          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#174B9B] to-[#102443] p-7 text-white shadow-lg shadow-blue-950/10 sm:p-9">
+          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#315fea] to-[#121a2d] p-7 text-white shadow-lg shadow-blue-950/10 sm:p-9">
             <div className="pointer-events-none absolute -right-10 -top-16 h-52 w-52 rounded-full border-[25px] border-white/5" />
 
             <div className="relative flex items-center justify-between gap-4">
@@ -378,7 +378,7 @@ function TaskDetails() {
                   The challenge
                 </p>
 
-                <h2 className="mt-1 text-xl font-bold text-[#172B4D]">
+                <h2 className="mt-1 text-xl font-bold text-[#121a2d]">
                   What you'll be working on
                 </h2>
               </div>
@@ -401,7 +401,7 @@ function TaskDetails() {
                   Opportunity posted by
                 </p>
 
-                <h2 className="mt-1 text-xl font-bold text-[#172B4D]">
+                <h2 className="mt-1 text-xl font-bold text-[#121a2d]">
                   {task.posterId?.name || "Task poster"}
                 </h2>
               </div>
@@ -419,7 +419,7 @@ function TaskDetails() {
         <aside className="lg:sticky lg:top-8 lg:self-start">
           <div className="overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-lg shadow-blue-950/5">
 
-            <div className="bg-[#102443] p-6 text-white">
+            <div className="bg-[#121a2d] p-6 text-white">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold uppercase tracking-widest text-emerald-300">
                   Take the next step
@@ -446,7 +446,7 @@ function TaskDetails() {
                     className="mx-auto text-slate-400"
                   />
 
-                  <h3 className="mt-3 font-bold text-[#172B4D]">
+                  <h3 className="mt-3 font-bold text-[#121a2d]">
                     Applications unavailable
                   </h3>
 
@@ -460,7 +460,7 @@ function TaskDetails() {
                     <LockKeyhole size={25} />
                   </div>
 
-                  <h3 className="mt-4 font-bold text-[#172B4D]">
+                  <h3 className="mt-4 font-bold text-[#121a2d]">
                     Login to apply
                   </h3>
 
@@ -471,7 +471,7 @@ function TaskDetails() {
 
                   <Link
                     to="/login"
-                    className="mt-6 flex items-center justify-center gap-2 rounded-xl bg-[#102443] px-5 py-3.5 text-sm font-bold text-white transition hover:bg-blue-900"
+                    className="mt-6 flex items-center justify-center gap-2 rounded-xl bg-[#121a2d] px-5 py-3.5 text-sm font-bold text-white transition hover:bg-blue-900"
                   >
                     Login to continue
                     <ChevronRight size={17} />
@@ -484,7 +484,7 @@ function TaskDetails() {
                     className="mx-auto text-amber-600"
                   />
 
-                  <h3 className="mt-3 font-bold text-[#172B4D]">
+                  <h3 className="mt-3 font-bold text-[#121a2d]">
                     Applicant accounts only
                   </h3>
 
@@ -514,7 +514,7 @@ function TaskDetails() {
                     <span className="text-xs font-semibold uppercase tracking-wide text-slate-500">Application status</span>
                     <span className={existingApplication.status === "accepted" ? "rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold capitalize text-emerald-700" : existingApplication.status === "rejected" ? "rounded-full bg-red-50 px-3 py-1 text-xs font-bold capitalize text-red-700" : "rounded-full bg-amber-50 px-3 py-1 text-xs font-bold capitalize text-amber-700"}>{existingApplication.status || "pending"}</span>
                   </div>
-                  <Link to="/applicant/dashboard" className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#102443] px-5 py-3 text-sm font-bold text-white transition hover:bg-blue-900">View my applications <ArrowUpRight size={16} /></Link>
+                  <Link to="/applicant/dashboard" className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#121a2d] px-5 py-3 text-sm font-bold text-white transition hover:bg-blue-900">View my applications <ArrowUpRight size={16} /></Link>
                 </div>
               ) : applicationSuccess ? (
                 <div className="rounded-2xl border border-emerald-100 bg-emerald-50 p-5 text-center">

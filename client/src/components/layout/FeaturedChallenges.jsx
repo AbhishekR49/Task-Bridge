@@ -64,7 +64,7 @@ function FeaturedChallenges() {
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
         <div className="flex flex-col gap-5 border-b border-[#ececf4] pb-7 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl">
-            <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#6544e8]">
+            <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#315fea]">
               The challenge board
             </p>
             <h2 className="mt-3 text-3xl font-extrabold tracking-[-0.05em] text-[#11162a] sm:text-[40px]">
@@ -76,7 +76,7 @@ function FeaturedChallenges() {
           </div>
           <Link
             to="/tasks"
-            className="inline-flex w-fit items-center gap-2 text-sm font-extrabold text-[#6544e8] transition hover:gap-3 hover:text-[#4e32c9]"
+            className="inline-flex w-fit items-center gap-2 text-sm font-extrabold text-[#315fea] transition hover:gap-3 hover:text-[#4e32c9]"
           >
             View all challenges <ArrowUpRight size={16} />
           </Link>
@@ -91,7 +91,7 @@ function FeaturedChallenges() {
                   <div className="mt-4 h-5 w-3/4 rounded bg-[#e8e6f2]" />
                   <div className="mt-3 h-3 w-full max-w-lg rounded bg-[#f2f1f8]" />
                 </div>
-                <div className="h-12 animate-pulse rounded-xl bg-[#f1effa]" />
+                <div className="h-12 animate-pulse rounded-xl bg-[#eff4ff]" />
               </div>
             ))}
           </div>
@@ -103,7 +103,7 @@ function FeaturedChallenges() {
             <button
               type="button"
               onClick={fetchTasks}
-              className="mt-4 inline-flex items-center gap-2 text-sm font-extrabold text-[#6544e8] hover:text-[#4e32c9]"
+              className="mt-4 inline-flex items-center gap-2 text-sm font-extrabold text-[#315fea] hover:text-[#4e32c9]"
             >
               <RefreshCw size={14} /> Try again
             </button>
@@ -111,15 +111,15 @@ function FeaturedChallenges() {
         )}
 
         {!isLoading && !error && tasks.length === 0 && (
-          <div className="mt-8 rounded-2xl border border-dashed border-[#dcd9ed] bg-[#fbfaff] px-6 py-10 text-center">
-            <Code2 size={26} className="mx-auto text-[#7759e9]" />
+          <div className="mt-8 rounded-2xl border border-dashed border-[#dcd9ed] bg-[#fbfcff] px-6 py-10 text-center">
+            <Code2 size={26} className="mx-auto text-[#315fea]" />
             <h3 className="mt-3 text-lg font-extrabold text-[#202640]">
               New challenges are on the way.
             </h3>
             <p className="mt-2 text-sm text-[#788099]">
               Visit the challenge board to see the latest marketplace activity.
             </p>
-            <Link to="/tasks" className="mt-4 inline-flex items-center gap-2 text-sm font-extrabold text-[#6544e8]">
+            <Link to="/tasks" className="mt-4 inline-flex items-center gap-2 text-sm font-extrabold text-[#315fea]">
               Open challenge board <ArrowRight size={15} />
             </Link>
           </div>
@@ -130,10 +130,10 @@ function FeaturedChallenges() {
             {tasks.map((task) => (
               <article
                 key={task._id}
-                className="group grid gap-5 px-5 py-6 transition-colors hover:bg-[#fcfbff] sm:grid-cols-[minmax(0,1fr)_180px] sm:items-center sm:px-7"
+                className="group grid gap-5 px-5 py-6 transition-colors hover:bg-[#fcfdff] sm:grid-cols-[minmax(0,1fr)_180px] sm:items-center sm:px-7"
               >
                 <div className="flex min-w-0 gap-4">
-                  <div className="tb-icon-hover flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#f1edff] to-[#e8e4ff] text-[#6544e8]">
+                  <div className="tb-icon-hover flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#eff4ff] to-[#e4edff] text-[#315fea]">
                     <Code2 size={21} />
                   </div>
                   <div className="min-w-0">
@@ -142,14 +142,14 @@ function FeaturedChallenges() {
                       <span className="h-1 w-1 rounded-full bg-[#c8c9d5]" />
                       <span className="text-[#0d946b]">{task.status?.replace("_", " ") || "Open"}</span>
                     </div>
-                    <h3 className="mt-2 break-words text-lg font-extrabold tracking-[-0.035em] text-[#171c34] transition-colors group-hover:text-[#5a3bd7] sm:text-xl">
+                    <h3 className="mt-2 break-words text-lg font-extrabold tracking-[-0.035em] text-[#171c34] transition-colors group-hover:text-[#244fd4] sm:text-xl">
                       {task.title}
                     </h3>
                     <p className="mt-1.5 line-clamp-2 max-w-3xl text-sm leading-6 text-[#747c94]">
                       {task.description}
                     </p>
                     <div className="mt-3 flex flex-wrap items-center gap-2">
-                      <span className="rounded-full bg-[#f1effa] px-3 py-1 text-[11px] font-bold text-[#5b4e9d]">
+                      <span className="rounded-full bg-[#eff4ff] px-3 py-1 text-[11px] font-bold text-[#5b4e9d]">
                         {task.difficulty || "Intermediate"}
                       </span>
                       {(task.requiredSkills || []).slice(0, 3).map((skill) => (
@@ -175,7 +175,7 @@ function FeaturedChallenges() {
                   </div>
                   <Link
                     to={`/tasks/${task._id}`}
-                    className="inline-flex shrink-0 items-center gap-2 text-sm font-extrabold text-[#6544e8] transition hover:gap-3 hover:text-[#4e32c9] sm:mt-3"
+                    className="inline-flex shrink-0 items-center gap-2 text-sm font-extrabold text-[#315fea] transition hover:gap-3 hover:text-[#4e32c9] sm:mt-3"
                   >
                     View challenge <ArrowRight size={15} />
                   </Link>

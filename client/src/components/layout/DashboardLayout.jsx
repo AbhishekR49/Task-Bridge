@@ -7,7 +7,7 @@ import {
   LayoutDashboard,
   Plus,
   Search,
-  Sparkles,
+  Bridge,
 } from "lucide-react";
 
 import { useAuth } from "../../context/authContext";
@@ -30,8 +30,8 @@ const posterLinks = [
 function Brand() {
   return (
     <Link to="/" className="inline-flex items-center gap-2.5" aria-label="TaskBridge home">
-      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#7958f4] to-[#4e35c7] text-white shadow-md shadow-violet-500/20">
-        <Sparkles size={19} strokeWidth={2.3} />
+      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#315fea] to-[#244fd4] text-white shadow-md shadow-blue-500/20">
+        <Bridge size={19} weight="regular" />
       </span>
       <span className="text-[19px] font-extrabold tracking-[-0.055em] text-[#11162a]">TaskBridge</span>
     </Link>
@@ -52,8 +52,8 @@ function DashboardLayout({ children, variant = "applicant", activeItem = "Dashbo
     const className = [
       "group flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-semibold transition-all",
       activeItem === item.key
-        ? "bg-[#eeeaff] text-[#5535d6] shadow-sm shadow-violet-950/[0.03]"
-        : "text-[#69718a] hover:bg-[#f7f6ff] hover:text-[#272d45]",
+        ? "bg-[#eff4ff] text-[#5535d6] shadow-sm shadow-blue-950/[0.03]"
+        : "text-[#69718a] hover:bg-[#f5f8ff] hover:text-[#272d45]",
       compact ? "shrink-0 whitespace-nowrap" : "",
     ].join(" ");
     const Icon = item.icon;
@@ -94,8 +94,8 @@ function DashboardLayout({ children, variant = "applicant", activeItem = "Dashbo
             {links.map((item) => renderLink(item))}
           </nav>
 
-          <div className="mt-auto rounded-2xl border border-[#e9e4ff] bg-gradient-to-br from-[#f4f0ff] to-[#faf9ff] p-4">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-[#6544e8] shadow-sm">
+          <div className="mt-auto rounded-2xl border border-[#e2ebff] bg-gradient-to-br from-[#f3f7ff] to-[#fafcff] p-4">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-[#315fea] shadow-sm">
               {isPoster ? <BriefcaseBusiness size={17} /> : <Code2 size={17} />}
             </div>
             <p className="mt-3 text-sm font-extrabold text-[#20243d]">
@@ -122,7 +122,7 @@ function DashboardLayout({ children, variant = "applicant", activeItem = "Dashbo
               <Brand />
               <div className="flex items-center gap-2">
                 <NotificationBell />
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#e9e4ff] text-sm font-extrabold text-[#5b3bda]">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#e2ebff] text-sm font-extrabold text-[#315fea]">
                   {user?.name?.trim()?.charAt(0)?.toUpperCase() || "U"}
                 </span>
               </div>
@@ -144,7 +144,7 @@ function DashboardLayout({ children, variant = "applicant", activeItem = "Dashbo
             </div>
             <div className="hidden shrink-0 items-center gap-3 sm:flex">
               <NotificationBell />
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-[#eee9ff] to-[#dcd3ff] text-sm font-extrabold text-[#5535d6] ring-4 ring-[#f7f6ff]">
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-[#e8efff] to-[#dce7ff] text-sm font-extrabold text-[#5535d6] ring-4 ring-[#f5f8ff]">
                 {user?.name?.trim()?.charAt(0)?.toUpperCase() || "U"}
               </span>
             </div>

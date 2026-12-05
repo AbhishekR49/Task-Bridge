@@ -27,7 +27,7 @@ const statCards = (stats) => [
     label: "Applications",
     value: stats?.total ?? 0,
     icon: BriefcaseBusiness,
-    iconClass: "bg-[#f0edff] text-[#6544e8]",
+    iconClass: "bg-[#eff4ff] text-[#315fea]",
     valueClass: "text-[#222744]",
   },
   {
@@ -120,7 +120,7 @@ function ApplicantDashboard() {
               return (
                 <article
                   key={stat.label}
-                  className={`tb-rise tb-delay-${index + 1} rounded-2xl border border-[#e9eaf2] bg-white p-5 shadow-[0_6px_24px_rgba(36,38,79,0.025)] transition hover:-translate-y-1 hover:shadow-lg hover:shadow-violet-950/[0.05]`}
+                  className={`tb-rise tb-delay-${index + 1} rounded-2xl border border-[#e9eaf2] bg-white p-5 shadow-[0_6px_24px_rgba(36,38,79,0.025)] transition hover:-translate-y-1 hover:shadow-lg hover:shadow-blue-950/[0.05]`}
                 >
                   <div className="flex items-center justify-between gap-3">
                     <span className="text-[12px] font-semibold text-[#7a8199]">{stat.label}</span>
@@ -157,14 +157,14 @@ function ApplicantDashboard() {
                 <button
                   type="button"
                   onClick={() => window.location.reload()}
-                  className="mt-3 text-sm font-bold text-[#6544e8] hover:text-[#4e32c9]"
+                  className="mt-3 text-sm font-bold text-[#315fea] hover:text-[#4e32c9]"
                 >
                   Reload dashboard
                 </button>
               </div>
             ) : applications.length === 0 ? (
               <div className="px-6 py-12 text-center">
-                <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#f0edff] text-[#6544e8]">
+                <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#eff4ff] text-[#315fea]">
                   <FileText size={21} />
                 </span>
                 <h3 className="mt-4 text-sm font-extrabold text-[#202640]">No applications yet</h3>
@@ -185,20 +185,20 @@ function ApplicantDashboard() {
                     : "Recently";
 
                   return (
-                    <article key={application._id} className="group flex flex-col justify-between gap-4 px-5 py-4 transition-colors hover:bg-[#fcfbff] sm:flex-row sm:items-center sm:px-6">
+                    <article key={application._id} className="group flex flex-col justify-between gap-4 px-5 py-4 transition-colors hover:bg-[#fcfdff] sm:flex-row sm:items-center sm:px-6">
                       <div className="flex min-w-0 items-start gap-3">
-                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#f0edff] to-[#e7e1ff] text-[#6544e8]">
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#eff4ff] to-[#e4edff] text-[#315fea]">
                           <BriefcaseBusiness size={17} />
                         </span>
                         <div className="min-w-0">
-                          <h3 className="break-words text-sm font-extrabold text-[#202640] transition-colors group-hover:text-[#5a3bd7]">
+                          <h3 className="break-words text-sm font-extrabold text-[#202640] transition-colors group-hover:text-[#244fd4]">
                             {task?.title || "Task no longer available"}
                           </h3>
                           <p className="mt-1 text-[11px] text-[#838aa0]">
                             {task?.posterId?.name || "Unknown poster"} <span className="mx-1.5 text-[#c4c7d3]">•</span> Applied {appliedDate}
                           </p>
                           <div className="mt-2 flex flex-wrap items-center gap-2">
-                            {task?.category && <span className="rounded-full bg-[#f1effa] px-2.5 py-1 text-[10px] font-bold text-[#5b4aab]">{task.category}</span>}
+                            {task?.category && <span className="rounded-full bg-[#eff4ff] px-2.5 py-1 text-[10px] font-bold text-[#5b4aab]">{task.category}</span>}
                             {task?.difficulty && <span className="rounded-full bg-[#f5f6fa] px-2.5 py-1 text-[10px] font-semibold text-[#727b95]">{task.difficulty}</span>}
                           </div>
                         </div>
@@ -212,7 +212,7 @@ function ApplicantDashboard() {
                           <Link
                             to={`/tasks/${task._id}`}
                             aria-label={`View ${task.title || "challenge"}`}
-                            className="flex h-8 w-8 items-center justify-center rounded-full text-[#9096aa] transition hover:bg-[#f0edff] hover:text-[#6544e8]"
+                            className="flex h-8 w-8 items-center justify-center rounded-full text-[#9096aa] transition hover:bg-[#eff4ff] hover:text-[#315fea]"
                           >
                             <ExternalLink size={15} />
                           </Link>

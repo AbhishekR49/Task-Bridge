@@ -23,7 +23,7 @@ const audiences = [
     action: "Find a challenge",
     href: "/tasks",
     Icon: Code2,
-    tint: "from-[#f3efff] to-[#fbfaff]",
+    tint: "from-[#f3f7ff] to-[#fbfcff]",
   },
   {
     index: "02",
@@ -48,7 +48,7 @@ function WhoItsFor() {
     <section id="how-it-works" className="bg-[#f8f8fd] py-20 sm:py-24">
       <div id="audiences" className="mx-auto max-w-[1280px] px-5 sm:px-8">
         <div className="mx-auto max-w-3xl text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#e5e1f8] bg-white px-4 py-2 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#6544e8]">
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#dce7ff] bg-white px-4 py-2 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#315fea]">
             <Sparkles size={13} /> One platform, two perspectives
           </span>
           <h2 className="mt-5 text-3xl font-extrabold leading-tight tracking-[-0.05em] text-[#11162a] sm:text-[42px]">
@@ -70,7 +70,7 @@ function WhoItsFor() {
                 <span className="text-[10px] font-extrabold tracking-[0.17em] text-[#858ba1]">{label}</span>
               </div>
 
-              <div className={`tb-icon-hover mt-8 flex h-14 w-14 items-center justify-center rounded-2xl ${position === 0 ? "bg-white text-[#6544e8]" : "bg-white text-[#0d946b]"} shadow-sm`}>
+              <div className={`tb-icon-hover mt-8 flex h-14 w-14 items-center justify-center rounded-2xl ${position === 0 ? "bg-white text-[#315fea]" : "bg-white text-[#0d946b]"} shadow-sm`}>
                 <Icon size={23} />
               </div>
 
@@ -104,7 +104,7 @@ function WhoItsFor() {
 
         <div className="mt-7 flex flex-wrap items-center justify-between gap-3 text-xs font-semibold text-[#8a90a4]">
           <span>Real tasks. Transparent decisions. Meaningful connections.</span>
-          <Link to="/tasks" className="inline-flex items-center gap-1.5 text-[#6544e8] transition hover:gap-2.5">
+          <Link to="/tasks" className="inline-flex items-center gap-1.5 text-[#315fea] transition hover:gap-2.5">
             See available challenges <ArrowUpRight size={14} />
           </Link>
         </div>

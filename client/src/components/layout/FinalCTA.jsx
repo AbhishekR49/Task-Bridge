@@ -4,11 +4,11 @@ import { ArrowRight, ArrowUpRight, Sparkles } from "lucide-react";
 function FinalCTA() {
   return (
     <section className="relative isolate overflow-hidden bg-[#11162a] px-5 py-16 sm:px-8 sm:py-20">
-      <div className="tb-orb pointer-events-none absolute -right-20 -top-40 h-[420px] w-[420px] rounded-full bg-[#6748e8]/35 blur-3xl" />
+      <div className="tb-orb pointer-events-none absolute -right-20 -top-40 h-[420px] w-[420px] rounded-full bg-[#244fd4]/35 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-48 left-1/3 h-[360px] w-[360px] rounded-full bg-[#3988df]/20 blur-3xl" />
       <div className="relative mx-auto flex max-w-[1280px] flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-3xl">
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#c8bbff]">
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#c4d5ff]">
             <Sparkles size={13} /> Your next step
           </span>
           <h2 className="mt-5 text-3xl font-extrabold leading-tight tracking-[-0.05em] text-white sm:text-4xl lg:text-5xl">

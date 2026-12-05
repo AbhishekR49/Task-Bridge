@@ -16,7 +16,7 @@ import { getSavedTasks, removeSavedTask } from "../services/authService";
 const statusStyles = {
   open: "bg-emerald-50 text-emerald-700",
   in_progress: "bg-blue-50 text-blue-700",
-  completed: "bg-violet-50 text-violet-700",
+  completed: "bg-blue-50 text-blue-700",
   closed: "bg-slate-100 text-slate-600",
   expired: "bg-amber-50 text-amber-700",
 };

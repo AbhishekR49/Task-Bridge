@@ -59,7 +59,7 @@ const formatDate = (date) => {
 const statusStyles = {
   open: "bg-emerald-50 text-emerald-700 border-emerald-100",
   in_progress: "bg-blue-50 text-blue-700 border-blue-100",
-  completed: "bg-violet-50 text-violet-700 border-violet-100",
+  completed: "bg-blue-50 text-blue-700 border-blue-100",
   closed: "bg-slate-100 text-slate-600 border-slate-200",
   expired: "bg-amber-50 text-amber-700 border-amber-100",
 };
@@ -248,21 +248,21 @@ function ExploreTasks() {
               Marketplace
             </p>
             <nav className="mt-4 space-y-1.5" aria-label="Challenge navigation">
-              <Link to="/tasks" className="flex items-center gap-3 rounded-xl bg-[#eeeaff] px-3 py-2.5 text-[13px] font-extrabold text-[#5839d8]">
+              <Link to="/tasks" className="flex items-center gap-3 rounded-xl bg-[#eff4ff] px-3 py-2.5 text-[13px] font-extrabold text-[#315fea]">
                 <BriefcaseBusiness size={16} /> All Challenges
               </Link>
               {isAuthenticated && user?.role === "applicant" && (
                 <>
-                  <Link to="/saved-tasks" className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-semibold text-[#69718a] transition hover:bg-[#f8f7ff] hover:text-[#5535d6]">
+                  <Link to="/saved-tasks" className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-semibold text-[#69718a] transition hover:bg-[#f5f8ff] hover:text-[#5535d6]">
                     <Bookmark size={16} /> Saved
                   </Link>
-                  <Link to="/applicant/dashboard#applications" className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-semibold text-[#69718a] transition hover:bg-[#f8f7ff] hover:text-[#5535d6]">
+                  <Link to="/applicant/dashboard#applications" className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-semibold text-[#69718a] transition hover:bg-[#f5f8ff] hover:text-[#5535d6]">
                     <Layers3 size={16} /> My Applications
                   </Link>
                 </>
               )}
               {isAuthenticated && user?.role === "poster" && (
-                <Link to="/my-tasks" className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-semibold text-[#69718a] transition hover:bg-[#f8f7ff] hover:text-[#5535d6]">
+                <Link to="/my-tasks" className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-semibold text-[#69718a] transition hover:bg-[#f5f8ff] hover:text-[#5535d6]">
                   <Layers3 size={16} /> My Challenges
                 </Link>
               )}
@@ -280,7 +280,7 @@ function ExploreTasks() {
                     setDifficultyFilter("");
                     setPagination((previous) => ({ ...previous, page: 1 }));
                   }}
-                  className="text-[11px] font-bold text-[#6544e8] hover:text-[#4e32c9]"
+                  className="text-[11px] font-bold text-[#315fea] hover:text-[#4e32c9]"
                 >
                   Clear
                 </button>
@@ -299,7 +299,7 @@ function ExploreTasks() {
                         setCategoryFilter(categoryFilter === category ? "" : category);
                         setPagination((previous) => ({ ...previous, page: 1 }));
                       }}
-                      className="h-4 w-4 rounded border-[#d9d8e8] accent-[#6544e8]"
+                      className="h-4 w-4 rounded border-[#d9d8e8] accent-[#315fea]"
                     />
                     {category}
                   </label>
@@ -318,7 +318,7 @@ function ExploreTasks() {
                   setDifficultyFilter(event.target.value);
                   setPagination((previous) => ({ ...previous, page: 1 }));
                 }}
-                className="mt-3 w-full rounded-xl border border-[#e5e5ef] bg-white px-3 py-2.5 text-xs font-semibold text-[#555d77] outline-none transition focus:border-[#9c89f0] focus:ring-4 focus:ring-[#f0edff]"
+                className="mt-3 w-full rounded-xl border border-[#e5e5ef] bg-white px-3 py-2.5 text-xs font-semibold text-[#555d77] outline-none transition focus:border-[#9c89f0] focus:ring-4 focus:ring-[#eff4ff]"
               >
                 <option value="">All levels</option>
                 {TASK_DIFFICULTIES.map((difficulty) => (
@@ -327,8 +327,8 @@ function ExploreTasks() {
               </select>
             </div>
 
-            <div className="mt-6 rounded-2xl bg-gradient-to-br from-[#f2efff] to-[#faf9ff] p-4">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-white text-[#6544e8] shadow-sm">
+            <div className="mt-6 rounded-2xl bg-gradient-to-br from-[#eff4ff] to-[#fafcff] p-4">
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-white text-[#315fea] shadow-sm">
                 <Code2 size={16} />
               </div>
               <p className="mt-3 text-xs font-extrabold text-[#292e49]">Show what you can build.</p>
@@ -339,7 +339,7 @@ function ExploreTasks() {
           <section className="min-w-0">
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div>
-                <p className="text-[10px] font-extrabold uppercase tracking-[0.17em] text-[#7658e6]">
+                <p className="text-[10px] font-extrabold uppercase tracking-[0.17em] text-[#315fea]">
                   The TaskBridge board
                 </p>
                 <h1 className="mt-2 text-3xl font-extrabold tracking-[-0.055em] text-[#11162a] sm:text-[36px]">
@@ -364,7 +364,7 @@ function ExploreTasks() {
                   onChange={(event) => setSearchTerm(event.target.value)}
                   placeholder="Search challenges, companies or skills..."
                   maxLength={80}
-                  className="h-[48px] w-full rounded-xl border border-[#e2e3ed] bg-white pl-11 pr-4 text-sm font-medium text-[#343a52] shadow-sm shadow-slate-900/[0.02] outline-none transition placeholder:font-normal placeholder:text-[#a0a5b6] focus:border-[#a391f0] focus:ring-4 focus:ring-[#f0edff]"
+                  className="h-[48px] w-full rounded-xl border border-[#e2e3ed] bg-white pl-11 pr-4 text-sm font-medium text-[#343a52] shadow-sm shadow-slate-900/[0.02] outline-none transition placeholder:font-normal placeholder:text-[#a0a5b6] focus:border-[#a391f0] focus:ring-4 focus:ring-[#eff4ff]"
                 />
               </label>
               <label className="sm:w-[190px]">
@@ -375,7 +375,7 @@ function ExploreTasks() {
                     setSortOption(event.target.value);
                     setPagination((previous) => ({ ...previous, page: 1 }));
                   }}
-                  className="h-[48px] w-full rounded-xl border border-[#e2e3ed] bg-white px-4 text-sm font-semibold text-[#4b526b] shadow-sm shadow-slate-900/[0.02] outline-none transition focus:border-[#a391f0] focus:ring-4 focus:ring-[#f0edff]"
+                  className="h-[48px] w-full rounded-xl border border-[#e2e3ed] bg-white px-4 text-sm font-semibold text-[#4b526b] shadow-sm shadow-slate-900/[0.02] outline-none transition focus:border-[#a391f0] focus:ring-4 focus:ring-[#eff4ff]"
                 >
                   {SORT_OPTIONS.map((option) => (
                     <option key={option.value} value={option.value}>Sort by: {option.label}</option>
@@ -395,8 +395,8 @@ function ExploreTasks() {
                     className={[
                       "rounded-full px-3.5 py-2 text-xs font-bold transition",
                       isActive
-                        ? "bg-[#eeeaff] text-[#5839d8]"
-                        : "bg-white text-[#778099] hover:bg-[#f5f3ff] hover:text-[#5839d8]",
+                        ? "bg-[#eff4ff] text-[#315fea]"
+                        : "bg-white text-[#778099] hover:bg-[#eff4ff] hover:text-[#315fea]",
                     ].join(" ")}
                   >
                     {filter.label}
@@ -432,13 +432,13 @@ function ExploreTasks() {
                   </div>
                   <h2 className="mt-4 text-lg font-extrabold text-[#202640]">Couldn't load challenges</h2>
                   <p className="mt-2 text-sm text-[#788099]">{error}</p>
-                  <button type="button" onClick={fetchTasks} className="tb-button mt-5 rounded-xl bg-[#6544e8] px-5 py-2.5 text-sm font-extrabold text-white">
+                  <button type="button" onClick={fetchTasks} className="tb-button mt-5 rounded-xl bg-[#315fea] px-5 py-2.5 text-sm font-extrabold text-white">
                     Try again
                   </button>
                 </div>
               ) : filteredTasks.length === 0 ? (
                 <div className="rounded-2xl border border-dashed border-[#dcd9ed] bg-white px-6 py-14 text-center">
-                  <BriefcaseBusiness size={27} className="mx-auto text-[#7658e6]" />
+                  <BriefcaseBusiness size={27} className="mx-auto text-[#315fea]" />
                   <h2 className="mt-4 text-lg font-extrabold text-[#202640]">
                     {searchTerm ? "No matching challenges" : "No challenges here yet"}
                   </h2>
@@ -448,7 +448,7 @@ function ExploreTasks() {
                       : "There aren't any challenges in this category right now. Check another category."}
                   </p>
                   {searchTerm && (
-                    <button type="button" onClick={() => setSearchTerm("")} className="mt-4 text-sm font-extrabold text-[#6544e8] hover:text-[#4e32c9]">
+                    <button type="button" onClick={() => setSearchTerm("")} className="mt-4 text-sm font-extrabold text-[#315fea] hover:text-[#4e32c9]">
                       Clear search
                     </button>
                   )}
@@ -461,7 +461,7 @@ function ExploreTasks() {
                   >
                     <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_150px] sm:items-center">
                       <div className="flex min-w-0 gap-4">
-                        <div className="tb-icon-hover flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#f0edff] to-[#e8e4ff] text-[#6544e8]">
+                        <div className="tb-icon-hover flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#eff4ff] to-[#e4edff] text-[#315fea]">
                           <Code2 size={21} />
                         </div>
                         <div className="min-w-0">
@@ -470,14 +470,14 @@ function ExploreTasks() {
                             <span className="h-1 w-1 rounded-full bg-[#c8cad7]" />
                             <span>{task.category || "Engineering"}</span>
                           </div>
-                          <h2 className="mt-1.5 break-words text-[16px] font-extrabold leading-6 tracking-[-0.025em] text-[#171c34] transition-colors group-hover:text-[#5a3bd7] sm:text-[18px]">
+                          <h2 className="mt-1.5 break-words text-[16px] font-extrabold leading-6 tracking-[-0.025em] text-[#171c34] transition-colors group-hover:text-[#244fd4] sm:text-[18px]">
                             {task.title}
                           </h2>
                           <p className="mt-1.5 line-clamp-2 text-[12px] leading-5 text-[#778099] sm:text-[13px]">
                             {task.description}
                           </p>
                           <div className="mt-3 flex flex-wrap items-center gap-1.5">
-                            <span className="rounded-full bg-[#f0edff] px-2.5 py-1 text-[10px] font-bold text-[#5b45b2]">
+                            <span className="rounded-full bg-[#eff4ff] px-2.5 py-1 text-[10px] font-bold text-[#315fea]">
                               {task.difficulty || "Intermediate"}
                             </span>
                             {(task.requiredSkills || []).slice(0, 4).map((skill) => (
@@ -512,7 +512,7 @@ function ExploreTasks() {
                               disabled={savingTaskId === task._id}
                               aria-label={savedTaskIds.has(task._id) ? "Remove saved challenge" : "Save challenge"}
                               title={savedTaskIds.has(task._id) ? "Remove saved challenge" : "Save challenge"}
-                              className="flex h-9 w-9 items-center justify-center rounded-full border border-[#e6e5f0] bg-white text-[#777f98] transition hover:border-[#c9bffa] hover:bg-[#f4f1ff] hover:text-[#6544e8] disabled:opacity-50"
+                              className="flex h-9 w-9 items-center justify-center rounded-full border border-[#e6e5f0] bg-white text-[#777f98] transition hover:border-[#bfd1ff] hover:bg-[#eff4ff] hover:text-[#315fea] disabled:opacity-50"
                             >
                               {savedTaskIds.has(task._id) ? <BookmarkCheck size={16} /> : <Bookmark size={16} />}
                             </button>
@@ -542,11 +542,11 @@ function ExploreTasks() {
                     onClick={() => changePage(pagination.page - 1)}
                     disabled={pagination.page === 1}
                     aria-label="Previous page"
-                    className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#e4e5ee] bg-white text-[#68718a] transition hover:border-[#cfc7f5] hover:text-[#6544e8] disabled:cursor-not-allowed disabled:opacity-40"
+                    className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#e4e5ee] bg-white text-[#68718a] transition hover:border-[#cfc7f5] hover:text-[#315fea] disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     <ChevronLeft size={18} />
                   </button>
-                  <span className="flex h-10 min-w-10 items-center justify-center rounded-xl bg-[#eeeaff] px-3 text-sm font-extrabold text-[#5839d8]">
+                  <span className="flex h-10 min-w-10 items-center justify-center rounded-xl bg-[#eff4ff] px-3 text-sm font-extrabold text-[#315fea]">
                     {pagination.page}
                   </span>
                   <button
@@ -554,7 +554,7 @@ function ExploreTasks() {
                     onClick={() => changePage(pagination.page + 1)}
                     disabled={pagination.page >= pagination.totalPages}
                     aria-label="Next page"
-                    className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#e4e5ee] bg-white text-[#68718a] transition hover:border-[#cfc7f5] hover:text-[#6544e8] disabled:cursor-not-allowed disabled:opacity-40"
+                    className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#e4e5ee] bg-white text-[#68718a] transition hover:border-[#cfc7f5] hover:text-[#315fea] disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     <ChevronRight size={18} />
                   </button>

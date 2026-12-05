@@ -8,8 +8,8 @@ function Footer() {
         <div className="grid gap-10 py-10 sm:py-12 md:grid-cols-[1.5fr_1fr_1fr]">
           <div className="max-w-sm">
             <Link to="/" className="inline-flex items-center gap-2.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#7958f4] to-[#4e35c7] text-white shadow-sm">
-                <Sparkles size={18} />
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#315fea] to-[#244fd4] text-white shadow-sm">
+                <Bridge size={18} weight="regular" />
               </span>
               <span className="text-lg font-extrabold tracking-[-0.05em] text-[#11162a]">TaskBridge</span>
             </Link>
@@ -21,9 +21,9 @@ function Footer() {
           <div>
             <h3 className="text-[10px] font-extrabold uppercase tracking-[0.17em] text-[#9298aa]">Explore</h3>
             <ul className="mt-4 space-y-3">
-              <li><Link to="/tasks" className="text-sm font-semibold text-[#59617b] transition-colors hover:text-[#6544e8]">Challenges</Link></li>
-              <li><Link to="/register" className="text-sm font-semibold text-[#59617b] transition-colors hover:text-[#6544e8]">Create an account</Link></li>
-              <li><Link to="/login" className="text-sm font-semibold text-[#59617b] transition-colors hover:text-[#6544e8]">Log in</Link></li>
+              <li><Link to="/tasks" className="text-sm font-semibold text-[#59617b] transition-colors hover:text-[#315fea]">Challenges</Link></li>
+              <li><Link to="/register" className="text-sm font-semibold text-[#59617b] transition-colors hover:text-[#315fea]">Create an account</Link></li>
+              <li><Link to="/login" className="text-sm font-semibold text-[#59617b] transition-colors hover:text-[#315fea]">Log in</Link></li>
             </ul>
           </div>
 
@@ -35,7 +35,7 @@ function Footer() {
                   href="https://github.com/AbhishekR49/Task-Bridge"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-[#59617b] transition-colors hover:text-[#6544e8]"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-[#59617b] transition-colors hover:text-[#315fea]"
                 >
                   <Code2 size={15} /> GitHub <ArrowUpRight size={13} />
                 </a>
