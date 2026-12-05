@@ -6,7 +6,6 @@ import {
   BriefcaseBusiness,
   Code2,
   Layers3,
-  Sparkles,
   Users,
 } from "lucide-react";
 
