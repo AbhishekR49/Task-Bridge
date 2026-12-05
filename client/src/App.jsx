@@ -1,5 +1,4 @@
-
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, useLocation } from "react-router-dom";
 import Navbar from "./components/layout/Navbar";
 import Home from "./pages/Home";
 import Login from "./pages/Login";
@@ -17,43 +16,41 @@ import SavedTasks from "./pages/SavedTasks";
 import Notifications from "./pages/Notifications";
 
 function App() {
+  const location = useLocation();
+  const isDashboard =
+    location.pathname === "/applicant/dashboard" ||
+    location.pathname === "/poster/dashboard";
+
   return (
     <div className="min-h-screen bg-page text-body">
-      <Navbar />
+      {!isDashboard && <Navbar />}
 
-      <Routes>
-         {/* Public routes */}
-        <Route path="/register" element={<Register/> } />
-        <Route path="/" element={<Home />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/tasks" element={<ExploreTasks />} />
-        <Route path="/tasks/:id" element={<TaskDetails />} />
+      <div key={location.pathname} className="route-enter">
+        <Routes>
+          <Route path="/register" element={<Register />} />
+          <Route path="/" element={<Home />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/tasks" element={<ExploreTasks />} />
+          <Route path="/tasks/:id" element={<TaskDetails />} />
 
-         {/* Protected routes */}
-        <Route element={<ProtectedRoute />}>
-          <Route path="/notifications" element={<Notifications />} />
-          <Route element={<RoleBasedRoute  allowedRole ="applicant"/>}  >
-           <Route
-             path="/applicant/dashboard"
-             element={<ApplicantDashboard />}
-           />
-           <Route path="/saved-tasks" element={<SavedTasks />} />
-          </Route>
+          <Route element={<ProtectedRoute />}>
+            <Route path="/notifications" element={<Notifications />} />
 
-          <Route element={<RoleBasedRoute allowedRole="poster" />}>
-              <Route
-                 path="/poster/dashboard"
-                 element={<PosterDashboard />}
-              />
+            <Route element={<RoleBasedRoute allowedRole="applicant" />}>
+              <Route path="/applicant/dashboard" element={<ApplicantDashboard />} />
+              <Route path="/saved-tasks" element={<SavedTasks />} />
+            </Route>
+
+            <Route element={<RoleBasedRoute allowedRole="poster" />}>
+              <Route path="/poster/dashboard" element={<PosterDashboard />} />
               <Route path="/tasks/create" element={<CreateTask />} />
               <Route path="/tasks/:id/edit" element={<CreateTask />} />
-
               <Route path="/my-tasks" element={<MyTasks />} />
-
-              <Route  path="/poster/tasks/:taskId/applications" element={<TaskApplications/> } />
+              <Route path="/poster/tasks/:taskId/applications" element={<TaskApplications />} />
+            </Route>
           </Route>
-        </Route>
-      </Routes>
+        </Routes>
+      </div>
     </div>
   );
 }
