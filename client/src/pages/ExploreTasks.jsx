@@ -2,7 +2,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {
-  ArrowRight,
   ArrowUpRight,
   Bookmark,
   BookmarkCheck,
@@ -455,7 +454,7 @@ function ExploreTasks() {
                   )}
                 </div>
               ) : (
-                filteredTasks.map((task, index) => (
+                filteredTasks.map((task) => (
                   <article
                     key={task._id}
                     className="tb-card-hover group rounded-2xl border border-[#e8e9f2] bg-white p-5 shadow-[0_5px_22px_rgba(36,38,79,0.025)] sm:p-6"
