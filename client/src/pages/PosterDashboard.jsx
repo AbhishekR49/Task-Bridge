@@ -1,33 +1,62 @@
-
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {
+  ArrowRight,
   BriefcaseBusiness,
+  CalendarDays,
+  CheckCircle2,
   CircleDot,
   Clock3,
-  CheckCircle2,
-  LockKeyhole,
-  Users,
   Plus,
-  ArrowRight,
+  Users,
 } from "lucide-react";
 
-import { getPosterDashboard } from "../services/authService";
+import { getPosterDashboard, getMyTasks } from "../services/authService";
+import DashboardLayout from "../components/layout/DashboardLayout";
+
+const statCards = (task, totalApplications) => [
+  {
+    label: "Total Challenges",
+    value: task?.total ?? 0,
+    icon: BriefcaseBusiness,
+    iconClass: "bg-[#f0edff] text-[#6544e8]",
+  },
+  {
+    label: "Open",
+    value: task?.open ?? 0,
+    icon: CircleDot,
+    iconClass: "bg-[#e8f8f1] text-[#0d946b]",
+  },
+  {
+    label: "Closed",
+    value: task?.closed ?? 0,
+    icon: CheckCircle2,
+    iconClass: "bg-[#fff0f2] text-[#d45c69]",
+  },
+  {
+    label: "Total Applications",
+    value: totalApplications ?? 0,
+    icon: Users,
+    iconClass: "bg-[#eff4ff] text-[#3973d9]",
+  },
+];
 
 function PosterDashboard() {
   const [dashboard, setDashboard] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
+  const [recentTasks, setRecentTasks] = useState([]);
+  const [isTasksLoading, setIsTasksLoading] = useState(true);
+  const [tasksError, setTasksError] = useState("");
 
   useEffect(() => {
     const fetchDashboard = async () => {
       try {
         const response = await getPosterDashboard();
         setDashboard(response.dashboard);
-      } catch (error) {
+      } catch (requestError) {
         setError(
-          error.response?.data?.message ||
-            "Failed to load your dashboard."
+          requestError.response?.data?.message || "Failed to load your dashboard."
         );
       } finally {
         setIsLoading(false);
@@ -37,181 +66,134 @@ function PosterDashboard() {
     fetchDashboard();
   }, []);
 
+  useEffect(() => {
+    const fetchRecentTasks = async () => {
+      try {
+        const response = await getMyTasks();
+        setRecentTasks((response.tasks || []).slice(0, 4));
+      } catch (requestError) {
+        setTasksError(
+          requestError.response?.data?.message || "Unable to load your challenges."
+        );
+      } finally {
+        setIsTasksLoading(false);
+      }
+    };
+
+    fetchRecentTasks();
+  }, []);
+
   const task = dashboard?.task;
 
-  const statCards = [
-    {
-      label: "Total Tasks",
-      value: task?.total ?? 0,
-      icon: BriefcaseBusiness,
-      color: "text-blue-600",
-      bg: "bg-blue-50",
-    },
-    {
-      label: "Open",
-      value: task?.open ?? 0,
-      icon: CircleDot,
-      color: "text-emerald-600",
-      bg: "bg-emerald-50",
-    },
-    {
-      label: "In Progress",
-      value: task?.in_progress ?? 0,
-      icon: Clock3,
-      color: "text-amber-600",
-      bg: "bg-amber-50",
-    },
-    {
-      label: "Completed",
-      value: task?.completed ?? 0,
-      icon: CheckCircle2,
-      color: "text-green-600",
-      bg: "bg-green-50",
-    },
-    {
-      label: "Closed",
-      value: task?.closed ?? 0,
-      icon: LockKeyhole,
-      color: "text-slate-600",
-      bg: "bg-slate-100",
-    },
-    {
-      label: "Applications Received",
-      value: dashboard?.totalApplications ?? 0,
-      icon: Users,
-      color: "text-violet-600",
-      bg: "bg-violet-50",
-    },
-  ];
-
-  if (isLoading) {
-    return (
-      <main className="mx-auto max-w-7xl px-5 py-12 sm:px-8">
-        <div className="h-8 w-64 animate-pulse rounded bg-slate-200" />
-
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {[1, 2, 3, 4, 5, 6].map((item) => (
-            <div
-              key={item}
-              className="h-32 animate-pulse rounded-2xl bg-slate-200"
-            />
-          ))}
-        </div>
-      </main>
-    );
-  }
-
-  if (error) {
-    return (
-      <main className="mx-auto max-w-7xl px-5 py-12 sm:px-8">
-        <div className="rounded-xl border border-red-200 bg-red-50 p-5">
-          <p className="font-medium text-red-700">{error}</p>
-        </div>
-      </main>
-    );
-  }
-
   return (
-    <main className="mx-auto min-h-[calc(100vh-64px)] max-w-7xl px-5 py-10 sm:px-8">
-      {/* Welcome */}
-      
-<div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
-  {/* Dashboard heading */}
-  <div>
-    <p className="text-sm font-medium text-brand">
-      POSTER DASHBOARD
-    </p>
-
-    <h1 className="mt-2 text-3xl font-bold tracking-tight text-heading">
-      Manage Your Challenges
-    </h1>
-
-    <p className="mt-2 text-body">
-      Track your tasks and manage incoming applications.
-    </p>
-  </div>
-
-  {/* Action buttons */}
-  <div className="flex flex-wrap items-center gap-3">
-    <Link
-      to="/my-tasks"
-      className="inline-flex items-center justify-center gap-2 rounded-lg border border-border px-4 py-3 text-sm font-semibold text-heading transition hover:bg-slate-200"
-    >
-      <BriefcaseBusiness size={17} />
-      Manage My Tasks
-    </Link>
-
-    <Link
-      to="/tasks/create"
-      className="inline-flex items-center justify-center gap-2 rounded-lg bg-brand px-5 py-3 text-sm font-semibold text-white transition hover:bg-brand-hover"
-    >
-      <Plus size={17} />
-      Post a New Task
-    </Link>
-  </div>
-</div>
-
-
-      {/* Statistics */}
-      <section className="mt-10">
-        <h2 className="mb-5 text-lg font-semibold text-heading">
-          Overview
-        </h2>
-
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {statCards.map((stat) => {
-            const Icon = stat.icon;
-
-            return (
-              <div
-                key={stat.label}
-                className="rounded-2xl border border-border bg-surface p-6 shadow-sm"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="text-sm font-medium text-muted">
-                    {stat.label}
-                  </span>
-
-                  <div className={`rounded-xl p-2.5 ${stat.bg}`}>
-                    <Icon size={20} className={stat.color} />
-                  </div>
-                </div>
-
-                <p className="mt-4 text-3xl font-bold text-heading">
-                  {stat.value}
-                </p>
-              </div>
-          );
-          })}
+    <DashboardLayout variant="poster" activeItem="Dashboard">
+      {isLoading ? (
+        <>
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            {[1, 2, 3, 4].map((item) => (
+              <div key={item} className="h-[112px] animate-pulse rounded-2xl border border-[#e9eaf2] bg-white" />
+            ))}
+          </div>
+          <div className="mt-7 h-64 animate-pulse rounded-2xl border border-[#e9eaf2] bg-white" />
+        </>
+      ) : error ? (
+        <div role="alert" className="rounded-2xl border border-red-100 bg-white p-6">
+          <p className="font-semibold text-red-700">{error}</p>
         </div>
-      </section>
-
-      {/* Empty state */}
-      {task?.total === 0 && (
-        <section className="mt-10 rounded-2xl border border-border bg-surface px-6 py-12 text-center">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-soft-blue">
-            <BriefcaseBusiness size={26} className="text-brand" />
+      ) : (
+        <>
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+            <p className="text-xs font-medium text-[#858ba1]">A live snapshot of your company workspace.</p>
+            <Link to="/tasks/create" className="tb-button inline-flex items-center gap-2 rounded-xl bg-[#11162a] px-4 py-2.5 text-xs font-extrabold text-white">
+              <Plus size={15} /> Post a Challenge
+            </Link>
           </div>
 
-          <h2 className="mt-4 text-xl font-semibold text-heading">
-            Your first challenge starts here
-          </h2>
+          <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            {statCards(task, dashboard?.totalApplications).map((stat, index) => {
+              const Icon = stat.icon;
+              return (
+                <article
+                  key={stat.label}
+                  className={`tb-rise tb-delay-${index + 1} rounded-2xl border border-[#e9eaf2] bg-white p-5 shadow-[0_6px_24px_rgba(36,38,79,0.025)] transition hover:-translate-y-1 hover:shadow-lg hover:shadow-violet-950/[0.05]`}
+                >
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="text-[12px] font-semibold text-[#7a8199]">{stat.label}</span>
+                    <span className={`flex h-9 w-9 items-center justify-center rounded-xl ${stat.iconClass}`}>
+                      <Icon size={17} />
+                    </span>
+                  </div>
+                  <p className="mt-3 text-[27px] font-extrabold tracking-[-0.05em] text-[#222744]">{stat.value}</p>
+                </article>
+              );
+            })}
+          </section>
 
-          <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-body">
-            You haven't posted any tasks yet. Create a challenge
-            and invite talented applicants to work on it.
-          </p>
+          <section className="mt-8 overflow-hidden rounded-[22px] border border-[#e8e9f2] bg-white shadow-[0_8px_28px_rgba(35,35,78,0.03)]">
+            <div className="flex flex-col justify-between gap-2 border-b border-[#ececf4] px-5 py-5 sm:flex-row sm:items-center sm:px-6">
+              <div>
+                <h2 className="text-[17px] font-extrabold tracking-[-0.03em] text-[#171c34]">Recent Challenges</h2>
+                <p className="mt-1 text-xs text-[#838aa0]">Keep track of the opportunities you've posted.</p>
+              </div>
+              <Link to="/my-tasks" className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#6544e8] transition hover:gap-2.5">
+                View all <ArrowRight size={14} />
+              </Link>
+            </div>
 
-          <Link
-            to="/tasks/create"
-            className="mt-6 inline-flex items-center gap-2 rounded-lg bg-brand px-5 py-3 text-sm font-semibold text-white transition hover:bg-brand-hover"
-          >
-            Create your first task
-            <ArrowRight size={16} />
-          </Link>
-        </section>
+            {isTasksLoading ? (
+              <div className="space-y-3 p-5">
+                {[1, 2, 3].map((item) => <div key={item} className="h-16 animate-pulse rounded-xl bg-[#f4f3fa]" />)}
+              </div>
+            ) : tasksError ? (
+              <p className="px-6 py-7 text-sm font-medium text-red-700">{tasksError}</p>
+            ) : recentTasks.length === 0 ? (
+              <div className="px-6 py-12 text-center">
+                <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#f0edff] text-[#6544e8]">
+                  <BriefcaseBusiness size={21} />
+                </span>
+                <h3 className="mt-4 text-sm font-extrabold text-[#202640]">Your first challenge starts here</h3>
+                <p className="mt-1.5 text-xs text-[#838aa0]">Create a challenge and invite talented applicants to work on it.</p>
+                <Link to="/tasks/create" className="tb-button mt-5 inline-flex items-center gap-2 rounded-xl bg-[#11162a] px-4 py-2.5 text-xs font-extrabold text-white">
+                  Create a Challenge <Plus size={14} />
+                </Link>
+              </div>
+            ) : (
+              <div className="divide-y divide-[#eff0f6]">
+                {recentTasks.map((item) => (
+                  <article key={item._id} className="group flex flex-col justify-between gap-4 px-5 py-4 transition-colors hover:bg-[#fcfbff] sm:flex-row sm:items-center sm:px-6">
+                    <div className="flex min-w-0 items-start gap-3">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#f0edff] to-[#e7e1ff] text-[#6544e8]">
+                        <BriefcaseBusiness size={17} />
+                      </span>
+                      <div className="min-w-0">
+                        <h3 className="break-words text-sm font-extrabold text-[#202640] transition-colors group-hover:text-[#5a3bd7]">{item.title}</h3>
+                        <p className="mt-1 text-[11px] text-[#838aa0]">
+                          {item.category || "Engineering"} <span className="mx-1.5 text-[#c4c7d3]">•</span>
+                          {item.createdAt
+                            ? `Posted ${new Date(item.createdAt).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}`
+                            : "Recently posted"}
+                        </p>
+                      </div>
+                    </div>
+                    <div className="flex shrink-0 items-center justify-between gap-4 sm:justify-end">
+                      <span className="rounded-full bg-[#e8f8f1] px-3 py-1.5 text-[10px] font-extrabold capitalize text-[#087a58]">
+                        {item.isDeadlinePassed ? "Expired" : (item.status || "open").replace("_", " ")}
+                      </span>
+                      <Link
+                        to={`/poster/tasks/${item._id}/applications`}
+                        className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#6544e8] transition hover:gap-2.5 hover:text-[#4e32c9]"
+                      >
+                        Applicants <ArrowRight size={13} />
+                      </Link>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            )}
+          </section>
+        </>
       )}
-    </main>
+    </DashboardLayout>
   );
 }
 
