@@ -3,10 +3,8 @@ import { Link } from "react-router-dom";
 import {
   ArrowRight,
   BriefcaseBusiness,
-  CalendarDays,
   CheckCircle2,
   CircleDot,
-  Clock3,
   Plus,
   Users,
 } from "lucide-react";
