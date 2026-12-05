@@ -5,6 +5,7 @@ import {
   Building2,
   Check,
   Code2,
+  Sparkles,
 } from "lucide-react";
 
 const audiences = [
@@ -22,6 +23,7 @@ const audiences = [
     action: "Find a challenge",
     href: "/tasks",
     Icon: Code2,
+    tint: "from-[#f3efff] to-[#fbfaff]",
   },
   {
     index: "02",
@@ -37,54 +39,54 @@ const audiences = [
     action: "Create a company account",
     href: "/register",
     Icon: Building2,
+    tint: "from-[#effaf6] to-[#fbfefd]",
   },
 ];
 
 function WhoItsFor() {
   return (
-    <section id="audiences" className="bg-white py-20 sm:py-24">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="max-w-2xl">
-          <p className="text-[11px] font-bold uppercase tracking-[0.19em] text-[#4058d6]">
-            One platform, two perspectives
-          </p>
-          <h2 className="mt-4 text-3xl font-semibold leading-tight tracking-[-0.045em] text-[#191d27] sm:text-4xl">
+    <section id="how-it-works" className="bg-[#f8f8fd] py-20 sm:py-24">
+      <div id="audiences" className="mx-auto max-w-[1280px] px-5 sm:px-8">
+        <div className="mx-auto max-w-3xl text-center">
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#e5e1f8] bg-white px-4 py-2 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#6544e8]">
+            <Sparkles size={13} /> One platform, two perspectives
+          </span>
+          <h2 className="mt-5 text-3xl font-extrabold leading-tight tracking-[-0.05em] text-[#11162a] sm:text-[42px]">
             Built for the people who build — and the people who need them.
           </h2>
-          <p className="mt-5 max-w-xl text-base leading-7 text-[#6d717a]">
-            Good work creates a better way to connect. TaskBridge gives each
-            side the tools to take the next step with clarity.
+          <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-[#717991] sm:text-base">
+            Good work creates a better way to connect. TaskBridge gives each side the tools to take the next step with clarity.
           </p>
         </div>
 
-        <div className="mt-14 grid border-y border-[#e8e6e0] md:grid-cols-2">
-          {audiences.map(({ index, label, title, description, benefits, action, href, Icon }, position) => (
+        <div className="mt-12 grid gap-5 md:grid-cols-2">
+          {audiences.map(({ index, label, title, description, benefits, action, href, Icon, tint }, position) => (
             <article
               key={index}
-              className={`py-9 sm:py-11 ${position === 0 ? "md:pr-12 md:border-r md:border-[#e8e6e0]" : "md:pl-12"} ${position === 1 ? "border-t border-[#e8e6e0] md:border-t-0" : ""}`}
+              className={`tb-card-hover rounded-[26px] border border-[#e8e8f2] bg-gradient-to-br ${tint} p-6 sm:p-9`}
             >
               <div className="flex items-center justify-between">
-                <span className="font-mono text-xs text-[#96999f]">{index}</span>
-                <span className="text-[10px] font-bold tracking-[0.18em] text-[#858992]">
-                  {label}
-                </span>
+                <span className="font-mono text-xs font-bold text-[#9298aa]">{index}</span>
+                <span className="text-[10px] font-extrabold tracking-[0.17em] text-[#858ba1]">{label}</span>
               </div>
 
-              <div className="mt-8 flex h-10 w-10 items-center justify-center rounded-lg bg-[#f1f2f8] text-[#4058d6]">
-                <Icon size={19} />
+              <div className={`tb-icon-hover mt-8 flex h-14 w-14 items-center justify-center rounded-2xl ${position === 0 ? "bg-white text-[#6544e8]" : "bg-white text-[#0d946b]"} shadow-sm`}>
+                <Icon size={23} />
               </div>
 
-              <h3 className="mt-6 text-2xl font-semibold tracking-[-0.035em] text-[#20242e] sm:text-[1.8rem]">
+              <h3 className="mt-6 text-2xl font-extrabold tracking-[-0.045em] text-[#171c34] sm:text-[29px]">
                 {title}
               </h3>
-              <p className="mt-4 max-w-lg text-sm leading-7 text-[#6d717a]">
+              <p className="mt-3 max-w-lg text-sm leading-7 text-[#717991]">
                 {description}
               </p>
 
               <ul className="mt-7 space-y-3">
                 {benefits.map((benefit) => (
-                  <li key={benefit} className="flex items-start gap-3 text-sm text-[#444954]">
-                    <Check size={15} className="mt-0.5 shrink-0 text-[#248269]" />
+                  <li key={benefit} className="flex items-start gap-3 text-sm font-medium text-[#454d67]">
+                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white text-[#0d946b]">
+                      <Check size={12} strokeWidth={3} />
+                    </span>
                     <span>{benefit}</span>
                   </li>
                 ))}
@@ -92,18 +94,17 @@ function WhoItsFor() {
 
               <Link
                 to={href}
-                className="mt-9 inline-flex items-center gap-2 text-sm font-semibold text-[#4058d6] transition-colors hover:text-[#3047bd]"
+                className="tb-button mt-8 inline-flex items-center gap-2 rounded-xl bg-[#11162a] px-5 py-3 text-sm font-extrabold text-white"
               >
-                {action}
-                <ArrowRight size={16} />
+                {action} <ArrowRight size={16} />
               </Link>
             </article>
           ))}
         </div>
 
-        <div className="mt-7 flex flex-wrap items-center justify-between gap-3 text-xs text-[#858992]">
+        <div className="mt-7 flex flex-wrap items-center justify-between gap-3 text-xs font-semibold text-[#8a90a4]">
           <span>Real tasks. Transparent decisions. Meaningful connections.</span>
-          <Link to="/tasks" className="inline-flex items-center gap-1.5 font-semibold text-[#535a68] hover:text-[#4058d6]">
+          <Link to="/tasks" className="inline-flex items-center gap-1.5 text-[#6544e8] transition hover:gap-2.5">
             See available challenges <ArrowUpRight size={14} />
           </Link>
         </div>
