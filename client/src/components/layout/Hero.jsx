@@ -1,144 +1,157 @@
 import { Link } from "react-router-dom";
 import {
-  ArrowDownRight,
   ArrowRight,
   ArrowUpRight,
+  BadgeCheck,
   BriefcaseBusiness,
-  Check,
   Code2,
+  Layers3,
+  Sparkles,
+  Users,
 } from "lucide-react";
-
-const steps = [
-  {
-    number: "01",
-    audience: "COMPANIES",
-    title: "Publish a real challenge",
-    description: "Share a problem, define the requirements and set the reward.",
-  },
-  {
-    number: "02",
-    audience: "DEVELOPERS",
-    title: "Discover and apply",
-    description: "Find work that fits your skills and put yourself forward.",
-  },
-  {
-    number: "03",
-    audience: "BOTH SIDES",
-    title: "Make the right connection",
-    description: "Review applications, make a decision and move forward.",
-  },
-];
 
 function Hero() {
   return (
-    <section className="relative overflow-hidden bg-[#f7f6f2]">
-      <div className="mx-auto max-w-7xl px-5 pb-16 pt-16 sm:px-8 sm:pb-20 sm:pt-20 lg:pb-24 lg:pt-24">
-        <div className="grid gap-14 lg:grid-cols-[1.08fr_0.92fr] lg:items-center lg:gap-20">
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.19em] text-[#4058d6]">
-              <span className="h-px w-7 bg-[#4058d6]" />
-              Engineering talent, made visible
+    <section className="relative isolate overflow-hidden bg-[#f5f2ff]">
+      <div className="tb-orb pointer-events-none absolute -right-28 -top-32 h-[430px] w-[430px] rounded-full bg-[#dcd2ff]/80 blur-3xl" />
+      <div className="tb-orb pointer-events-none absolute -bottom-48 left-[28%] h-[360px] w-[360px] rounded-full bg-[#e9e2ff]/80 blur-3xl" />
+
+      <div className="relative mx-auto grid max-w-[1440px] items-center gap-12 px-5 pb-16 pt-14 sm:px-8 sm:pb-20 sm:pt-20 lg:grid-cols-[1.02fr_0.98fr] lg:gap-10 lg:pb-24 lg:pt-24">
+        <div className="relative z-10 max-w-2xl">
+          <div className="tb-rise inline-flex items-center gap-2 rounded-full border border-[#ded6ff] bg-white/85 px-4 py-2 text-[12px] font-bold text-[#5939d5] shadow-sm shadow-violet-900/[0.03]">
+            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#eee9ff]">
+              <BriefcaseBusiness size={12} />
+            </span>
+            Engineering Challenge Marketplace
+          </div>
+
+          <h1 className="tb-rise tb-delay-1 mt-7 max-w-[660px] text-[2.8rem] font-extrabold leading-[1.04] tracking-[-0.065em] text-[#10152b] sm:text-6xl lg:text-[4.45rem]">
+            Real engineering challenges, real
+            <span className="block bg-gradient-to-r from-[#5d3cde] via-[#7652ed] to-[#8b63f4] bg-clip-text text-transparent">
+              opportunities.
+            </span>
+          </h1>
+
+          <p className="tb-rise tb-delay-2 mt-6 max-w-[560px] text-[15px] leading-7 text-[#59617b] sm:text-[17px] sm:leading-8">
+            Companies post real-world engineering tasks. Developers solve them,
+            get noticed, and build a verifiable track record.
+          </p>
+
+          <div className="tb-rise tb-delay-3 mt-8 flex flex-col gap-3 sm:flex-row">
+            <Link
+              to="/tasks"
+              className="tb-button inline-flex min-h-[50px] items-center justify-center gap-2 rounded-xl bg-[#11162a] px-6 py-3 text-sm font-extrabold text-white shadow-lg shadow-slate-950/10"
+            >
+              Explore Challenges
+              <ArrowRight size={17} />
+            </Link>
+            <Link
+              to="/register"
+              className="tb-button inline-flex min-h-[50px] items-center justify-center gap-2 rounded-xl border border-[#d9d7e8] bg-white/90 px-6 py-3 text-sm font-extrabold text-[#20253d] hover:border-[#bdb1f2]"
+            >
+              Post a Challenge
+              <ArrowUpRight size={16} />
+            </Link>
+          </div>
+
+          <div className="tb-rise tb-delay-4 mt-10 grid max-w-[570px] grid-cols-3 gap-4 border-t border-[#ded9f1] pt-6">
+            <div>
+              <div className="flex items-center gap-2 text-[#5d3cde]">
+                <Code2 size={16} />
+                <span className="text-[12px] font-extrabold uppercase tracking-wide">Build</span>
+              </div>
+              <p className="mt-1.5 text-xs leading-5 text-[#737a91]">Solve real problems</p>
+            </div>
+            <div>
+              <div className="flex items-center gap-2 text-[#0d946b]">
+                <Users size={16} />
+                <span className="text-[12px] font-extrabold uppercase tracking-wide">Connect</span>
+              </div>
+              <p className="mt-1.5 text-xs leading-5 text-[#737a91]">Meet great teams</p>
+            </div>
+            <div>
+              <div className="flex items-center gap-2 text-[#3d70db]">
+                <BadgeCheck size={16} />
+                <span className="text-[12px] font-extrabold uppercase tracking-wide">Grow</span>
+              </div>
+              <p className="mt-1.5 text-xs leading-5 text-[#737a91]">Show your skills</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="relative mx-auto w-full max-w-[590px] py-8 sm:py-10 lg:py-2">
+          <div className="tb-orb pointer-events-none absolute -right-5 top-1/2 h-[390px] w-[390px] -translate-y-1/2 rounded-full bg-gradient-to-br from-[#e1d9ff] via-[#eee9ff] to-[#f8f6ff] blur-[1px] sm:h-[470px] sm:w-[470px]" />
+          <div className="tb-float-slow absolute right-2 top-1 z-0 hidden w-[78%] rotate-[3deg] rounded-[22px] border border-white/90 bg-white/80 p-5 shadow-xl shadow-violet-900/[0.07] sm:block">
+            <div className="flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#f1edff] text-[#6544e8]">
+                <Layers3 size={19} />
+              </div>
+              <div className="min-w-0">
+                <div className="h-2.5 w-32 rounded-full bg-[#e8e5f4]" />
+                <div className="mt-2 h-2 w-20 rounded-full bg-[#f0eef7]" />
+              </div>
+            </div>
+            <div className="mt-5 h-2 w-full rounded-full bg-[#f0eef7]" />
+            <div className="mt-2 h-2 w-4/5 rounded-full bg-[#f0eef7]" />
+          </div>
+
+          <div className="tb-float relative z-10 mx-auto w-[94%] rounded-[26px] border border-white/95 bg-white p-5 shadow-[0_28px_80px_rgba(68,48,158,0.17)] sm:w-[82%] sm:p-6">
+            <div className="flex items-center justify-between gap-3">
+              <span className="text-[10px] font-extrabold uppercase tracking-[0.17em] text-[#8a8fa4]">
+                Opportunity preview
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#e8f8f1] px-3 py-1.5 text-[11px] font-bold text-[#087a58]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#0e946b]" />
+                Open
+              </span>
             </div>
 
-            <h1 className="mt-7 max-w-[760px] text-[2.85rem] font-semibold leading-[1.04] tracking-[-0.055em] text-[#191d27] sm:text-6xl lg:text-[4.55rem]">
-              Let your work speak
-              <span className="block text-[#4058d6]">before your résumé does.</span>
-            </h1>
+            <div className="mt-6 flex items-start gap-4">
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#eff5ff] to-[#e7e0ff] text-[#5d50d7]">
+                <Code2 size={27} />
+              </div>
+              <div className="min-w-0">
+                <p className="text-[17px] font-extrabold leading-6 tracking-[-0.035em] text-[#141a31] sm:text-[19px]">
+                  Build something that matters.
+                </p>
+                <p className="mt-1 text-sm text-[#737b94]">
+                  A skills-first way to stand out.
+                </p>
+              </div>
+            </div>
 
-            <p className="mt-7 max-w-xl text-base leading-8 text-[#666a73] sm:text-lg">
-              TaskBridge brings developers and companies together through
-              practical engineering challenges. Discover meaningful work,
-              demonstrate your skills and connect through what you build.
+            <p className="mt-5 text-sm leading-6 text-[#737b94]">
+              Turn practical engineering work into proof of what you can do.
             </p>
 
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <Link
-                to="/tasks"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[#4058d6] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#3047bd]"
-              >
-                Explore challenges
-                <ArrowRight size={16} />
-              </Link>
-              <Link
-                to="/register"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-[#d8d7d1] bg-transparent px-5 py-3 text-sm font-semibold text-[#242832] transition-colors hover:border-[#a9adb8] hover:bg-white/70"
-              >
-                I'm hiring talent
-                <ArrowUpRight size={16} />
-              </Link>
+            <div className="mt-5 flex flex-wrap items-center gap-2">
+              <span className="rounded-full bg-[#f0edff] px-3 py-1.5 text-[11px] font-bold text-[#5d3cde]">Full Stack</span>
+              <span className="rounded-full bg-[#f2f4fa] px-3 py-1.5 text-[11px] font-bold text-[#59617b]">Real-world work</span>
+              <span className="rounded-full bg-[#e8f8f1] px-3 py-1.5 text-[11px] font-bold text-[#087a58]">Skills first</span>
             </div>
 
-            <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-[#e4e2dc] pt-6 text-xs font-medium text-[#6f737b]">
-              <span className="inline-flex items-center gap-2">
-                <Check size={14} className="text-[#248269]" />
-                Real engineering work
-              </span>
-              <span className="inline-flex items-center gap-2">
-                <Check size={14} className="text-[#248269]" />
-                Skills-first discovery
-              </span>
-              <span className="inline-flex items-center gap-2">
-                <Check size={14} className="text-[#248269]" />
-                Clear application tracking
+            <div className="mt-6 flex items-center justify-between border-t border-[#eff0f6] pt-4">
+              <div className="flex items-center gap-2 text-xs font-semibold text-[#66708a]">
+                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#e9e4ff] text-[#5d3cde]">
+                  <Users size={13} />
+                </span>
+                Built for developers and teams
+              </div>
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#f0edff] text-[#6544e8]">
+                <ArrowUpRight size={17} />
               </span>
             </div>
           </div>
 
-          <aside className="relative">
-            <div className="border-y border-[#dcdad3] py-5">
-              <div className="flex items-center justify-between gap-4">
-                <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#737780]">
-                  How TaskBridge works
-                </p>
-                <span className="text-[11px] font-semibold text-[#8a8d94]">
-                  A clearer path to opportunity
-                </span>
-              </div>
-
-              <div className="mt-3">
-                {steps.map((step, index) => (
-                  <div
-                    key={step.number}
-                    className={`grid grid-cols-[48px_1fr] gap-4 py-6 ${index !== steps.length - 1 ? "border-b border-[#e4e2dc]" : ""}`}
-                  >
-                    <span className="pt-0.5 font-mono text-sm text-[#92959a]">
-                      {step.number}
-                    </span>
-                    <div>
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="text-[10px] font-bold tracking-[0.16em] text-[#4058d6]">
-                          {step.audience}
-                        </span>
-                        {index === 0 && <BriefcaseBusiness size={15} className="text-[#8b8e95]" />}
-                        {index === 1 && <Code2 size={15} className="text-[#8b8e95]" />}
-                        {index === 2 && <ArrowDownRight size={15} className="text-[#8b8e95]" />}
-                      </div>
-                      <h2 className="mt-2 text-lg font-semibold tracking-[-0.025em] text-[#222630] sm:text-xl">
-                        {step.title}
-                      </h2>
-                      <p className="mt-2 max-w-sm text-sm leading-6 text-[#737780]">
-                        {step.description}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
+          <div className="tb-float-slow relative z-20 -mt-2 ml-auto mr-2 flex w-[70%] items-center gap-3 rounded-2xl border border-white bg-white/95 p-4 shadow-xl shadow-violet-900/[0.09] sm:-mt-5 sm:mr-0 sm:w-[66%]">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#eff9f5] text-[#0d946b]">
+              <BadgeCheck size={20} />
             </div>
-
-            <div className="mt-5 flex items-center justify-between gap-4">
-              <p className="max-w-xs text-xs leading-5 text-[#858890]">
-                A skills-first way to bring the people who build and the people
-                who need great work closer together.
-              </p>
-              <Link
-                to="/tasks"
-                aria-label="Browse engineering challenges"
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#d8d7d1] text-[#343945] transition hover:border-[#4058d6] hover:bg-white hover:text-[#4058d6]"
-              >
-                <ArrowUpRight size={17} />
-              </Link>
+            <div>
+              <p className="text-xs font-extrabold text-[#242a43]">Progress you can show</p>
+              <p className="mt-1 text-[11px] text-[#838aa0]">Applications, decisions and updates</p>
             </div>
-          </aside>
+          </div>
         </div>
       </div>
     </section>
