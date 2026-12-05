@@ -55,7 +55,8 @@ function FeaturedChallenges() {
   }, []);
 
   useEffect(() => {
-    fetchTasks();
+    const timeoutId = window.setTimeout(fetchTasks, 0);
+    return () => window.clearTimeout(timeoutId);
   }, [fetchTasks]);
 
   return (
@@ -126,7 +127,7 @@ function FeaturedChallenges() {
 
         {!isLoading && !error && tasks.length > 0 && (
           <div className="mt-7 divide-y divide-[#ececf4] overflow-hidden rounded-2xl border border-[#e8e9f2] bg-white shadow-[0_8px_32px_rgba(33,34,70,0.035)]">
-            {tasks.map((task, index) => (
+            {tasks.map((task) => ()
               <article
                 key={task._id}
                 className="group grid gap-5 px-5 py-6 transition-colors hover:bg-[#fcfbff] sm:grid-cols-[minmax(0,1fr)_180px] sm:items-center sm:px-7"
