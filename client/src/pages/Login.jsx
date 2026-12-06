@@ -53,11 +53,11 @@ function Login() {
           ? from
           : from?.pathname
             ? from.pathname + (from.search || "") + (from.hash || "")
-            : "/tasks";
+            : "/";
 
       const destination =
         requestedPath === "/login" || requestedPath === "/register"
-          ? "/tasks"
+          ? "/"
           : requestedPath;
 
       navigate(destination, { replace: true });
