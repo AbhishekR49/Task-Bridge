@@ -5,7 +5,7 @@ function Footer() {
   return (
     <footer className="border-t border-[#e9e9f2] bg-white text-[#343a52]">
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
-        <div className="grid gap-10 py-10 sm:py-12 md:grid-cols-[1.5fr_1fr_1fr]">
+        <div className="tb-scroll-reveal grid gap-10 py-10 sm:py-12 md:grid-cols-[1.5fr_1fr_1fr]">
           <div className="max-w-sm">
             <Link to="/" className="inline-flex items-center gap-2.5">
               <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#315fea] to-[#244fd4] text-white shadow-sm">
@@ -44,7 +44,7 @@ function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-2 border-t border-[#ececf4] py-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="tb-scroll-reveal tb-scroll-reveal-delay-1 flex flex-col gap-2 border-t border-[#ececf4] py-5 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-xs text-[#9298aa]">© {new Date().getFullYear()} TaskBridge. All rights reserved.</p>
           <p className="text-xs font-medium text-[#9298aa]">Built with purpose. Driven by talent.</p>
         </div>
