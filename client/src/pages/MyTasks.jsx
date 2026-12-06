@@ -123,14 +123,6 @@ function MyTasks() {
 
   return (
     <main className="mx-auto min-h-[calc(100vh-64px)] max-w-7xl px-5 py-10 sm:px-8">
-      <Link
-        to="/poster/dashboard"
-        className="inline-flex items-center gap-2 text-sm font-medium text-body transition hover:text-brand"
-      >
-        <ArrowLeft size={16} />
-        Back to Dashboard
-      </Link>
-
       <div className="mt-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
           <p className="text-sm font-semibold text-brand">TASK MANAGEMENT</p>

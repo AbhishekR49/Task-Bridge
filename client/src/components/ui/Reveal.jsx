@@ -2,17 +2,18 @@ import { useEffect, useRef, useState } from "react";
 
 function Reveal({ children, className = "", direction = "up", delay = 0 }) {
   const elementRef = useRef(null);
-  const [isVisible, setIsVisible] = useState(false);
+  const [isVisible, setIsVisible] = useState(() => {
+    if (typeof window === "undefined") return true;
+    const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches ?? false;
+    return reduceMotion || !("IntersectionObserver" in window);
+  });
 
   useEffect(() => {
     const element = elementRef.current;
     if (!element) return undefined;
 
     const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches ?? false;
-    if (reduceMotion || !("IntersectionObserver" in window)) {
-      setIsVisible(true);
-      return undefined;
-    }
+    if (reduceMotion || !("IntersectionObserver" in window)) return undefined;
 
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) {

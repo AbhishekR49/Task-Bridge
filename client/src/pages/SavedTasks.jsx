@@ -13,6 +13,7 @@ import {
 
 import { getSavedTasks, removeSavedTask } from "../services/authService";
 import DashboardLayout from "../components/layout/DashboardLayout";
+import Reveal from "../components/ui/Reveal";
 
 const statusStyles = {
   open: "bg-emerald-50 text-emerald-700",
