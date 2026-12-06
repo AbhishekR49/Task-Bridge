@@ -51,3 +51,27 @@ svg{display:inline-block;flex-shrink:0;vertical-align:middle}
 @keyframes tb-stagger-in{from{opacity:0;transform:translate3d(0,16px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
 @keyframes tb-popover-in{from{opacity:0;transform:translate3d(0,-7px,0) scale(.985)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
 @media(prefers-reduced-motion:reduce){.tb-reveal{opacity:1;transform:none;transition:none}.tb-stagger>*{animation:none}.tb-popover-enter{animation:none}}
+
+
+/* TaskBridge 2.0 authentication and application micro-interactions */
+.tb-auth-card{animation:tb-auth-card-in 760ms cubic-bezier(.2,.75,.25,1) both}
+.tb-auth-grid{background-image:radial-gradient(rgb(147 169 218 / 24%) .75px,transparent .75px);background-size:19px 19px;mask-image:linear-gradient(135deg,#000 0%,transparent 88%)}
+.tb-auth-orb{will-change:transform;animation:tb-auth-orbit 17s ease-in-out infinite alternate}
+.tb-auth-orb-two{animation-duration:22s;animation-direction:alternate-reverse}
+.tb-auth-check{animation:tb-auth-check-in 620ms cubic-bezier(.2,.75,.25,1) both}
+.tb-auth-check:nth-child(2){animation-delay:90ms}
+.tb-auth-check:nth-child(3){animation-delay:180ms}
+.tb-auth-input{transition:transform 200ms ease}
+.tb-auth-input:focus-within{transform:translateY(-1px)}
+.tb-auth-input svg{transition:color 180ms ease}
+.tb-auth-input:focus-within svg{color:var(--tb-blue)}
+.tb-auth-message{animation:tb-auth-message-in 260ms ease-out both}
+.tb-application-upload{transition:transform 220ms ease,border-color 220ms ease,background-color 220ms ease,box-shadow 220ms ease}
+.tb-application-upload:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgb(49 95 234 / 8%)}
+.tb-application-file-enter{animation:tb-application-file-in 260ms cubic-bezier(.2,.75,.25,1) both}
+@keyframes tb-auth-card-in{from{opacity:0;transform:translate3d(0,22px,0) scale(.992)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+@keyframes tb-auth-orbit{0%{transform:translate3d(-8px,8px,0) scale(.96)}50%{transform:translate3d(12px,-12px,0) scale(1.04)}100%{transform:translate3d(-3px,14px,0) scale(1)}}
+@keyframes tb-auth-check-in{from{opacity:0;transform:translate3d(-12px,0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes tb-auth-message-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+@keyframes tb-application-file-in{from{opacity:0;transform:translateY(7px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.tb-auth-card,.tb-auth-orb,.tb-auth-check,.tb-auth-message,.tb-application-file-enter{animation:none}.tb-auth-input,.tb-application-upload{transition:none}.tb-application-upload:hover{transform:none}}
