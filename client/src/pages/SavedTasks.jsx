@@ -9,7 +9,7 @@ import {
   CircleDollarSign,
   LoaderCircle,
   RefreshCw,
-} from "lucide-react";
+} from "../lib/icons";
 
 import { getSavedTasks, removeSavedTask } from "../services/authService";
 import DashboardLayout from "../components/layout/DashboardLayout";
@@ -76,8 +76,8 @@ function SavedTasks() {
 
   return (
     <DashboardLayout variant="applicant" activeItem="Saved Challenges">
-    <main className="min-h-[calc(100vh-72px)] bg-[#f5f8fc]">
-      <section className="border-b border-[#e5eaf2] bg-white">
+    <main className="tb-saved-page min-h-[calc(100vh-72px)] bg-[#f5f8fc]">
+      <section className="tb-saved-heading border-b border-[#e5eaf2] bg-white">
         <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-12">
           <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
             <div>
@@ -134,7 +134,7 @@ function SavedTasks() {
           </div>
         ) : tasks.length === 0 ? (
           <div className="rounded-3xl border border-dashed border-slate-300 bg-white px-6 py-16 text-center">
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#eff4ff] text-[#315fea]">
+            <div className="tb-saved-empty-icon mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#eff4ff] text-[#315fea]">
               <Bookmark size={28} />
             </div>
             <h2 className="mt-5 text-xl font-bold text-[#121a2d]">
@@ -154,7 +154,7 @@ function SavedTasks() {
           </div>
         ) : (
           <>
-            <div className="mb-6 flex items-center justify-between">
+            <div className="tb-saved-count mb-6 flex items-center justify-between">
               <p className="text-sm font-semibold text-[#344057]">
                 {tasks.length} saved {tasks.length === 1 ? "challenge" : "challenges"}
               </p>
@@ -167,7 +167,7 @@ function SavedTasks() {
               {tasks.map((task) => (
                 <article
                   key={task._id}
-                  className="tb-card-hover flex flex-col rounded-[22px] border border-[#e5eaf2] bg-white p-5 shadow-sm"
+                  className="tb-saved-card tb-card-hover flex flex-col rounded-[22px] border border-[#e5eaf2] bg-white p-5 shadow-sm"
                 >
                   <div className="flex items-center justify-between gap-3">
                     <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-[#69758d]">
