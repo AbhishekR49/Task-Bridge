@@ -11,7 +11,7 @@ import {
   RefreshCw,
   Trophy,
   XCircle,
-} from "lucide-react";
+} from "../lib/icons";
 
 import {
   getNotifications,
@@ -113,8 +113,8 @@ function Notifications() {
 
   return (
     <DashboardLayout activeItem="Notifications">
-    <main className="min-h-[calc(100vh-72px)] bg-[#f5f8fc]">
-      <section className="border-b border-[#e5eaf2] bg-white">
+    <main className="tb-notifications-page min-h-[calc(100vh-72px)] bg-[#f5f8fc]">
+      <section className="tb-notifications-heading border-b border-[#e5eaf2] bg-white">
         <div className="mx-auto flex max-w-5xl flex-col justify-between gap-5 px-5 py-10 sm:flex-row sm:items-end sm:px-8 sm:py-12">
           <div>
             <div className="inline-flex items-center gap-2 rounded-full bg-[#eff4ff] px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-[#315fea]">
@@ -143,11 +143,11 @@ function Notifications() {
 
       <Reveal className="mx-auto max-w-5xl px-5 py-9 sm:px-8 sm:py-12">
       <section>
-        <div className="mb-5 flex items-center justify-between">
+        <div className="tb-notifications-count mb-5 flex items-center justify-between">
           <p className="text-sm font-semibold text-[#344057]">
             Recent activity
           </p>
-          <span className="rounded-full bg-[#eff4ff] px-3 py-1 text-xs font-bold text-[#315fea]">
+          <span className="tb-notifications-unread rounded-full bg-[#eff4ff] px-3 py-1 text-xs font-bold text-[#315fea]">
             {unreadCount} unread
           </span>
         </div>
@@ -198,7 +198,7 @@ function Notifications() {
             </Link>
           </div>
         ) : (
-          <div className="space-y-3">
+          <div className="tb-notifications-list space-y-3">
             {notifications.map((notification) => {
               const Icon =
                 notificationIcons[notification.type] || Bell;
@@ -211,8 +211,8 @@ function Notifications() {
                   onClick={() => handleMarkRead(notification)}
                   className={
                     isUnread
-                      ? "tb-card-hover flex gap-4 rounded-2xl border border-[#c7d8ff] bg-[#eff4ff] p-5 shadow-sm transition hover:border-[#91b0ff] hover:bg-[#eff4ff]"
-                      : "flex gap-4 rounded-2xl border border-[#e5eaf2] bg-white p-5 transition hover:border-[#d8e0eb] hover:shadow-sm"
+                      ? "tb-notification-row tb-card-hover flex gap-4 rounded-2xl border border-[#c7d8ff] bg-[#eff4ff] p-5 shadow-sm transition hover:border-[#91b0ff] hover:bg-[#eff4ff]"
+                      : "tb-notification-row flex gap-4 rounded-2xl border border-[#e5eaf2] bg-white p-5 transition hover:border-[#d8e0eb] hover:shadow-sm"
                   }
                 >
                   <div
