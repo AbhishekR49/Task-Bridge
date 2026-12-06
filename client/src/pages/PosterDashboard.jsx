@@ -7,7 +7,7 @@ import {
   CircleDot,
   Plus,
   Users,
-} from "lucide-react";
+} from "../lib/icons";
 
 import { getPosterDashboard, getMyTasks } from "../services/authService";
 import DashboardLayout from "../components/layout/DashboardLayout";
@@ -100,7 +100,7 @@ function PosterDashboard() {
         </div>
       ) : (
         <>
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+          <div className="tb-dashboard-toolbar mb-6 flex flex-wrap items-center justify-between gap-3">
             <p className="text-xs font-medium text-[#858ba1]">A live snapshot of your company workspace.</p>
             <Link to="/tasks/create" className="tb-button inline-flex items-center gap-2 rounded-xl bg-[#11162a] px-4 py-2.5 text-xs font-extrabold text-white">
               <Plus size={15} /> Post a Challenge
@@ -113,22 +113,22 @@ function PosterDashboard() {
               return (
                 <article
                   key={stat.label}
-                  className={`tb-rise tb-delay-${index + 1} rounded-2xl border border-[#e9eaf2] bg-white p-5 shadow-[0_6px_24px_rgba(36,38,79,0.025)] transition hover:-translate-y-1 hover:shadow-lg hover:shadow-blue-950/[0.05]`}
+                  className={`tb-dashboard-stat-card tb-rise tb-delay-${index + 1} rounded-2xl border border-[#e9eaf2] bg-white p-5 shadow-[0_6px_24px_rgba(36,38,79,0.025)]`}
                 >
                   <div className="flex items-center justify-between gap-3">
                     <span className="text-[12px] font-semibold text-[#7a8199]">{stat.label}</span>
-                    <span className={`flex h-9 w-9 items-center justify-center rounded-xl ${stat.iconClass}`}>
+                    <span className={`tb-dashboard-stat-icon flex h-9 w-9 items-center justify-center rounded-xl ${stat.iconClass}`}>
                       <Icon size={17} />
                     </span>
                   </div>
-                  <p className="mt-3 text-[27px] font-extrabold tracking-[-0.05em] text-[#222744]">{stat.value}</p>
+                  <p className="tb-dashboard-stat-value mt-3 text-[27px] font-extrabold tracking-[-0.05em] text-[#222744] tabular-nums">{stat.value}</p>
                 </article>
               );
             })}
           </section>
 
-          <section className="mt-8 overflow-hidden rounded-[22px] border border-[#e8e9f2] bg-white shadow-[0_8px_28px_rgba(35,35,78,0.03)]">
-            <div className="flex flex-col justify-between gap-2 border-b border-[#ececf4] px-5 py-5 sm:flex-row sm:items-center sm:px-6">
+          <section className="tb-dashboard-panel mt-8 overflow-hidden rounded-[22px] border border-[#e8e9f2] bg-white shadow-[0_8px_28px_rgba(35,35,78,0.03)]">
+            <div className="tb-dashboard-panel-heading flex flex-col justify-between gap-2 border-b border-[#ececf4] px-5 py-5 sm:flex-row sm:items-center sm:px-6">
               <div>
                 <h2 className="text-[17px] font-extrabold tracking-[-0.03em] text-[#171c34]">Recent Challenges</h2>
                 <p className="mt-1 text-xs text-[#838aa0]">Keep track of the opportunities you've posted.</p>
@@ -146,7 +146,7 @@ function PosterDashboard() {
               <p className="px-6 py-7 text-sm font-medium text-red-700">{tasksError}</p>
             ) : recentTasks.length === 0 ? (
               <div className="px-6 py-12 text-center">
-                <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#eff4ff] text-[#315fea]">
+                <span className="tb-dashboard-empty-icon mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#eff4ff] text-[#315fea]">
                   <BriefcaseBusiness size={21} />
                 </span>
                 <h3 className="mt-4 text-sm font-extrabold text-[#202640]">Your first challenge starts here</h3>
@@ -158,9 +158,9 @@ function PosterDashboard() {
             ) : (
               <div className="divide-y divide-[#eff0f6]">
                 {recentTasks.map((item) => (
-                  <article key={item._id} className="group flex flex-col justify-between gap-4 px-5 py-4 transition-colors hover:bg-[#fcfdff] sm:flex-row sm:items-center sm:px-6">
+                  <article key={item._id} className="tb-dashboard-list-row group flex flex-col justify-between gap-4 px-5 py-4 sm:flex-row sm:items-center sm:px-6">
                     <div className="flex min-w-0 items-start gap-3">
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#eff4ff] to-[#e4edff] text-[#315fea]">
+                      <span className="tb-dashboard-row-icon flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#eff4ff] to-[#e4edff] text-[#315fea]">
                         <BriefcaseBusiness size={17} />
                       </span>
                       <div className="min-w-0">
@@ -174,7 +174,7 @@ function PosterDashboard() {
                       </div>
                     </div>
                     <div className="flex shrink-0 items-center justify-between gap-4 sm:justify-end">
-                      <span className="rounded-full bg-[#e8f8f1] px-3 py-1.5 text-[10px] font-extrabold capitalize text-[#087a58]">
+                      <span className="tb-dashboard-status rounded-full bg-[#e8f8f1] px-3 py-1.5 text-[10px] font-extrabold capitalize text-[#087a58]">
                         {item.isDeadlinePassed ? "Expired" : (item.status || "open").replace("_", " ")}
                       </span>
                       <Link
