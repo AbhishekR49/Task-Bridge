@@ -62,7 +62,7 @@ function FeaturedChallenges() {
   return (
     <section id="challenges" className="bg-white py-20 sm:py-24">
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
-        <div className="flex flex-col gap-5 border-b border-[#ececf4] pb-7 sm:flex-row sm:items-end sm:justify-between">
+        <div className="tb-scroll-reveal flex flex-col gap-5 border-b border-[#ececf4] pb-7 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl">
             <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#315fea]">
               The challenge board
