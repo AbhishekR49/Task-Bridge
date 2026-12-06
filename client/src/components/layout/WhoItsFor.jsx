@@ -47,7 +47,7 @@ function WhoItsFor() {
   return (
     <section id="how-it-works" className="bg-[#f8f8fd] py-20 sm:py-24">
       <div id="audiences" className="mx-auto max-w-[1280px] px-5 sm:px-8">
-        <div className="mx-auto max-w-3xl text-center">
+        <div className="tb-scroll-reveal mx-auto max-w-3xl text-center">
           <span className="inline-flex items-center gap-2 rounded-full border border-[#dce7ff] bg-white px-4 py-2 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#315fea]">
             <Sparkles size={13} /> One platform, two perspectives
           </span>
@@ -59,7 +59,7 @@ function WhoItsFor() {
           </p>
         </div>
 
-        <div className="tb-stagger mt-12 grid gap-5 md:grid-cols-2">
+        <div className="tb-stagger tb-scroll-reveal tb-scroll-reveal-delay-1 mt-12 grid gap-5 md:grid-cols-2">
           {audiences.map(({ index, label, title, description, benefits, action, href, Icon, tint }, position) => (
             <article
               key={index}
