@@ -13,6 +13,7 @@ import {
   Layers3,
   LoaderCircle,
   Sparkles,
+  ShieldCheck,
 } from "../lib/icons";
 
 import { createTask, updateTask, getTaskById } from "../services/authService";
