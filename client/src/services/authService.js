@@ -123,3 +123,42 @@ export const getApplicationResume = async (applicationId) => {
 
   return response.data;
 };
+
+export const getSavedTasks = async () => {
+  const response = await apiClient.get("/saved-tasks");
+  return response.data;
+};
+
+export const saveTask = async (taskId) => {
+  const response = await apiClient.post(`/saved-tasks/${taskId}`);
+  return response.data;
+};
+
+export const removeSavedTask = async (taskId) => {
+  const response = await apiClient.delete(`/saved-tasks/${taskId}`);
+  return response.data;
+};
+
+export const getNotifications = async (limit = 20) => {
+  const response = await apiClient.get("/notifications", {
+    params: { limit },
+  });
+  return response.data;
+};
+
+export const markNotificationRead = async (notificationId) => {
+  const response = await apiClient.patch(
+    `/notifications/${notificationId}/read`
+  );
+  return response.data;
+};
+
+export const markAllNotificationsRead = async () => {
+  const response = await apiClient.patch("/notifications/read-all");
+  return response.data;
+};
+
+export const updateTask = async (taskId, taskData) => {
+  const response = await apiClient.patch("/tasks/" + taskId, taskData);
+  return response.data;
+};

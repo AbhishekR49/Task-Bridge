@@ -3,6 +3,10 @@ const Task = require("../models/Task");
 const Application = require("../models/Application");
 const {uploadResumeToImageKit, deleteResumeFromImagekit, getResumeAccessUrl} = require('../services/imagekit.service');
 const updateApplicationSchema = require("../validators/application.validator");
+const {
+  createNotificationSafely,
+  createNotificationsSafely,
+} = require("../services/notification.service");
 
 const createApplication = async(req, res, next)=>{
     let uploadedResume;
@@ -49,6 +53,13 @@ const createApplication = async(req, res, next)=>{
         });
     }
 
+    if (task.deadline && task.deadline.getTime() < Date.now()) {
+        return res.status(409).json({
+            success: false,
+            message: "The application deadline for this challenge has passed",
+        });
+    }
+
     //Prevent Applying to your own Task
     if(task.posterId.toString() === req.user.id){
         return res.status(403).json({
@@ -78,6 +89,17 @@ const createApplication = async(req, res, next)=>{
             originalName:uploadedResume.originalName
          },
    });
+
+    await createNotificationSafely({
+      recipientId: task.posterId,
+      actorId: req.user.id,
+      type: "application_submitted",
+      title: "New application received",
+      message: "A developer applied to \"" + task.title + "\".",
+      href: "/poster/tasks/" + task._id + "/applications",
+      taskId: task._id,
+      applicationId: application._id,
+    });
 
     return res.status(201).json({
       success: true,
@@ -109,6 +131,26 @@ const createApplication = async(req, res, next)=>{
           message:"you already applied."
         });
       }
+
+      // ImageKit rejects uploads when the staging API-key pair is invalid,
+      // expired, or lacks media upload permission. Return an actionable
+      // service error without exposing provider details to applicants.
+      if (
+        /your account cannot be authenticated/i.test(error.message || "") ||
+        [401, 403].includes(error.statusCode || error.status)
+      ) {
+        console.error("ImageKit resume upload authentication failed:", {
+          statusCode: error.statusCode || error.status,
+          message: error.message,
+          help: error.help,
+        });
+
+        return res.status(503).json({
+          success: false,
+          message: "Resume uploads are temporarily unavailable. Please try again later or contact support.",
+        });
+      }
+
         next(error);
         
     }
@@ -127,7 +169,7 @@ const getTaskApplications = async(req, res, next)=>{
     }
 
    //find Task and select only Task id and poster_id
-    const task = await Task.findById(taskId).select(" _id posterId");
+    const task = await Task.findById(taskId).select("_id posterId title paymentAmount currency status category difficulty requiredSkills deadline").lean();
     if(!task){
       return res.status(404).json({
         success:false,
@@ -153,6 +195,7 @@ const getTaskApplications = async(req, res, next)=>{
   return res.status(200).json({
     success:true,
     count:applications.length,
+    task,
     applications
   });
 
@@ -258,9 +301,12 @@ const updateApplicationStatus = async (req, res, next) => {
                 // Prepare the response; send it only after the transaction finishes.
                 result = {
                     applicationId: application._id,
+                    applicantId: application.applicantId,
+                    taskTitle: task.title,
                     status: "rejected",
                     taskId: task._id,
-                    taskStatus: task.status
+                    taskStatus: task.status,
+                    rejectedApplicantIds: [],
                 };
 
                 // End this transaction callback without running acceptance logic.
@@ -308,8 +354,17 @@ const updateApplicationStatus = async (req, res, next) => {
             application.status = "accepted";
             await application.save({ session });
 
+            // Capture the other applicants so each one can receive a notification.
+            const otherPendingApplications = await Application.find({
+                taskId: task._id,
+                _id: { $ne: application._id },
+                status: "pending",
+            })
+                .select("applicantId")
+                .session(session)
+                .lean();
+
             // Reject every OTHER pending application for this same task.
-            // $ne means "not equal to" the selected application's ID.
             await Application.updateMany(
                 {
                     taskId: task._id,
@@ -325,11 +380,46 @@ const updateApplicationStatus = async (req, res, next) => {
             // Prepare the response after all acceptance operations succeed.
             result = {
                 applicationId: application._id,
+                applicantId: application.applicantId,
+                taskTitle: task.title,
+                rejectedApplicantIds: otherPendingApplications.map(
+                    (pendingApplication) => pendingApplication.applicantId
+                ),
                 status: "accepted",
                 taskId: task._id,
                 taskStatus: "in_progress"
             };
         });
+
+        // Notify the applicant only after the application transaction commits.
+        const accepted = result.status === "accepted";
+        await createNotificationSafely({
+            recipientId: result.applicantId,
+            actorId: req.user.id,
+            type: accepted ? "application_accepted" : "application_rejected",
+            title: accepted ? "Application accepted" : "Application update",
+            message: accepted
+                ? "Your application for \"" + result.taskTitle + "\" was accepted."
+                : "Your application for \"" + result.taskTitle + "\" was declined.",
+            href: "/tasks/" + result.taskId,
+            taskId: result.taskId,
+            applicationId: result.applicationId,
+        });
+
+        if (accepted && result.rejectedApplicantIds?.length) {
+            await createNotificationsSafely(
+                result.rejectedApplicantIds.map((applicantId) => ({
+                    recipientId: applicantId,
+                    actorId: req.user.id,
+                    type: "application_rejected",
+                    title: "Challenge filled",
+                    message: "Another applicant was selected for \"" + result.taskTitle + "\".",
+                    href: "/tasks/" + result.taskId,
+                    taskId: result.taskId,
+                    applicationId: null,
+                }))
+            );
+        }
 
         // Send success only after the transaction completes.
         return res.status(200).json({
@@ -367,9 +457,10 @@ const getMyApplications = async (req, res, next) => {
     const applications = await Application.find({
       applicantId: req.user.id,
     })
+      .select("taskId applicantId message status createdAt resume.originalName")
       .populate({
         path: "taskId",
-        select: "title paymentAmount currency status posterId",
+        select: "title paymentAmount currency status posterId category difficulty requiredSkills deadline createdAt",
         populate: {
           path: "posterId",
           select: "name",

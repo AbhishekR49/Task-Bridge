@@ -21,7 +21,10 @@ TaskBridge helps companies, startups, and project posters publish engineering ta
 
 ### Task Management
 - Posters can create, update, and manage engineering tasks
-- Public task exploration
+- Public task exploration with server-side search, status/category/difficulty filters, sorting, and pagination
+- Structured challenge briefs with category, difficulty, required skills, and optional application deadlines
+- Applicants can save and remove challenges from a personal shortlist
+- In-app notifications for new applications, decisions, and completed challenges
 - Task status management: Open, In Progress, Completed, and Closed
 - Poster dashboard for managing published tasks
 
@@ -34,6 +37,7 @@ TaskBridge helps companies, startups, and project posters publish engineering ta
 
 ### Additional Features
 - Role-specific dashboards and statistics
+- Applicant saved-challenges page with persistent saved items
 - Secure resume access for task posters
 - ImageKit integration for file storage
 - API validation and centralized error handling
@@ -151,7 +155,7 @@ The frontend should now be available at `http://localhost:5173`.
 | POST | `/api/auth/refresh` | Refresh authentication |
 | POST | `/api/auth/logout` | Logout |
 | GET | `/api/auth/me` | Get authenticated user |
-| GET | `/api/tasks` | Explore tasks |
+| GET | `/api/tasks` | Explore tasks (supports `status`, `category`, `difficulty`, `q`, `sort`, `page`, and `limit`) |
 | POST | `/api/tasks` | Create a task |
 | GET | `/api/tasks/my-tasks` | Get poster's tasks |
 | GET | `/api/tasks/:id` | Get task details |
@@ -160,7 +164,14 @@ The frontend should now be available at `http://localhost:5173`.
 | PATCH | `/api/tasks/:id/complete` | Complete a task |
 | POST | `/api/application/task/:id` | Apply to a task |
 | GET | `/api/application/my-applications` | Get applicant's applications |
-| GET | `/api/dashboard` | Dashboard data |
+| GET | `/api/saved-tasks` | Get applicant's saved tasks |
+| POST | `/api/saved-tasks/:taskId` | Save a task |
+| DELETE | `/api/saved-tasks/:taskId` | Remove a saved task |
+| GET | `/api/notifications` | Get recent notifications and unread count |
+| PATCH | `/api/notifications/:notificationId/read` | Mark one notification as read |
+| PATCH | `/api/notifications/read-all` | Mark all notifications as read |
+| GET | `/api/dashboard/applicant` | Applicant dashboard data |
+| GET | `/api/dashboard/poster` | Poster dashboard data |
 
 **Note:** Some endpoints require authentication and specific user roles.
 
