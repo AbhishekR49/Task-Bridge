@@ -2,13 +2,14 @@ import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import {
   ArrowUpRight,
+  Bridge,
   LayoutDashboard,
+  LoaderCircle,
   LogOut,
   Menu,
   Plus,
-  Bridge,
   X,
-} from "lucide-react";
+} from "../../lib/icons";
 
 import { useAuth } from "../../context/authContext";
 import NotificationBell from "../notifications/NotificationBell";
@@ -37,6 +38,7 @@ function Brand() {
 function Navbar() {
   const { user, isAuthenticated, isLoading, logout } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
 
   const dashboardPath =
     user?.role === "poster" ? "/poster/dashboard" : "/applicant/dashboard";
@@ -44,8 +46,15 @@ function Navbar() {
   const closeMobileMenu = () => setMobileOpen(false);
 
   const handleLogout = async () => {
+    if (isLoggingOut) return;
     closeMobileMenu();
-    await logout();
+    setIsLoggingOut(true);
+
+    try {
+      await logout();
+    } finally {
+      setIsLoggingOut(false);
+    }
   };
 
   return (
@@ -92,11 +101,13 @@ function Navbar() {
               <button
                 type="button"
                 onClick={handleLogout}
-                className="tb-icon-action flex h-9 w-9 items-center justify-center rounded-full text-[#82879a] transition hover:bg-red-50 hover:text-red-600"
-                aria-label="Log out"
-                title="Log out"
+                disabled={isLoggingOut}
+                className="tb-icon-action flex h-10 w-10 items-center justify-center rounded-full text-[#82879a] transition hover:bg-red-50 hover:text-red-600 disabled:cursor-wait disabled:opacity-60"
+                aria-label={isLoggingOut ? "Signing out" : "Log out"}
+                title={isLoggingOut ? "Signing out..." : "Log out"}
+                aria-busy={isLoggingOut}
               >
-                <LogOut size={16} />
+                {isLoggingOut ? <LoaderCircle size={17} className="animate-spin" /> : <LogOut size={17} />}
               </button>
             </>
           ) : (
@@ -151,8 +162,15 @@ function Navbar() {
                     <span className="inline-flex items-center gap-2"><Plus size={16} /> Post a Challenge</span>
                   </Link>
                 )}
-                <button type="button" onClick={handleLogout} className="mt-2 inline-flex items-center gap-2 rounded-xl px-4 py-3 text-left text-sm font-bold text-red-600 hover:bg-red-50">
-                  <LogOut size={16} /> Log out
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  disabled={isLoggingOut}
+                  className="mt-2 inline-flex items-center gap-2 rounded-xl px-4 py-3 text-left text-sm font-bold text-red-600 hover:bg-red-50 disabled:cursor-wait disabled:opacity-60"
+                  aria-busy={isLoggingOut}
+                >
+                  {isLoggingOut ? <LoaderCircle size={16} className="animate-spin" /> : <LogOut size={16} />}
+                  {isLoggingOut ? "Signing out..." : "Log out"}
                 </button>
               </>
             ) : (
