@@ -13,6 +13,9 @@ const { notFoundHandler, errorHandler } = require('./middlewares/error.middlewar
 
 const app = express();
 
+// Render terminates TLS at its reverse proxy; trust that single hop for client IPs.
+app.set('trust proxy', 1);
+
 app.use(helmet());
 
 // Keep the platform health check outside the API rate limiter.
