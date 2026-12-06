@@ -83,3 +83,113 @@ svg{display:inline-block;flex-shrink:0;vertical-align:middle}
 .tb-role-choice-active{box-shadow:0 0 0 3px rgb(49 95 234 / 8%),0 10px 24px rgb(49 95 234 / 7%)}
 .tb-auth-success{animation:tb-auth-message-in 360ms cubic-bezier(.2,.75,.25,1) both}
 @media(prefers-reduced-motion:reduce){.tb-role-choice{transition:none}.tb-role-choice:hover{transform:none}}
+
+
+/* Landing page motion: ambient hero movement and scroll-triggered section reveals */
+.tb-home-hero {
+  background-image:
+    radial-gradient(circle at 78% 24%, rgb(255 255 255 / 72%), transparent 29%),
+    linear-gradient(125deg, #f3f7ff 0%, #f5f8ff 48%, #edf3ff 100%);
+  background-size: 100% 100%, 180% 180%;
+  background-position: center, 0% 50%;
+  animation: tb-home-bg-drift 20s ease-in-out infinite alternate;
+}
+.tb-hero-grid {
+  opacity: .28;
+  background-image: radial-gradient(rgb(99 139 255 / 28%) .8px, transparent .8px);
+  background-size: 24px 24px;
+  mask-image: linear-gradient(115deg, #000 0%, transparent 74%);
+}
+.tb-hero-orbit {
+  transform-origin: 50% 50%;
+  animation: tb-hero-orbit 28s linear infinite;
+}
+.tb-hero-orbit::after {
+  content: "";
+  position: absolute;
+  top: 17%;
+  left: 12%;
+  width: 9px;
+  height: 9px;
+  border: 2px solid white;
+  border-radius: 999px;
+  background: #638bff;
+  box-shadow: 0 0 0 6px rgb(99 139 255 / 12%), 0 0 24px rgb(49 95 234 / 35%);
+}
+.tb-hero-gradient {
+  background-size: 220% 220%;
+  animation: tb-hero-gradient-flow 8s ease-in-out infinite;
+}
+.tb-hero-badge-icon svg {
+  animation: tb-hero-icon-bob 3.6s ease-in-out infinite;
+}
+.tb-hero-live-dot {
+  position: relative;
+}
+.tb-hero-live-dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border: 1px solid rgb(14 148 107 / 48%);
+  border-radius: inherit;
+  animation: tb-live-ping 2.2s ease-out infinite;
+}
+.tb-home-preview {
+  transition: border-color 360ms ease, box-shadow 360ms ease;
+}
+.tb-home-preview:hover {
+  border-color: rgb(99 139 255 / 50%);
+  box-shadow: 0 34px 90px rgb(49 95 234 / 19%);
+}
+.tb-scroll-reveal {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition:
+    opacity 720ms cubic-bezier(.2, .75, .25, 1),
+    transform 720ms cubic-bezier(.2, .75, .25, 1);
+  will-change: opacity, transform;
+}
+.tb-scroll-reveal-delay-1 {
+  transition-delay: 120ms;
+}
+.tb-scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  will-change: auto;
+}
+@keyframes tb-home-bg-drift {
+  from { background-position: center, 0% 50%; }
+  to { background-position: center, 100% 50%; }
+}
+@keyframes tb-hero-orbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes tb-hero-gradient-flow {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+@keyframes tb-hero-icon-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+@keyframes tb-live-ping {
+  0% { opacity: .75; transform: scale(.75); }
+  85%, 100% { opacity: 0; transform: scale(1.8); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tb-home-hero,
+  .tb-hero-orbit,
+  .tb-hero-gradient,
+  .tb-hero-badge-icon svg,
+  .tb-hero-live-dot::after {
+    animation: none !important;
+  }
+  .tb-scroll-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
+  .tb-home-preview { transition: none; }
+}
