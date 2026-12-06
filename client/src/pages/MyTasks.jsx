@@ -12,7 +12,7 @@ import {
   RefreshCw,
   Users,
   CheckCircle2,
-} from "lucide-react";
+} from "../lib/icons";
 
 import { getMyTasks, closeTask, completeTask } from "../services/authService";
 
@@ -107,7 +107,7 @@ function MyTasks() {
 
   if (isLoading) {
     return (
-      <main className="mx-auto max-w-7xl px-5 py-12 sm:px-8">
+      <main className="tb-my-tasks-page mx-auto max-w-7xl px-5 py-12 sm:px-8">
         <div className="h-8 w-56 animate-pulse rounded bg-slate-200" />
         <div className="mt-8 space-y-4">
           {[1, 2, 3].map((item) => (
@@ -122,12 +122,12 @@ function MyTasks() {
   }
 
   return (
-    <main className="mx-auto min-h-[calc(100vh-64px)] max-w-7xl px-5 py-10 sm:px-8">
-      <div className="mt-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+    <main className="tb-my-tasks-page mx-auto min-h-[calc(100vh-64px)] max-w-7xl px-5 py-10 sm:px-8">
+      <div className="tb-my-tasks-heading mt-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
           <p className="text-sm font-semibold text-brand">TASK MANAGEMENT</p>
 
-          <h1 className="mt-2 text-3xl font-bold tracking-tight text-heading">
+          <h1 className="mt-2 text-3xl font-extrabold tracking-[-0.05em] text-heading">
             My Tasks
           </h1>
 
@@ -138,7 +138,7 @@ function MyTasks() {
 
         <Link
           to="/tasks/create"
-          className="inline-flex items-center gap-2 self-start rounded-lg bg-brand px-5 py-3 text-sm font-semibold text-white transition hover:bg-brand-hover"
+          className="tb-button inline-flex items-center gap-2 self-start rounded-xl bg-[#11162a] px-5 py-3 text-sm font-extrabold text-white"
         >
           <Plus size={17} />
           Create New Task
@@ -172,7 +172,7 @@ function MyTasks() {
       )}
 
       {!error && tasks.length === 0 && (
-        <section className="mt-10 rounded-2xl border border-border bg-surface px-6 py-14 text-center">
+        <section className="tb-my-tasks-empty mt-10 rounded-2xl border border-border bg-surface px-6 py-14 text-center">
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-soft-blue">
             <BriefcaseBusiness size={26} className="text-brand" />
           </div>
@@ -197,7 +197,7 @@ function MyTasks() {
       )}
 
       {!error && tasks.length > 0 && (
-        <section className="mt-10 space-y-5">
+        <section className="tb-my-tasks-list mt-10 space-y-5">
           <div className="flex items-center justify-between">
             <h2 className="text-lg font-semibold text-heading">
               Published Tasks
@@ -211,7 +211,7 @@ function MyTasks() {
           {tasks.map((task) => (
             <article
               key={task._id}
-              className="rounded-2xl border border-border bg-surface p-6 shadow-sm"
+              className="tb-my-task-card tb-card-hover rounded-2xl border border-border bg-surface p-6 shadow-sm"
             >
               <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
                 <div className="min-w-0 flex-1">
@@ -221,7 +221,7 @@ function MyTasks() {
                     </h3>
 
                     <span
-                      className={`rounded-full px-3 py-1 text-xs font-semibold ${
+                      className={`tb-my-task-status rounded-full px-3 py-1 text-xs font-semibold ${
                         statusStyles[task.isDeadlinePassed ? "expired" : task.status] ||
                         "bg-slate-100 text-slate-600"
                       }`}
@@ -270,7 +270,7 @@ function MyTasks() {
                <div className="flex shrink-0 flex-wrap items-center gap-2 self-start">
   <Link
     to={`/poster/tasks/${task._id}/applications`}
-    className="inline-flex items-center gap-2 rounded-lg border border-brand/20 bg-soft-blue px-4 py-2.5 text-sm font-semibold text-brand transition hover:bg-blue-100"
+    className="tb-button inline-flex items-center gap-2 rounded-xl border border-[#dce7ff] bg-[#eff4ff] px-4 py-2.5 text-sm font-bold text-[#315fea] hover:bg-[#e3ecff]"
   >
     <Users size={16} />
     View Applicants
@@ -279,7 +279,7 @@ function MyTasks() {
   {task.status === "open" && (
     <Link
       to={`/tasks/${task._id}/edit`}
-      className="inline-flex items-center gap-2 rounded-lg border border-border bg-white px-4 py-2.5 text-sm font-semibold text-heading transition hover:border-blue-200 hover:bg-blue-50"
+      className="tb-button inline-flex items-center gap-2 rounded-xl border border-[#e5eaf2] bg-white px-4 py-2.5 text-sm font-bold text-[#343a52] hover:border-[#bfd1ff] hover:bg-[#f7f9ff]"
     >
       <Pencil size={15} />
       Edit Task
@@ -290,7 +290,7 @@ function MyTasks() {
     <button
       onClick={() => handleCloseTask(task._id)}
       disabled={closingTaskId === task._id}
-      className="inline-flex items-center justify-center gap-2 rounded-lg border border-red-200 px-4 py-2.5 text-sm font-semibold text-red-600 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-60"
+      className="tb-button inline-flex items-center justify-center gap-2 rounded-xl border border-red-200 px-4 py-2.5 text-sm font-bold text-red-600 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-60"
     >
       {closingTaskId === task._id ? (
         <>
@@ -310,7 +310,7 @@ function MyTasks() {
   <button
     onClick={() => handleCompleteTask(task._id)}
     disabled={completingTaskId === task._id}
-    className="inline-flex items-center justify-center gap-2 rounded-lg bg-green px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-green-hover disabled:cursor-not-allowed disabled:opacity-60"
+    className="tb-button inline-flex items-center justify-center gap-2 rounded-xl bg-[#0e9870] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#087a58] disabled:cursor-not-allowed disabled:opacity-60"
   >
     {completingTaskId === task._id ? (
       <>
