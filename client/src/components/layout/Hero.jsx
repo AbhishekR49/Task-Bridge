@@ -11,14 +11,15 @@ import {
 
 function Hero() {
   return (
-    <section className="relative isolate overflow-hidden bg-[#f3f7ff]">
+    <section className="tb-home-hero relative isolate overflow-hidden bg-[#f3f7ff]">
+      <div className="tb-hero-grid pointer-events-none absolute inset-0" aria-hidden="true" />
       <div className="tb-orb pointer-events-none absolute -right-28 -top-32 h-[430px] w-[430px] rounded-full bg-[#e2ebff]/80 blur-3xl" />
       <div className="tb-orb pointer-events-none absolute -bottom-48 left-[28%] h-[360px] w-[360px] rounded-full bg-[#e2ebff]/80 blur-3xl" />
 
       <div className="relative mx-auto grid max-w-[1440px] items-center gap-12 px-5 pb-16 pt-14 sm:px-8 sm:pb-20 sm:pt-20 lg:grid-cols-[1.02fr_0.98fr] lg:gap-10 lg:pb-24 lg:pt-24">
         <div className="relative z-10 max-w-2xl">
           <div className="tb-rise inline-flex items-center gap-2 rounded-full border border-[#dce7ff] bg-white/85 px-4 py-2 text-[12px] font-bold text-[#244fd4] shadow-sm shadow-blue-900/[0.03]">
-            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#e8efff]">
+            <span className="tb-hero-badge-icon flex h-5 w-5 items-center justify-center rounded-full bg-[#e8efff]">
               <BriefcaseBusiness size={12} />
             </span>
             Engineering Challenge Marketplace
@@ -26,7 +27,7 @@ function Hero() {
 
           <h1 className="tb-rise tb-delay-1 mt-7 max-w-[660px] text-[2.8rem] font-extrabold leading-[1.04] tracking-[-0.065em] text-[#10152b] sm:text-6xl lg:text-[4.45rem]">
             Real engineering challenges, real
-            <span className="block bg-gradient-to-r from-[#315fea] via-[#4875f0] to-[#76a0ff] bg-clip-text text-transparent">
+            <span className="tb-hero-gradient block bg-gradient-to-r from-[#315fea] via-[#4875f0] to-[#76a0ff] bg-clip-text text-transparent">
               opportunities.
             </span>
           </h1>
@@ -79,6 +80,7 @@ function Hero() {
         </div>
 
         <div className="relative mx-auto w-full max-w-[590px] py-8 sm:py-10 lg:py-2">
+          <div className="tb-hero-orbit pointer-events-none absolute right-[3%] top-[15%] z-0 hidden h-[330px] w-[330px] rounded-full border border-[#b6c9ff]/50 lg:block" aria-hidden="true" />
           <div className="tb-orb pointer-events-none absolute -right-5 top-1/2 h-[390px] w-[390px] -translate-y-1/2 rounded-full bg-gradient-to-br from-[#e2ebff] via-[#e8efff] to-[#f4f7fd] blur-[1px] sm:h-[470px] sm:w-[470px]" />
           <div className="tb-float-slow absolute right-2 top-1 z-0 hidden w-[78%] rotate-[3deg] rounded-[22px] border border-white/90 bg-white/80 p-5 shadow-xl shadow-blue-900/[0.07] sm:block">
             <div className="flex items-center gap-3">
@@ -94,13 +96,13 @@ function Hero() {
             <div className="mt-2 h-2 w-4/5 rounded-full bg-[#eff4ff]" />
           </div>
 
-          <div className="tb-float relative z-10 mx-auto w-[94%] rounded-[26px] border border-white/95 bg-white p-5 shadow-[0_28px_80px_rgba(68,48,158,0.17)] sm:w-[82%] sm:p-6">
+          <div className="tb-float tb-home-preview relative z-10 mx-auto w-[94%] rounded-[26px] border border-white/95 bg-white p-5 shadow-[0_28px_80px_rgba(68,48,158,0.17)] sm:w-[82%] sm:p-6">
             <div className="flex items-center justify-between gap-3">
               <span className="text-[10px] font-extrabold uppercase tracking-[0.17em] text-[#8a8fa4]">
                 Opportunity preview
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[#e8f8f1] px-3 py-1.5 text-[11px] font-bold text-[#087a58]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#0e946b]" />
+                <span className="tb-hero-live-dot h-1.5 w-1.5 rounded-full bg-[#0e946b]" />
                 Open
               </span>
             </div>
