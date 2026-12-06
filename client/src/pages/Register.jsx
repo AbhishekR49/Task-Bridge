@@ -1,478 +1,438 @@
-
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
-  UserRound,
-  Mail,
-  LockKeyhole,
+  ArrowRight,
+  Bridge,
+  BriefcaseBusiness,
+  CheckCircle2,
+  Code2,
   Eye,
   EyeOff,
-  BriefcaseBusiness,
-  Code2,
-  ArrowRight,
-  CheckCircle2,
-} from "lucide-react";
-import{ registerUser } from "../services/authService";
+  LoaderCircle,
+  LockKeyhole,
+  Mail,
+  ShieldCheck,
+  Sparkles,
+  UserRound,
+} from "../lib/icons";
+import { registerUser } from "../services/authService";
+
+const initialForm = {
+  name: "",
+  email: "",
+  password: "",
+  confirmPassword: "",
+  role: "applicant",
+};
 
 function Register() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    password: "",
-    confirmPassword: "",
-    role: "applicant",
-  });
-
+  const [formData, setFormData] = useState(initialForm);
   const [errors, setErrors] = useState({});
+  const [formError, setFormError] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
-const handleChange = (e) => {
-  const { name, value } = e.target;
+  const handleChange = (event) => {
+    const { name, value } = event.target;
+    setFormData((current) => ({ ...current, [name]: value }));
+    setErrors((current) => ({ ...current, [name]: "" }));
+    setFormError("");
+    setSuccessMessage("");
+  };
 
-  setFormData((prev) => ({
-    ...prev,
-    [name]: value,
-  }));
-
-  setErrors((prev) => ({
-    ...prev,
-    [name]: "",
-  }));
-  setSuccessMessage("");
-};
+  const handleRoleChange = (role) => {
+    setFormData((current) => ({ ...current, role }));
+    setFormError("");
+  };
 
   const validateForm = () => {
-  const newErrors = {};
+    const nextErrors = {};
+    const name = formData.name.trim();
+    const email = formData.email.trim();
 
-  if (!formData.name.trim()) {
-    newErrors.name = "Full name is required";
-  }
+    if (!name) nextErrors.name = "Enter your full name.";
+    if (!email) {
+      nextErrors.email = "Enter your email address.";
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      nextErrors.email = "Enter a valid email address.";
+    }
 
-  if (!formData.email.trim()) {
-    newErrors.email = "Email address is required";
-  }
+    if (formData.password.length < 8) {
+      nextErrors.password = "Use at least 8 characters for your password.";
+    }
+    if (formData.password !== formData.confirmPassword) {
+      nextErrors.confirmPassword = "Your passwords do not match.";
+    }
 
-  if (formData.password.length < 8) {
-    newErrors.password = "Password must be at least 8 characters";
-  }
+    setErrors(nextErrors);
+    return Object.keys(nextErrors).length === 0;
+  };
 
-  if (formData.password !== formData.confirmPassword) {
-    newErrors.confirmPassword = "Passwords do not match";
-  }
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    setFormError("");
+    setSuccessMessage("");
 
-  setErrors(newErrors);
+    if (!validateForm()) return;
 
-  return Object.keys(newErrors).length === 0;
-};
+    try {
+      setIsLoading(true);
+      const response = await registerUser({
+        name: formData.name.trim(),
+        email: formData.email.trim().toLowerCase(),
+        password: formData.password,
+        role: formData.role,
+      });
 
+      setSuccessMessage(
+        response.message || "Your TaskBridge account has been created."
+      );
+      setFormData(initialForm);
+      setErrors({});
+    } catch (error) {
+      const response = error.response?.data;
 
-const handleSubmit = async (e) => {
-  e.preventDefault();
+      if (Array.isArray(response?.errors)) {
+        const backendErrors = {};
+        response.errors.forEach((item) => {
+          if (item.field) backendErrors[item.field] = item.message;
+        });
+        setErrors(backendErrors);
+      } else {
+        setFormError(
+          response?.message ||
+            "We couldn't create your account. Please try again."
+        );
+      }
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
-  setSuccessMessage("");
-
-  const isValid = validateForm();
-  if (!isValid) return;
-
-  try {
-    setIsLoading(true);
-
-    const userData = {
-      name: formData.name,
-      email: formData.email,
-      password: formData.password,
-      role: formData.role,
-    };
-
-    const response = await registerUser(userData);
-
-    setSuccessMessage(response.message);
-
-    setFormData({
-      name: "",
-      email: "",
-      password: "",
-      confirmPassword: "",
-      role: "applicant",
-    });
-
-  } catch (error) {
-  console.log("Registration error:", error);
-  console.log("Backend response:", error.response?.data);
-  console.log("Status:", error.response?.status);
-
-  const response = error.response?.data;
-
-  if (response?.errors) {
-    const backendErrors = {};
-
-    response.errors.forEach((item) => {
-      backendErrors[item.field] = item.message;
-    });
-
-    setErrors(backendErrors);
-  } else {
-    setErrors({
-      email:
-        response?.message ||
-        error.message ||
-        "Registration failed. Please try again.",
-    });
-  }
-} finally {
-  setIsLoading(false);
-}
-
-};
-
+  const isApplicant = formData.role === "applicant";
 
   return (
-    <div  className="min-h-screen bg-[#f5f8fc] px-4 py-6 sm:px-6 lg:py-8">
-     <div className="tb-rise mx-auto grid w-full max-w-5xl overflow-hidden rounded-[26px] border border-[#dce7ff] bg-white shadow-[0_26px_80px_rgba(18,26,45,0.12)] lg:grid-cols-2">
+    <main className="relative isolate flex min-h-[calc(100vh-72px)] items-center justify-center overflow-hidden bg-page px-4 py-8 sm:px-6 lg:px-8">
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <div className="tb-auth-orb tb-auth-orb-one absolute -left-28 top-10 h-72 w-72 rounded-full bg-blue-300/20 blur-3xl" />
+        <div className="tb-auth-orb tb-auth-orb-two absolute -bottom-32 -right-24 h-96 w-96 rounded-full bg-indigo-300/20 blur-3xl" />
+        <div className="tb-auth-grid absolute inset-0 opacity-40" />
+      </div>
 
-        {/* Left: Branding panel */}
-        <div className="relative hidden flex-col justify-between overflow-hidden bg-[#121a2d] p-7 text-white lg:flex xl:p-8">
+      <section className="tb-auth-card relative grid w-full max-w-6xl overflow-hidden rounded-[30px] border border-[#e1e9f8] bg-white shadow-[0_28px_90px_rgba(18,26,45,0.13)] lg:min-h-[720px] lg:grid-cols-[0.98fr_1.02fr]">
+        <aside className="relative hidden flex-col justify-between overflow-hidden bg-ink p-9 text-white lg:flex xl:p-12">
+          <div className="pointer-events-none absolute -right-28 -top-28 h-96 w-96 rounded-full border border-blue-300/10" />
+          <div className="tb-auth-orb tb-auth-orb-one pointer-events-none absolute -right-16 top-20 h-72 w-72 rounded-full bg-brand/30 blur-3xl" />
+          <div className="tb-auth-orb tb-auth-orb-two pointer-events-none absolute -bottom-24 -left-20 h-72 w-72 rounded-full bg-blue-400/10 blur-3xl" />
+          <div className="tb-auth-grid pointer-events-none absolute inset-0 opacity-20" />
 
-          <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-blue-500/10 blur-3xl" />
-
-          <Link to="/" className="relative flex items-center gap-3">
-            <div className="rounded-xl bg-gradient-to-br from-blue-500 to-emerald-500 p-2.5">
-              <BriefcaseBusiness size={24} />
-            </div>
-
-            <span className="text-xl font-bold tracking-tight">
+          <Link to="/" className="relative z-10 inline-flex w-fit items-center gap-3" aria-label="TaskBridge home">
+            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-[#4775ff] to-[#244fd4] text-white shadow-lg shadow-blue-500/25">
+              <Bridge size={25} />
+            </span>
+            <span className="text-xl font-extrabold tracking-[-0.045em] text-white">
               TaskBridge
             </span>
           </Link>
 
-          <div className="relative my-8">
-            <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1.5 text-sm text-emerald-300">
-              <Code2 size={16} />
-              Engineering Talent Marketplace
+          <div className="relative z-10 my-12 max-w-lg">
+            <span className="inline-flex items-center gap-2 rounded-full border border-blue-300/20 bg-blue-300/10 px-3.5 py-2 text-xs font-semibold tracking-wide text-blue-200">
+              <Code2 size={15} />
+              ENGINEERING TALENT MARKETPLACE
             </span>
 
-            <h1 className="mt-5 text-3xl font-bold leading-tight xl:text-4xl">
-              Your skills deserve
-              <span className="block text-emerald-400">
-                real opportunities.
+            <h1 className="mt-7 font-display text-4xl font-extrabold leading-[1.13] tracking-[-0.045em] text-white xl:text-[46px]">
+              Build something
+              <span className="mt-1 block bg-gradient-to-r from-[#8eafff] to-[#c3d3ff] bg-clip-text text-transparent">
+                worth discovering.
               </span>
             </h1>
 
-            <p className="mt-4 max-w-md text-sm leading-6 text-slate-300">
-              Solve real engineering challenges, build meaningful projects,
-              and connect with companies that value what you can do.
+            <p className="mt-5 max-w-md text-[15px] leading-7 text-slate-300">
+              Find real engineering challenges, connect with ambitious teams,
+              and turn your skills into opportunities that move you forward.
             </p>
 
-            <div className="mt-7 space-y-3">
+            <div className="mt-9 space-y-4">
               {[
-                "Build a portfolio through real-world work",
-                "Demonstrate skills beyond your resume",
-                "Connect with companies and opportunities",
+                "Build a portfolio through practical challenges",
+                "Connect with developers and hiring teams",
+                "Make your skills visible through real work",
               ].map((item) => (
-                <div key={item} className="flex items-center gap-3">
-                  <CheckCircle2
-                    size={18}
-                    className="shrink-0 text-emerald-400"
-                  />
-                  <span className="text-sm text-slate-200">{item}</span>
+                <div key={item} className="tb-auth-check flex items-center gap-3">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-emerald-300/20 bg-emerald-300/10 text-emerald-300">
+                    <CheckCircle2 size={16} weight="fill" />
+                  </span>
+                  <span className="text-sm font-medium text-slate-200">{item}</span>
                 </div>
               ))}
             </div>
           </div>
 
-          <p className="relative text-xs text-slate-400">
-            Build with purpose. Grow through experience.
-          </p>
-        </div>
+          <div className="relative z-10 flex items-center justify-between gap-4 border-t border-white/10 pt-5">
+            <p className="text-xs text-slate-400">
+              Build with purpose. Grow through experience.
+            </p>
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-200">
+              <Sparkles size={14} />
+              Start building
+            </span>
+          </div>
+        </aside>
 
-        {/* Right: Registration form */}
-        <div className="p-5 sm:p-7 lg:p-8">
+        <div className="relative flex items-center px-6 py-8 sm:px-10 lg:px-12 xl:px-16">
+          <div className="mx-auto w-full max-w-md">
+            <div className="mb-7 lg:hidden">
+              <Link to="/" className="inline-flex items-center gap-2.5" aria-label="TaskBridge home">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#4775ff] to-[#244fd4] text-white shadow-md shadow-blue-500/20">
+                  <Bridge size={22} />
+                </span>
+                <span className="text-xl font-extrabold tracking-tight text-heading">TaskBridge</span>
+              </Link>
+            </div>
 
-          {/* Mobile logo */}
-          <div className="mb-5 lg:hidden">
-            <Link to="/" className="flex items-center gap-2">
-              <div className="rounded-lg bg-gradient-to-br from-blue-500 to-emerald-500 p-2 text-white">
-                <BriefcaseBusiness size={20} />
-              </div>
-
-              <span className="text-lg font-bold text-heading">
-                TaskBridge
+            <div className="tb-rise">
+              <span className="inline-flex items-center gap-2 rounded-full bg-soft-blue px-3 py-1.5 text-[11px] font-extrabold tracking-[0.14em] text-brand">
+                <span className="h-1.5 w-1.5 rounded-full bg-brand" />
+                JOIN TASKBRIDGE
               </span>
-            </Link>
-          </div>
-
-          {/* Heading */}
-          <div className="mb-6">
-            <p className="text-xs font-semibold tracking-wider text-brand">
-              GET STARTED
-            </p>
-
-            <h2 className="mt-1.5 text-2xl font-bold tracking-tight text-heading">
-              Create your account
-            </h2>
-
-            <p className="mt-2 text-sm text-muted">
-              Join TaskBridge and turn your skills into opportunities.
-            </p>
-          </div>
-
-          <form onSubmit={handleSubmit} className="tb-stagger space-y-3">
-
-            {/* Full name */}
-            <div>
-              <label
-                htmlFor="name"
-                className="mb-1.5 block text-sm font-medium text-heading"
-              >
-                Full name
-              </label>
-
-              <div className="relative">
-                <UserRound
-                  size={18}
-                  className="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted"
-                />
-
-                <input
-                  id="name"
-                  name="name"
-                  type="text"
-                  placeholder="Enter your full name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  required
-                  autoComplete="name"
-                  className="tb-control w-full rounded-xl border border-blue-100 bg-white/80 py-2.5 pl-11 pr-4 text-sm text-heading outline-none transition focus:border-brand focus:ring-2 focus:ring-blue-100"
-                />
-              </div>
-              {errors.name && (
-                <p className="mt-1 text-xs text-red-600">
-                  {errors.name}
-                </p>
-               )}
-            </div>
-
-            {/* Email */}
-            <div>
-              <label
-                htmlFor="email"
-                className="mb-1.5 block text-sm font-medium text-heading"
-              >
-                Email address
-              </label>
-
-              <div className="relative">
-                <Mail
-                  size={18}
-                  className="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted"
-                />
-
-                <input
-                  id="email"
-                  name="email"
-                  type="email"
-                  placeholder="you@example.com"
-                  value={formData.email}
-                  onChange={handleChange}
-                  required
-                  autoComplete="email"
-                  className="w-full rounded-lg border border-blue-100 bg-white/70 py-2.5 pl-11 pr-4 text-sm text-heading outline-none transition focus:border-brand focus:ring-2 focus:ring-blue-100"
-                />
-              </div> {errors.email && (
-                       <p className="mt-1 text-xs text-red-600">
-                          {errors.email}
-                       </p>
-                    )}
-            </div>
-
-            {/* Role selection */}
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-heading">
-                I want to join as
-              </label>
-
-              <div className="grid grid-cols-2 gap-3">
-
-                <button
-                  type="button"
-                  onClick={() =>
-                    setFormData((prev) => ({
-                      ...prev,
-                      role: "applicant",
-                    }))
-                  }
-                  className={`flex items-center justify-center gap-2 rounded-lg border px-3 py-2.5 text-sm font-medium transition ${
-                    formData.role === "applicant"
-                      ? "border-brand bg-soft-blue text-brand"
-                      : "border-blue-100 bg-white/70 text-body hover:border-blue-300"
-                  }`}
-                >
-                  <Code2 size={17} />
-                  Developer
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() =>
-                    setFormData((prev) => ({
-                      ...prev,
-                      role: "poster",
-                    }))
-                  }
-                  className={`flex items-center justify-center gap-2 rounded-lg border px-3 py-2.5 text-sm font-medium transition ${
-                    formData.role === "poster"
-                      ? "border-green bg-soft-green text-green"
-                      : "border-blue-100 bg-white/70 text-body hover:border-emerald-300"
-                  }`}
-                >
-                  <BriefcaseBusiness size={17} />
-                  Company
-                </button>
-
-              </div>
-            </div>
-
-            {/* Password */}
-            <div>
-              <label
-                htmlFor="password"
-                className="mb-1.5 block text-sm font-medium text-heading"
-              >
-                Password
-              </label>
-
-              <div className="relative">
-                <LockKeyhole
-                  size={18}
-                  className="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted"
-                />
-
-                <input
-                  id="password"
-                  name="password"
-                  type={showPassword ? "text" : "password"}
-                  placeholder="Create a password"
-                  value={formData.password}
-                  onChange={handleChange}
-                  required
-                  minLength={8}
-                  autoComplete="new-password"
-                  className="w-full rounded-lg border border-blue-100 bg-white/70 py-2.5 pl-11 pr-12 text-sm text-heading outline-none transition focus:border-brand focus:ring-2 focus:ring-blue-100"
-                />
-
-                <button
-                  type="button"
-                  onClick={() => setShowPassword((prev) => !prev)}
-                  className="tb-icon-action absolute right-3.5 top-1/2 -translate-y-1/2 text-muted hover:text-heading"
-                  aria-label={showPassword ? "Hide password" : "Show password"}
-                >
-                  {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-                </button>
-              </div>
-
-              <p className="mt-1 text-xs text-muted">
-                Minimum 8 characters.
+              <h2 className="mt-4 font-display text-3xl font-extrabold tracking-[-0.045em] text-heading sm:text-[34px]">
+                Create your account
+              </h2>
+              <p className="mt-2 text-sm leading-6 text-muted">
+                Choose how you want to use TaskBridge and get started.
               </p>
-              {errors.password && (
-                 <p className="mt-1 text-xs text-red-600">
-                    {errors.password}
-                 </p>
-              )}
             </div>
 
-            {/* Confirm password */}
-            <div>
-              <label
-                htmlFor="confirmPassword"
-                className="mb-1.5 block text-sm font-medium text-heading"
-              >
-                Confirm password
-              </label>
-
-              <div className="relative">
-                <LockKeyhole
-                  size={18}
-                  className="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted"
-                />
-
-                <input
-                  id="confirmPassword"
-                  name="confirmPassword"
-                  type={showConfirmPassword ? "text" : "password"}
-                  placeholder="Re-enter your password"
-                  value={formData.confirmPassword}
-                  onChange={handleChange}
-                  required
-                  autoComplete="new-password"
-                  className="w-full rounded-lg border border-blue-100 bg-white/70 py-2.5 pl-11 pr-12 text-sm text-heading outline-none transition focus:border-brand focus:ring-2 focus:ring-blue-100"
-                />
-
+            {successMessage ? (
+              <div className="tb-auth-success mt-8 rounded-[24px] border border-emerald-100 bg-emerald-50/70 p-6 text-center sm:p-7">
+                <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-emerald-600 shadow-sm">
+                  <CheckCircle2 size={30} weight="fill" />
+                </span>
+                <h3 className="mt-5 font-display text-xl font-extrabold text-heading">
+                  You're all set!
+                </h3>
+                <p className="mt-2 text-sm leading-6 text-emerald-800">
+                  {successMessage}
+                </p>
+                <Link
+                  to="/login"
+                  className="tb-button mt-6 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-brand px-5 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-blue-600/15 hover:bg-brand-hover"
+                >
+                  Continue to login
+                  <ArrowRight size={17} />
+                </Link>
                 <button
                   type="button"
-                  onClick={() =>
-                    setShowConfirmPassword((prev) => !prev)
-                  }
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-muted hover:text-heading"
-                  aria-label={
-                    showConfirmPassword
-                      ? "Hide confirm password"
-                      : "Show confirm password"
-                  }
+                  onClick={() => setSuccessMessage("")}
+                  className="mt-4 text-xs font-bold text-muted transition-colors hover:text-brand"
                 >
-                  {showConfirmPassword ? (
-                    <EyeOff size={18} />
-                  ) : (
-                    <Eye size={18} />
-                  )}
+                  Create another account
                 </button>
-              </div> {errors.confirmPassword && (
-                   <p className="mt-1 text-xs text-red-600">
-                 {errors.confirmPassword}
-                   </p>
+              </div>
+            ) : (
+              <>
+                {formError && (
+                  <div role="alert" className="tb-auth-message mt-6 rounded-2xl border border-red-100 bg-red-50 px-4 py-3.5 text-sm leading-6 text-red-700">
+                    {formError}
+                  </div>
                 )}
-            </div>
 
-            {successMessage && (
-            <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">
-               {successMessage}
-            </div>
+                <form onSubmit={handleSubmit} className="tb-stagger mt-7 space-y-4">
+                  <div>
+                    <label htmlFor="name" className="mb-2 block text-sm font-bold text-heading">
+                      Full name
+                    </label>
+                    <div className="tb-auth-input relative">
+                      <UserRound size={18} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted" />
+                      <input
+                        id="name"
+                        name="name"
+                        type="text"
+                        placeholder="Enter your full name"
+                        value={formData.name}
+                        onChange={handleChange}
+                        required
+                        autoComplete="name"
+                        maxLength={80}
+                        aria-invalid={Boolean(errors.name)}
+                        className="tb-control w-full rounded-2xl border border-[#e2e9f5] bg-[#f9fbff] py-3 pl-11 pr-4 text-sm text-heading outline-none placeholder:text-[#a0a9ba] focus:bg-white"
+                      />
+                    </div>
+                    {errors.name && <p className="mt-1.5 text-xs font-medium text-red-600">{errors.name}</p>}
+                  </div>
+
+                  <div>
+                    <label htmlFor="email" className="mb-2 block text-sm font-bold text-heading">
+                      Email address
+                    </label>
+                    <div className="tb-auth-input relative">
+                      <Mail size={18} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted" />
+                      <input
+                        id="email"
+                        name="email"
+                        type="email"
+                        placeholder="you@example.com"
+                        value={formData.email}
+                        onChange={handleChange}
+                        required
+                        autoComplete="email"
+                        autoCapitalize="none"
+                        spellCheck="false"
+                        aria-invalid={Boolean(errors.email)}
+                        className="tb-control w-full rounded-2xl border border-[#e2e9f5] bg-[#f9fbff] py-3 pl-11 pr-4 text-sm text-heading outline-none placeholder:text-[#a0a9ba] focus:bg-white"
+                      />
+                    </div>
+                    {errors.email && <p className="mt-1.5 text-xs font-medium text-red-600">{errors.email}</p>}
+                  </div>
+
+                  <fieldset>
+                    <legend className="mb-2 block text-sm font-bold text-heading">
+                      I want to join as
+                    </legend>
+                    <div className="grid grid-cols-2 gap-3">
+                      <button
+                        type="button"
+                        onClick={() => handleRoleChange("applicant")}
+                        aria-pressed={isApplicant}
+                        className={isApplicant
+                          ? "tb-role-choice tb-role-choice-active rounded-2xl border border-brand bg-soft-blue p-3.5 text-left text-brand"
+                          : "tb-role-choice rounded-2xl border border-[#e2e9f5] bg-white p-3.5 text-left text-body hover:border-blue-200 hover:bg-[#f9fbff]"}
+                      >
+                        <span className="flex items-center justify-between gap-2">
+                          <Code2 size={20} />
+                          <span className={isApplicant ? "h-2.5 w-2.5 rounded-full bg-brand ring-4 ring-blue-100" : "h-2.5 w-2.5 rounded-full border border-[#cbd3e1]"} />
+                        </span>
+                        <span className="mt-3 block text-sm font-extrabold">Developer</span>
+                        <span className="mt-1 block text-[11px] leading-4 opacity-75">Find and apply to challenges</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => handleRoleChange("poster")}
+                        aria-pressed={!isApplicant}
+                        className={!isApplicant
+                          ? "tb-role-choice tb-role-choice-active rounded-2xl border border-brand bg-soft-blue p-3.5 text-left text-brand"
+                          : "tb-role-choice rounded-2xl border border-[#e2e9f5] bg-white p-3.5 text-left text-body hover:border-blue-200 hover:bg-[#f9fbff]"}
+                      >
+                        <span className="flex items-center justify-between gap-2">
+                          <BriefcaseBusiness size={20} />
+                          <span className={!isApplicant ? "h-2.5 w-2.5 rounded-full bg-brand ring-4 ring-blue-100" : "h-2.5 w-2.5 rounded-full border border-[#cbd3e1]"} />
+                        </span>
+                        <span className="mt-3 block text-sm font-extrabold">Company</span>
+                        <span className="mt-1 block text-[11px] leading-4 opacity-75">Post challenges and meet talent</span>
+                      </button>
+                    </div>
+                  </fieldset>
+
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <div>
+                      <label htmlFor="password" className="mb-2 block text-sm font-bold text-heading">
+                        Password
+                      </label>
+                      <div className="tb-auth-input relative">
+                        <LockKeyhole size={18} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" />
+                        <input
+                          id="password"
+                          name="password"
+                          type={showPassword ? "text" : "password"}
+                          placeholder="At least 8 characters"
+                          value={formData.password}
+                          onChange={handleChange}
+                          required
+                          minLength={8}
+                          autoComplete="new-password"
+                          aria-invalid={Boolean(errors.password)}
+                          className="tb-control w-full rounded-2xl border border-[#e2e9f5] bg-[#f9fbff] py-3 pl-10 pr-11 text-sm text-heading outline-none placeholder:text-[#a0a9ba] focus:bg-white"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => setShowPassword((visible) => !visible)}
+                          className="tb-icon-action absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg text-muted hover:bg-soft-blue hover:text-brand"
+                          aria-label={showPassword ? "Hide password" : "Show password"}
+                          aria-pressed={showPassword}
+                        >
+                          {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
+                        </button>
+                      </div>
+                      {errors.password && <p className="mt-1.5 text-xs font-medium text-red-600">{errors.password}</p>}
+                    </div>
+
+                    <div>
+                      <label htmlFor="confirmPassword" className="mb-2 block text-sm font-bold text-heading">
+                        Confirm password
+                      </label>
+                      <div className="tb-auth-input relative">
+                        <LockKeyhole size={18} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" />
+                        <input
+                          id="confirmPassword"
+                          name="confirmPassword"
+                          type={showConfirmPassword ? "text" : "password"}
+                          placeholder="Re-enter password"
+                          value={formData.confirmPassword}
+                          onChange={handleChange}
+                          required
+                          autoComplete="new-password"
+                          aria-invalid={Boolean(errors.confirmPassword)}
+                          className="tb-control w-full rounded-2xl border border-[#e2e9f5] bg-[#f9fbff] py-3 pl-10 pr-11 text-sm text-heading outline-none placeholder:text-[#a0a9ba] focus:bg-white"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => setShowConfirmPassword((visible) => !visible)}
+                          className="tb-icon-action absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg text-muted hover:bg-soft-blue hover:text-brand"
+                          aria-label={showConfirmPassword ? "Hide confirm password" : "Show confirm password"}
+                          aria-pressed={showConfirmPassword}
+                        >
+                          {showConfirmPassword ? <EyeOff size={17} /> : <Eye size={17} />}
+                        </button>
+                      </div>
+                      {errors.confirmPassword && <p className="mt-1.5 text-xs font-medium text-red-600">{errors.confirmPassword}</p>}
+                    </div>
+                  </div>
+
+                  <p className="flex items-center gap-2 text-[11px] leading-5 text-muted">
+                    <ShieldCheck size={14} className="shrink-0 text-emerald-600" />
+                    Use at least 8 characters. You can change your password visibility at any time.
+                  </p>
+
+                  <button
+                    type="submit"
+                    disabled={isLoading}
+                    className="tb-button group flex w-full items-center justify-center gap-2.5 rounded-2xl bg-brand px-5 py-4 text-sm font-extrabold text-white shadow-lg shadow-blue-600/20 hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-70"
+                  >
+                    {isLoading ? (
+                      <>
+                        <LoaderCircle size={19} className="animate-spin" />
+                        Creating your account...
+                      </>
+                    ) : (
+                      <>
+                        Create your TaskBridge account
+                        <ArrowRight size={18} className="transition-transform duration-200 group-hover:translate-x-1" />
+                      </>
+                    )}
+                  </button>
+                </form>
+
+                <div className="mt-7 border-t border-[#edf0f6] pt-5">
+                  <p className="text-center text-sm text-muted">
+                    Already have an account?{" "}
+                    <Link to="/login" className="font-extrabold text-brand transition-colors hover:text-brand-hover">
+                      Sign in
+                    </Link>
+                  </p>
+                  <p className="mt-4 text-center text-[11px] leading-5 text-muted">
+                    By creating an account, you agree to use TaskBridge responsibly and professionally.
+                  </p>
+                </div>
+              </>
             )}
-            
-            {/* Submit */}
-            <button
-              type="submit"
-              disabled={isLoading}
-              className="tb-button flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-5 py-3 text-sm font-semibold text-white transition hover:bg-brand-hover focus:outline-none focus:ring-2 focus:ring-blue-100"
-            >
-             {isLoading ? 'Creating account....': "Create Account"}
-              <ArrowRight size={18} />
-            </button>
-
-          </form>
-
-          {/* Login link */}
-          <p className="mt-5 text-center text-sm text-muted">
-            Already have an account?{" "}
-            <Link
-              to="/login"
-              className="font-semibold text-brand hover:text-brand-hover"
-            >
-              Log in
-            </Link>
-          </p>
-
-          <p className="mt-3 text-center text-xs leading-5 text-muted">
-            By creating an account, you agree to use TaskBridge responsibly
-            and professionally.
-          </p>
-
+          </div>
         </div>
-      </div>
-    </div>
+      </section>
+    </main>
   );
 }
 
