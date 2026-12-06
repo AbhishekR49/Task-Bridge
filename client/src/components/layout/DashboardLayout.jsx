@@ -8,7 +8,7 @@ import {
   Plus,
   Search,
   Bridge,
-} from "lucide-react";
+} from "../../lib/icons";
 
 import { useAuth } from "../../context/authContext";
 import NotificationBell from "../notifications/NotificationBell";
@@ -30,7 +30,7 @@ const posterLinks = [
 function Brand() {
   return (
     <Link to="/" className="inline-flex items-center gap-2.5" aria-label="TaskBridge home">
-      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#315fea] to-[#244fd4] text-white shadow-md shadow-blue-500/20">
+      <span className="tb-dashboard-brand-mark flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#315fea] to-[#244fd4] text-white shadow-md shadow-blue-500/20">
         <Bridge size={19} weight="regular" />
       </span>
       <span className="text-[19px] font-extrabold tracking-[-0.055em] text-[#11162a]">TaskBridge</span>
@@ -132,7 +132,7 @@ function DashboardLayout({ children, variant = "applicant", activeItem = "Dashbo
             </nav>
           </div>
 
-          <header className="flex items-center justify-between gap-4 border-b border-[#eaebf3] bg-white/80 px-5 py-6 sm:px-8 lg:px-10 lg:py-7">
+          <header className="tb-dashboard-header flex items-center justify-between gap-4 border-b border-[#eaebf3] bg-white/80 px-5 py-6 sm:px-8 lg:px-10 lg:py-7">
             <div className="min-w-0">
               <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#315fea]">
                 {isPoster ? "COMPANY WORKSPACE" : "APPLICANT WORKSPACE"}
@@ -150,7 +150,7 @@ function DashboardLayout({ children, variant = "applicant", activeItem = "Dashbo
             </div>
           </header>
 
-          <main className="px-5 pb-12 pt-7 sm:px-8 lg:px-10 lg:pt-8">
+          <main className="tb-dashboard-main px-5 pb-12 pt-7 sm:px-8 lg:px-10 lg:pt-8">
             {children}
           </main>
         </div>
