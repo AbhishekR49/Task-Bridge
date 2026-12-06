@@ -59,7 +59,7 @@ function WhoItsFor() {
           </p>
         </div>
 
-        <div className="mt-12 grid gap-5 md:grid-cols-2">
+        <div className="tb-stagger mt-12 grid gap-5 md:grid-cols-2">
           {audiences.map(({ index, label, title, description, benefits, action, href, Icon, tint }, position) => (
             <article
               key={index}

@@ -52,7 +52,7 @@ function DashboardLayout({ children, variant = "applicant", activeItem = "Dashbo
     const className = [
       "group flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-semibold transition-all",
       activeItem === item.key
-        ? "bg-[#eff4ff] text-[#5535d6] shadow-sm shadow-blue-950/[0.03]"
+        ? "bg-[#eff4ff] text-[#315fea] shadow-sm shadow-blue-950/[0.03]"
         : "text-[#69718a] hover:bg-[#f5f8ff] hover:text-[#272d45]",
       compact ? "shrink-0 whitespace-nowrap" : "",
     ].join(" ");
@@ -78,7 +78,7 @@ function DashboardLayout({ children, variant = "applicant", activeItem = "Dashbo
   return (
     <div className="min-h-screen bg-[#f7f8fd] text-[#151a30]">
       <div className="mx-auto min-h-screen max-w-[1600px] lg:grid lg:grid-cols-[224px_minmax(0,1fr)]">
-        <aside className="hidden border-r border-[#e9eaf3] bg-white px-4 py-6 lg:flex lg:flex-col">
+        <aside className="tb-rise hidden border-r border-[#e9eaf3] bg-white px-4 py-6 lg:flex lg:flex-col">
           <div className="px-2"><Brand /></div>
 
           {isPoster && (
@@ -90,7 +90,7 @@ function DashboardLayout({ children, variant = "applicant", activeItem = "Dashbo
             </Link>
           )}
 
-          <nav className="mt-9 space-y-1.5" aria-label="Dashboard navigation">
+          <nav className="tb-stagger mt-9 space-y-1.5" aria-label="Dashboard navigation">
             {links.map((item) => renderLink(item))}
           </nav>
 
@@ -108,7 +108,7 @@ function DashboardLayout({ children, variant = "applicant", activeItem = "Dashbo
             </p>
             <Link
               to={isPoster ? "/tasks/create" : "/tasks"}
-              className="mt-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#5535d6] shadow-sm transition hover:translate-x-1"
+              className="mt-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#315fea] shadow-sm transition hover:translate-x-1"
               aria-label={isPoster ? "Post a challenge" : "Explore challenges"}
             >
               <Plus size={16} />
@@ -134,7 +134,7 @@ function DashboardLayout({ children, variant = "applicant", activeItem = "Dashbo
 
           <header className="flex items-center justify-between gap-4 border-b border-[#eaebf3] bg-white/80 px-5 py-6 sm:px-8 lg:px-10 lg:py-7">
             <div className="min-w-0">
-              <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#7055dc]">
+              <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#315fea]">
                 {isPoster ? "COMPANY WORKSPACE" : "APPLICANT WORKSPACE"}
               </p>
               <h1 className="mt-2 truncate text-[25px] font-extrabold tracking-[-0.045em] text-[#11162a] sm:text-[29px]">
@@ -144,7 +144,7 @@ function DashboardLayout({ children, variant = "applicant", activeItem = "Dashbo
             </div>
             <div className="hidden shrink-0 items-center gap-3 sm:flex">
               <NotificationBell />
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-[#e8efff] to-[#dce7ff] text-sm font-extrabold text-[#5535d6] ring-4 ring-[#f5f8ff]">
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-[#e8efff] to-[#dce7ff] text-sm font-extrabold text-[#315fea] ring-4 ring-[#f5f8ff]">
                 {user?.name?.trim()?.charAt(0)?.toUpperCase() || "U"}
               </span>
             </div>

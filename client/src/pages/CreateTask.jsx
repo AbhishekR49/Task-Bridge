@@ -1,10 +1,12 @@
 
 import { useEffect, useState } from "react";
 import { useNavigate, Link, useParams } from "react-router-dom";
-import { ArrowLeft, IndianRupee, LoaderCircle } from "lucide-react";
+import { ArrowLeft, IndianRupee, LoaderCircle, BriefcaseBusiness, CheckCircle2 } from "lucide-react";
 
 import { createTask, updateTask, getTaskById } from "../services/authService";
 import { TASK_CATEGORIES, TASK_DIFFICULTIES, MAX_TASK_SKILLS } from "../constants/taskOptions";
+import DashboardLayout from "../components/layout/DashboardLayout";
+import Reveal from "../components/ui/Reveal";
 
 const initialFormData = {
   title: "",
@@ -173,14 +175,17 @@ function CreateTask() {
 
   if (isLoadingTask) {
     return (
-      <main className="mx-auto max-w-3xl px-5 py-12 sm:px-8">
+      <DashboardLayout variant="poster" activeItem="My Challenges">
+      <main className="mx-auto w-full max-w-6xl px-5 py-12 sm:px-8">
         <div className="h-8 w-56 animate-pulse rounded bg-slate-200" />
         <div className="mt-8 h-96 animate-pulse rounded-2xl bg-slate-100" />
       </main>
+      </DashboardLayout>
     );
   }
 
   return (
+    <DashboardLayout variant="poster" activeItem="My Challenges">
     <main className="min-h-[calc(100vh-64px)] bg-page px-5 py-10 sm:px-8">
       <div className="mx-auto max-w-3xl">
         {/* Back navigation */}
@@ -193,12 +198,12 @@ function CreateTask() {
         </Link>
 
         {/* Header */}
-        <div className="mt-8">
-          <p className="text-sm font-semibold text-brand">
+        <div className="tb-rise mt-7">
+          <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-brand">
             {isEditing ? "UPDATE A CHALLENGE" : "CREATE A CHALLENGE"}
           </p>
 
-          <h1 className="mt-2 text-3xl font-bold tracking-tight text-heading">
+          <h1 className="mt-2 text-3xl font-extrabold tracking-[-0.045em] text-heading sm:text-4xl">
             {isEditing ? "Edit Task" : "Post a New Task"}
           </h1>
 
@@ -209,10 +214,12 @@ function CreateTask() {
           </p>
         </div>
 
-        {/* Form */}
+        {/* Challenge builder */}
+        <Reveal className="mt-8">
+          <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_300px]">
         <form
           onSubmit={handleSubmit}
-          className="mt-8 space-y-6 rounded-2xl border border-border bg-surface p-6 shadow-sm sm:p-8"
+          className="tb-stagger space-y-6 rounded-[24px] border border-border bg-surface p-6 shadow-[0_12px_40px_rgba(18,26,45,0.045)] sm:p-8"
         >
           {/* Title */}
           <div>
@@ -233,7 +240,7 @@ function CreateTask() {
               maxLength={120}
               required
               placeholder="e.g. Build a responsive dashboard using React"
-              className="w-full rounded-lg border border-border bg-white px-4 py-3 text-sm text-heading outline-none transition placeholder:text-slate-400 focus:border-brand focus:ring-2 focus:ring-brand/10"
+              className="tb-control w-full rounded-xl border border-border bg-white px-4 py-3 text-sm text-heading outline-none transition placeholder:text-slate-400 focus:border-brand focus:ring-2 focus:ring-brand/10"
             />
 
             <p className="mt-1.5 text-xs text-muted">
@@ -260,7 +267,7 @@ function CreateTask() {
               required
               rows={8}
               placeholder="Explain the problem, expected deliverables, requirements, and how success will be evaluated..."
-              className="w-full resize-y rounded-lg border border-border bg-white px-4 py-3 text-sm leading-6 text-heading outline-none transition placeholder:text-slate-400 focus:border-brand focus:ring-2 focus:ring-brand/10"
+              className="tb-control w-full resize-y rounded-xl border border-border bg-white px-4 py-3 text-sm leading-6 text-heading outline-none transition placeholder:text-slate-400 focus:border-brand focus:ring-2 focus:ring-brand/10"
             />
 
             <div className="mt-1.5 flex justify-between text-xs">
@@ -407,7 +414,7 @@ function CreateTask() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-brand px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+              className="tb-button inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
             >
               {isSubmitting ? (
                 <>
@@ -426,8 +433,24 @@ function CreateTask() {
             </p>
           </div>
         </form>
+        <aside className="tb-card-hover rounded-[24px] border border-[#e5eaf2] bg-white p-5 shadow-[0_12px_40px_rgba(18,26,45,0.04)] xl:sticky xl:top-8">
+          <div className="flex items-center justify-between gap-3">
+            <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#315fea]">Live preview</p>
+            <span className="rounded-full bg-[#eff4ff] px-2.5 py-1 text-[10px] font-bold text-[#315fea]">Draft</span>
+          </div>
+          <div className="mt-5 flex h-11 w-11 items-center justify-center rounded-xl bg-[#eff4ff] text-[#315fea]"><BriefcaseBusiness size={20} /></div>
+          <h2 className="mt-4 break-words text-lg font-extrabold leading-6 text-[#121a2d]">{formData.title.trim() || "Your challenge title"}</h2>
+          <p className="mt-2 line-clamp-4 text-xs leading-5 text-[#69758d]">{formData.description.trim() || "Your challenge description will appear here as applicants explore the marketplace."}</p>
+          <div className="mt-5 flex flex-wrap gap-2"><span className="rounded-full bg-[#eff4ff] px-2.5 py-1 text-[10px] font-bold text-[#315fea]">{formData.category}</span><span className="rounded-full bg-[#f2f5f9] px-2.5 py-1 text-[10px] font-bold text-[#66728a]">{formData.difficulty}</span></div>
+          <div className="mt-5 rounded-2xl bg-[#f5f8fc] p-4"><p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#818ba1]">Reward</p><p className="mt-1 text-2xl font-extrabold tracking-tight text-[#0e9870]">{formData.paymentAmount && Number(formData.paymentAmount) > 0 ? `₹${Number(formData.paymentAmount).toLocaleString("en-IN")}` : "Not set"}</p></div>
+          <div className="mt-5"><p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#818ba1]">Required skills</p><div className="mt-2 flex flex-wrap gap-1.5">{formData.requiredSkills.split(",").map((skill) => skill.trim()).filter(Boolean).slice(0, 6).map((skill) => <span key={skill} className="rounded-lg border border-[#e5eaf2] px-2.5 py-1 text-[10px] font-semibold text-[#566178]">{skill}</span>)}{!formData.requiredSkills.trim() && <span className="text-xs text-[#9aa3b4]">Add skills to preview them</span>}</div></div>
+          <div className="mt-6 border-t border-[#edf0f5] pt-4"><p className="text-xs font-extrabold text-[#344057]">Before publishing</p><ul className="mt-3 space-y-2.5 text-xs text-[#69758d]"><li className="flex items-center gap-2"><CheckCircle2 size={14} className={formData.title.trim().length >= 5 ? "text-[#0e9870]" : "text-[#aab3c2]"} />Clear challenge title</li><li className="flex items-center gap-2"><CheckCircle2 size={14} className={descriptionLength >= 200 ? "text-[#0e9870]" : "text-[#aab3c2]"} />Detailed brief (200+ characters)</li><li className="flex items-center gap-2"><CheckCircle2 size={14} className={Number(formData.paymentAmount) > 0 ? "text-[#0e9870]" : "text-[#aab3c2]"} />Reward amount defined</li></ul></div>
+        </aside>
+          </div>
+        </Reveal>
       </div>
     </main>
+    </DashboardLayout>
   );
 }
 

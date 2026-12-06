@@ -229,7 +229,7 @@ function TaskDetails() {
         <div className="pointer-events-none absolute -right-20 -top-40 h-96 w-96 rounded-full bg-blue-500/20 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-40 left-1/3 h-80 w-80 rounded-full bg-emerald-400/10 blur-3xl" />
 
-        <div className="relative mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16">
+        <div className="tb-rise relative mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16">
           <Link
             to="/tasks"
             className="inline-flex items-center gap-2 text-sm font-medium text-slate-300 transition hover:text-white"
@@ -312,7 +312,7 @@ function TaskDetails() {
           </div>
 
           {/* Challenge metadata */}
-          <article className="rounded-3xl border border-slate-200/80 bg-white p-7 shadow-sm sm:p-9">
+          <article className="tb-card-hover rounded-3xl border border-slate-200/80 bg-white p-7 shadow-sm sm:p-9">
             <div className="grid gap-5 sm:grid-cols-3">
               <div>
                 <p className="text-xs font-bold uppercase tracking-wider text-slate-400">
@@ -561,7 +561,7 @@ function TaskDetails() {
                       maxLength={2000}
                       required
                       placeholder="Introduce yourself and explain how you would approach this challenge..."
-                      className="w-full resize-y rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm leading-6 text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-blue-400 focus:bg-white focus:ring-4 focus:ring-blue-50"
+                      className="tb-control w-full resize-y rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm leading-6 text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-blue-400 focus:bg-white focus:ring-4 focus:ring-blue-50"
                     />
 
                     <p className="mt-2 text-right text-xs text-slate-400">
@@ -612,7 +612,7 @@ function TaskDetails() {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-5 py-4 text-sm font-bold text-white shadow-lg shadow-emerald-500/15 transition hover:bg-emerald-600 disabled:cursor-not-allowed disabled:opacity-60"
+                    className="tb-button flex w-full items-center justify-center gap-2 rounded-xl bg-[#315fea] px-5 py-4 text-sm font-bold text-white shadow-lg shadow-blue-600/15 transition hover:bg-[#244fd4] disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     {isSubmitting ? (
                       <>

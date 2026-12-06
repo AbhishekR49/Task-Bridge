@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   Bell,
@@ -26,6 +26,8 @@ const notificationIcons = {
 function NotificationBell() {
   const { isAuthenticated, isLoading } = useAuth();
   const [isOpen, setIsOpen] = useState(false);
+  const [isMarkingAll, setIsMarkingAll] = useState(false);
+  const rootRef = useRef(null);
   const [notifications, setNotifications] = useState([]);
   const [unreadCount, setUnreadCount] = useState(0);
   const [error, setError] = useState("");
@@ -53,6 +55,24 @@ function NotificationBell() {
     };
   }, [isLoading, isAuthenticated, loadNotifications]);
 
+  useEffect(() => {
+    if (!isOpen) return undefined;
+
+    const handlePointerDown = (event) => {
+      if (!rootRef.current?.contains(event.target)) setIsOpen(false);
+    };
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") setIsOpen(false);
+    };
+
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isOpen]);
+
   const handleMarkRead = async (notification) => {
     setIsOpen(false);
     if (notification.readAt) return;
@@ -73,7 +93,10 @@ function NotificationBell() {
   };
 
   const handleMarkAllRead = async () => {
+    if (unreadCount === 0 || isMarkingAll) return;
+
     try {
+      setIsMarkingAll(true);
       await markAllNotificationsRead();
       const readAt = new Date().toISOString();
       setNotifications((current) =>
@@ -83,15 +106,17 @@ function NotificationBell() {
       setError("");
     } catch {
       setError("Unable to mark notifications as read.");
+    } finally {
+      setIsMarkingAll(false);
     }
   };
 
   return (
-    <div className="relative">
+    <div className="relative" ref={rootRef}>
       <button
         type="button"
         onClick={() => setIsOpen((open) => !open)}
-        className="relative inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-slate-600 transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700"
+        className="tb-button relative inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-slate-600 transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700"
         aria-label={unreadCount > 0 ? `Notifications, ${unreadCount} unread` : "Notifications"}
         aria-expanded={isOpen}
         aria-haspopup="true"
@@ -105,7 +130,7 @@ function NotificationBell() {
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 top-full z-50 mt-3 w-[min(92vw,390px)] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl shadow-slate-950/15">
+        <div className="tb-popover-enter absolute right-0 top-full z-50 mt-3 w-[min(92vw,390px)] overflow-hidden rounded-2xl border border-[#e5eaf2] bg-white shadow-2xl shadow-slate-950/15">
           <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
             <div>
               <h2 className="text-sm font-extrabold text-slate-950">Notifications</h2>
@@ -116,11 +141,11 @@ function NotificationBell() {
             <button
               type="button"
               onClick={handleMarkAllRead}
-              disabled={unreadCount === 0}
+              disabled={unreadCount === 0 || isMarkingAll}
               className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-700 transition hover:text-blue-900 disabled:cursor-not-allowed disabled:opacity-40"
             >
               <CheckCheck size={14} />
-              Mark all read
+              {isMarkingAll ? "Updating..." : "Mark all read"}
             </button>
           </div>
 

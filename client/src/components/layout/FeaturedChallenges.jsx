@@ -126,11 +126,11 @@ function FeaturedChallenges() {
         )}
 
         {!isLoading && !error && tasks.length > 0 && (
-          <div className="mt-7 divide-y divide-[#ececf4] overflow-hidden rounded-2xl border border-[#e8e9f2] bg-white shadow-[0_8px_32px_rgba(33,34,70,0.035)]">
+          <div className="tb-stagger mt-7 divide-y divide-[#ececf4] overflow-hidden rounded-2xl border border-[#e8e9f2] bg-white shadow-[0_8px_32px_rgba(33,34,70,0.035)]">
             {tasks.map((task) => (
               <article
                 key={task._id}
-                className="group grid gap-5 px-5 py-6 transition-colors hover:bg-[#fcfdff] sm:grid-cols-[minmax(0,1fr)_180px] sm:items-center sm:px-7"
+                className="group tb-card-hover grid gap-5 px-5 py-6 transition-colors hover:bg-[#fcfdff] sm:grid-cols-[minmax(0,1fr)_180px] sm:items-center sm:px-7"
               >
                 <div className="flex min-w-0 gap-4">
                   <div className="tb-icon-hover flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#eff4ff] to-[#e4edff] text-[#315fea]">

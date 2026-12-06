@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import DashboardLayout from "../components/layout/DashboardLayout";
+import Reveal from "../components/ui/Reveal";
 
 import {
   ArrowLeft,
@@ -161,18 +163,21 @@ const TaskApplications = () => {
 
   if (isLoading) {
     return (
+      <DashboardLayout variant="poster" activeItem="My Challenges">
       <div className="flex min-h-[60vh] items-center justify-center">
         <LoaderCircle
           className="animate-spin text-brand"
           size={32}
         />
       </div>
+      </DashboardLayout>
     );
   }
 
   return (
+    <DashboardLayout variant="poster" activeItem="My Challenges">
     <main className="min-h-screen bg-page px-4 py-8 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-5xl">
+      <Reveal className="mx-auto max-w-5xl">
 
         {/* Back navigation */}
         <Link
@@ -184,7 +189,7 @@ const TaskApplications = () => {
         </Link>
 
         {/* Page header */}
-        <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <div className="tb-rise mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
             <p className="text-sm font-semibold tracking-wide text-brand">
               POSTER DASHBOARD
@@ -258,7 +263,7 @@ const TaskApplications = () => {
             </p>
           </div>
         ) : (
-          <div className="space-y-5">
+          <div className="tb-stagger space-y-5">
             {applications.map((application) => {
               const isPending = application.status === "pending";
 
@@ -271,7 +276,7 @@ const TaskApplications = () => {
               return (
                 <article
                   key={application._id}
-                  className="rounded-2xl border border-border bg-surface p-5 shadow-sm sm:p-6"
+                  className="tb-card-hover rounded-[22px] border border-border bg-surface p-5 shadow-sm sm:p-6"
                 >
                   {/* Applicant information */}
                   <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
@@ -328,7 +333,7 @@ const TaskApplications = () => {
                       onClick={() =>
                         handleViewResume(application._id)
                       }
-                      className="inline-flex items-center gap-2 rounded-lg border border-border px-4 py-2.5 text-sm font-semibold text-brand transition hover:bg-soft-blue disabled:cursor-not-allowed disabled:opacity-50"
+                      className="tb-button inline-flex items-center gap-2 rounded-xl border border-border px-4 py-2.5 text-sm font-semibold text-brand transition hover:bg-soft-blue disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       {isResumeLoading ? (
                         <LoaderCircle
@@ -357,7 +362,7 @@ const TaskApplications = () => {
                             "rejected"
                           )
                         }
-                        className="inline-flex items-center gap-2 rounded-lg border border-red-200 px-4 py-2.5 text-sm font-semibold text-red-600 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50"
+                        className="tb-button inline-flex items-center gap-2 rounded-xl border border-red-200 px-4 py-2.5 text-sm font-semibold text-red-600 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50"
                       >
                         <XCircle size={16} />
                         Reject
@@ -372,7 +377,7 @@ const TaskApplications = () => {
                             "accepted"
                           )
                         }
-                        className="inline-flex items-center gap-2 rounded-lg bg-green px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-green-hover disabled:cursor-not-allowed disabled:opacity-50"
+                        className="tb-button inline-flex items-center gap-2 rounded-xl bg-green px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-green-hover disabled:cursor-not-allowed disabled:opacity-50"
                       >
                         {isProcessing ? (
                           <LoaderCircle
@@ -392,8 +397,9 @@ const TaskApplications = () => {
             })}
           </div>
         )}
-      </div>
+      </Reveal>
     </main>
+    </DashboardLayout>
   );
 };
 

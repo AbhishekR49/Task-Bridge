@@ -92,7 +92,7 @@ function Navbar() {
               <button
                 type="button"
                 onClick={handleLogout}
-                className="flex h-9 w-9 items-center justify-center rounded-full text-[#82879a] transition hover:bg-red-50 hover:text-red-600"
+                className="tb-icon-action flex h-9 w-9 items-center justify-center rounded-full text-[#82879a] transition hover:bg-red-50 hover:text-red-600"
                 aria-label="Log out"
                 title="Log out"
               >
@@ -127,7 +127,7 @@ function Navbar() {
       {mobileOpen && (
         <nav
           id="mobile-navigation"
-          className="border-t border-[#ecebf4] bg-white px-5 py-4 shadow-xl lg:hidden sm:px-8"
+          className="tb-popover-enter border-t border-[#ecebf4] bg-white px-5 py-4 shadow-xl lg:hidden sm:px-8"
           aria-label="Mobile navigation"
         >
           <div className="mx-auto flex max-w-7xl flex-col gap-1">

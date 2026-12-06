@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import DashboardLayout from "../components/layout/DashboardLayout";
+import Reveal from "../components/ui/Reveal";
 import {
   Bell,
   CheckCheck,
@@ -110,18 +112,19 @@ function Notifications() {
   };
 
   return (
-    <main className="min-h-[calc(100vh-72px)] bg-slate-50">
-      <section className="border-b border-slate-200 bg-white">
+    <DashboardLayout activeItem="Notifications">
+    <main className="min-h-[calc(100vh-72px)] bg-[#f5f8fc]">
+      <section className="border-b border-[#e5eaf2] bg-white">
         <div className="mx-auto flex max-w-5xl flex-col justify-between gap-5 px-5 py-10 sm:flex-row sm:items-end sm:px-8 sm:py-12">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full bg-blue-50 px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-blue-700">
+            <div className="inline-flex items-center gap-2 rounded-full bg-[#eff4ff] px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-[#315fea]">
               <Bell size={14} />
               Activity center
             </div>
-            <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">
+            <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-[#121a2d] sm:text-4xl">
               Notifications
             </h1>
-            <p className="mt-3 text-sm leading-6 text-slate-600 sm:text-base">
+            <p className="mt-3 text-sm leading-6 text-[#566178] sm:text-base">
               Stay up to date on applications and challenge progress.
             </p>
           </div>
@@ -130,7 +133,7 @@ function Notifications() {
             type="button"
             onClick={handleMarkAllRead}
             disabled={unreadCount === 0 || isMarkingAll}
-            className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-700 transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#e5eaf2] bg-white px-4 py-3 text-sm font-bold text-[#344057] transition hover:border-[#c7d8ff] hover:bg-[#eff4ff] hover:text-[#315fea] disabled:cursor-not-allowed disabled:opacity-50"
           >
             <CheckCheck size={17} />
             {isMarkingAll ? "Updating..." : "Mark all as read"}
@@ -138,12 +141,13 @@ function Notifications() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-5xl px-5 py-9 sm:px-8 sm:py-12">
+      <Reveal className="mx-auto max-w-5xl px-5 py-9 sm:px-8 sm:py-12">
+      <section>
         <div className="mb-5 flex items-center justify-between">
-          <p className="text-sm font-semibold text-slate-700">
+          <p className="text-sm font-semibold text-[#344057]">
             Recent activity
           </p>
-          <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700">
+          <span className="rounded-full bg-[#eff4ff] px-3 py-1 text-xs font-bold text-[#315fea]">
             {unreadCount} unread
           </span>
         </div>
@@ -166,29 +170,29 @@ function Notifications() {
         )}
 
         {isLoading ? (
-          <div className="space-y-3">
+          <div className="tb-stagger space-y-3">
             {[1, 2, 3, 4].map((item) => (
               <div
                 key={item}
-                className="h-28 animate-pulse rounded-2xl border border-slate-200 bg-white"
+                className="h-28 animate-pulse rounded-2xl border border-[#e5eaf2] bg-white"
               />
             ))}
           </div>
         ) : notifications.length === 0 ? (
-          <div className="rounded-3xl border border-dashed border-slate-300 bg-white px-6 py-16 text-center">
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-50 text-blue-700">
+          <div className="rounded-3xl border border-dashed border-[#d8e0eb] bg-white px-6 py-16 text-center">
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#eff4ff] text-[#315fea]">
               <Bell size={28} />
             </div>
-            <h2 className="mt-5 text-xl font-bold text-slate-950">
+            <h2 className="mt-5 text-xl font-bold text-[#121a2d]">
               You're all caught up
             </h2>
-            <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-600">
+            <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-[#566178]">
               When someone applies to your challenge or your application
               changes, you'll see an update here.
             </p>
             <Link
               to="/tasks"
-              className="mt-6 inline-flex items-center gap-2 rounded-xl bg-slate-950 px-5 py-3 text-sm font-bold text-white transition hover:bg-blue-700"
+              className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#121a2d] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#244fd4]"
             >
               Explore challenges
             </Link>
@@ -207,15 +211,15 @@ function Notifications() {
                   onClick={() => handleMarkRead(notification)}
                   className={
                     isUnread
-                      ? "flex gap-4 rounded-2xl border border-blue-200 bg-blue-50/60 p-5 shadow-sm transition hover:border-blue-300 hover:bg-blue-50"
-                      : "flex gap-4 rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-slate-300 hover:shadow-sm"
+                      ? "tb-card-hover flex gap-4 rounded-2xl border border-[#c7d8ff] bg-[#eff4ff] p-5 shadow-sm transition hover:border-[#91b0ff] hover:bg-[#eff4ff]"
+                      : "flex gap-4 rounded-2xl border border-[#e5eaf2] bg-white p-5 transition hover:border-[#d8e0eb] hover:shadow-sm"
                   }
                 >
                   <div
                     className={
                       isUnread
-                        ? "flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-100 text-blue-700"
-                        : "flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-600"
+                        ? "flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#dce7ff] text-[#315fea]"
+                        : "flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#f0f3f8] text-[#566178]"
                     }
                   >
                     <Icon size={20} />
@@ -223,26 +227,26 @@ function Notifications() {
 
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h2 className="text-sm font-bold text-slate-950">
+                      <h2 className="text-sm font-bold text-[#121a2d]">
                         {notification.title}
                       </h2>
                       {isUnread && (
-                        <span className="rounded-full bg-blue-600 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-white">
+                        <span className="rounded-full bg-[#315fea] px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-white">
                           New
                         </span>
                       )}
                     </div>
-                    <p className="mt-1.5 text-sm leading-6 text-slate-600">
+                    <p className="mt-1.5 text-sm leading-6 text-[#566178]">
                       {notification.message}
                     </p>
-                    <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-slate-400">
+                    <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-[#818ba1]">
                       <Clock3 size={13} />
                       {formatDate(notification.createdAt)}
                     </span>
                   </div>
 
                   {markingId === notification._id && (
-                    <span className="self-center text-xs font-semibold text-blue-600">
+                    <span className="self-center text-xs font-semibold text-[#315fea]">
                       Updating
                     </span>
                   )}
@@ -252,7 +256,9 @@ function Notifications() {
           </div>
         )}
       </section>
+      </Reveal>
     </main>
+    </DashboardLayout>
   );
 }
 

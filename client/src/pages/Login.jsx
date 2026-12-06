@@ -100,7 +100,7 @@ const handleSubmit = async (e) => {
   return (
     <div className="min-h-screen bg-[#f5f8fc] px-3 py-3 sm:px-5 lg:flex lg:items-center lg:justify-center lg:py-4">
 
-      <div className="mx-auto grid w-full max-w-5xl overflow-hidden rounded-2xl border border-blue-100 bg-[#ffffff] shadow-lg lg:grid-cols-2">
+      <div className="tb-rise mx-auto grid w-full max-w-5xl overflow-hidden rounded-[26px] border border-[#dce7ff] bg-white shadow-[0_26px_80px_rgba(18,26,45,0.12)] lg:grid-cols-2">
 
         {/* Left: Branding panel */}
         <div className="relative hidden flex-col justify-between overflow-hidden bg-[#121a2d] p-7 text-white lg:flex xl:p-8">
@@ -190,7 +190,7 @@ const handleSubmit = async (e) => {
             </p>
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} className="tb-stagger space-y-4">
 
             {/* Email */}
             <div>
@@ -216,7 +216,7 @@ const handleSubmit = async (e) => {
                   onChange={handleChange}
                   required
                   autoComplete="email"
-                  className="w-full rounded-lg border border-blue-100 bg-white/70 py-3 pl-11 pr-4 text-sm text-heading outline-none transition focus:border-brand focus:ring-2 focus:ring-blue-100"
+                  className="tb-control w-full rounded-xl border border-blue-100 bg-white/80 py-3 pl-11 pr-4 text-sm text-heading outline-none transition focus:border-brand focus:ring-2 focus:ring-blue-100"
                 />
               </div>
 
@@ -257,7 +257,7 @@ const handleSubmit = async (e) => {
                 <button
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-muted hover:text-heading"
+                  className="tb-icon-action absolute right-3.5 top-1/2 -translate-y-1/2 text-muted hover:text-heading"
                   aria-label={showPassword ? "Hide password" : "Show password"}
                 >
                   {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
@@ -282,7 +282,7 @@ const handleSubmit = async (e) => {
             <button
               type="submit"
               disabled={isLoading }
-              className="flex w-full items-center justify-center gap-2 rounded-lg bg-brand px-5 py-3 text-sm font-semibold text-white transition hover:bg-brand-hover focus:outline-none focus:ring-2 focus:ring-blue-100"
+              className="tb-button flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-5 py-3 text-sm font-semibold text-white transition hover:bg-brand-hover focus:outline-none focus:ring-2 focus:ring-blue-100"
             >
               {isLoading ? "Logging in...": "Login"}
               <ArrowRight size={18} />
