@@ -7,6 +7,7 @@ import {
   CalendarDays,
   CheckCircle2,
   Clock3,
+  Code2,
   FileText,
   IndianRupee,
   Layers3,
@@ -456,7 +457,7 @@ function CreateTask() {
                     Reward amount <span className="text-red-500">*</span>
                   </label>
                   <div className="relative">
-                    <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-sm font-extrabold text-muted">₹</span>
+                    <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-emerald-600"><IndianRupee size={17} /></span>
                     <input
                       id="paymentAmount"
                       name="paymentAmount"
