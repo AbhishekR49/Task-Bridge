@@ -13,7 +13,7 @@ import {
   Layers3,
   RefreshCw,
   Search,
-} from "lucide-react";
+} from "../lib/icons";
 
 import {
   getTasks,
@@ -240,10 +240,10 @@ function ExploreTasks() {
   };
 
   return (
-    <main className="min-h-screen bg-[#f7f8fd] text-[#151a30]">
+    <main className="tb-marketplace-page min-h-screen bg-[#f7f8fd] text-[#151a30]">
       <div className="mx-auto max-w-[1440px] px-4 py-7 sm:px-6 sm:py-9 lg:px-8">
         <div className="grid items-start gap-6 lg:grid-cols-[232px_minmax(0,1fr)] xl:gap-8">
-          <aside className="rounded-[22px] border border-[#e8e9f2] bg-white p-5 shadow-[0_8px_28px_rgba(35,35,78,0.035)] lg:sticky lg:top-24">
+          <aside className="tb-marketplace-sidebar rounded-[22px] border border-[#e8e9f2] bg-white p-5 shadow-[0_8px_28px_rgba(35,35,78,0.035)] lg:sticky lg:top-24">
             <p className="text-[10px] font-extrabold uppercase tracking-[0.17em] text-[#9298aa]">
               Marketplace
             </p>
@@ -318,7 +318,7 @@ function ExploreTasks() {
                   setDifficultyFilter(event.target.value);
                   setPagination((previous) => ({ ...previous, page: 1 }));
                 }}
-                className="mt-3 w-full rounded-xl border border-[#e5e5ef] bg-white px-3 py-2.5 text-xs font-semibold text-[#555d77] outline-none transition focus:border-[#9c89f0] focus:ring-4 focus:ring-[#eff4ff]"
+                className="tb-control mt-3 w-full rounded-xl border border-[#e5e5ef] bg-white px-3 py-2.5 text-xs font-semibold text-[#555d77] outline-none transition focus:border-[#315fea] focus:ring-4 focus:ring-[#eff4ff]"
               >
                 <option value="">All levels</option>
                 {TASK_DIFFICULTIES.map((difficulty) => (
@@ -336,8 +336,8 @@ function ExploreTasks() {
             </div>
           </aside>
 
-          <section className="min-w-0">
-            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <section className="tb-marketplace-content min-w-0">
+            <div className="tb-marketplace-heading flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div>
                 <p className="text-[10px] font-extrabold uppercase tracking-[0.17em] text-[#315fea]">
                   The TaskBridge board
@@ -364,7 +364,7 @@ function ExploreTasks() {
                   onChange={(event) => setSearchTerm(event.target.value)}
                   placeholder="Search challenges, companies or skills..."
                   maxLength={80}
-                  className="h-[48px] w-full rounded-xl border border-[#e2e3ed] bg-white pl-11 pr-4 text-sm font-medium text-[#343a52] shadow-sm shadow-slate-900/[0.02] outline-none transition placeholder:font-normal placeholder:text-[#a0a5b6] focus:border-[#a391f0] focus:ring-4 focus:ring-[#eff4ff]"
+                  className="tb-control h-[48px] w-full rounded-xl border border-[#e2e3ed] bg-white pl-11 pr-4 text-sm font-medium text-[#343a52] shadow-sm shadow-slate-900/[0.02] outline-none transition placeholder:font-normal placeholder:text-[#a0a5b6] focus:border-[#315fea] focus:ring-4 focus:ring-[#eff4ff]"
                 />
               </label>
               <label className="sm:w-[190px]">
@@ -375,7 +375,7 @@ function ExploreTasks() {
                     setSortOption(event.target.value);
                     setPagination((previous) => ({ ...previous, page: 1 }));
                   }}
-                  className="h-[48px] w-full rounded-xl border border-[#e2e3ed] bg-white px-4 text-sm font-semibold text-[#4b526b] shadow-sm shadow-slate-900/[0.02] outline-none transition focus:border-[#a391f0] focus:ring-4 focus:ring-[#eff4ff]"
+                  className="tb-control h-[48px] w-full rounded-xl border border-[#e2e3ed] bg-white px-4 text-sm font-semibold text-[#4b526b] shadow-sm shadow-slate-900/[0.02] outline-none transition focus:border-[#315fea] focus:ring-4 focus:ring-[#eff4ff]"
                 >
                   {SORT_OPTIONS.map((option) => (
                     <option key={option.value} value={option.value}>Sort by: {option.label}</option>
@@ -393,7 +393,7 @@ function ExploreTasks() {
                     type="button"
                     onClick={() => handleFilterChange(filter.value)}
                     className={[
-                      "rounded-full px-3.5 py-2 text-xs font-bold transition",
+                      "tb-marketplace-filter rounded-full px-3.5 py-2 text-xs font-bold transition",
                       isActive
                         ? "bg-[#eff4ff] text-[#315fea]"
                         : "bg-white text-[#778099] hover:bg-[#eff4ff] hover:text-[#315fea]",
@@ -411,7 +411,7 @@ function ExploreTasks() {
               </div>
             )}
 
-            <div className="mt-5 space-y-3.5">
+            <div className="tb-marketplace-results mt-5 space-y-3.5">
               {isLoading ? (
                 [1, 2, 3].map((item) => (
                   <div key={item} className="animate-pulse rounded-2xl border border-[#e9eaf2] bg-white p-5 sm:p-6">
@@ -457,7 +457,7 @@ function ExploreTasks() {
                 filteredTasks.map((task) => (
                   <article
                     key={task._id}
-                    className="tb-card-hover group rounded-2xl border border-[#e8e9f2] bg-white p-5 shadow-[0_5px_22px_rgba(36,38,79,0.025)] sm:p-6"
+                    className="tb-marketplace-card tb-card-hover group rounded-2xl border border-[#e8e9f2] bg-white p-5 shadow-[0_5px_22px_rgba(36,38,79,0.025)] sm:p-6"
                   >
                     <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_150px] sm:items-center">
                       <div className="flex min-w-0 gap-4">
