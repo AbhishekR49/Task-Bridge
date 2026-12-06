@@ -1,5 +1,5 @@
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import {
   ArrowLeft,
@@ -15,13 +15,20 @@ import {
   Layers3,
   LoaderCircle,
   LockKeyhole,
+  RefreshCw,
   Send,
   ShieldCheck,
   Upload,
-} from "lucide-react";
+} from "../lib/icons";
 
 import { getTaskById, applyToTask, getMyApplications } from "../services/authService";
 import { useAuth } from "../context/authContext";
+
+const MAX_RESUME_SIZE = 5 * 1024 * 1024;
+const ACCEPTED_RESUME_TYPES = {
+  pdf: "application/pdf",
+  docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+};
 
 const formatAmount = (amount, currency) => {
   const value = Number(amount).toLocaleString("en-IN");
@@ -57,6 +64,8 @@ function TaskDetails() {
   const [existingApplication, setExistingApplication] = useState(null);
   const [isCheckingApplication, setIsCheckingApplication] = useState(false);
   const [applicationStatusError, setApplicationStatusError] = useState("");
+  const [applicationCheckVersion, setApplicationCheckVersion] = useState(0);
+  const fileInputRef = useRef(null);
 
   useEffect(() => {
     let isMounted = true;
@@ -129,7 +138,7 @@ function TaskDetails() {
       isMounted = false;
       window.clearTimeout(timeoutId);
     };
-  }, [id, isAuthLoading, isAuthenticated, user?.role]);
+  }, [id, isAuthLoading, isAuthenticated, user?.role, applicationCheckVersion]);
   const handleApplicationSubmit = async (event) => {
     event.preventDefault();
 
@@ -163,8 +172,7 @@ function TaskDetails() {
       setMessage("");
       setResume(null);
 
-      const fileInput = document.getElementById("resume-upload");
-      if (fileInput) fileInput.value = "";
+      removeResume();
     } catch (error) {
       setApplicationError(
         error.response?.data?.message ||
@@ -172,6 +180,41 @@ function TaskDetails() {
       );
     } finally {
       setIsSubmitting(false);
+    }
+  };
+
+  const handleResumeChange = (event) => {
+    const selectedFile = event.target.files?.[0] || null;
+    if (!selectedFile) return;
+
+    const extension = selectedFile.name.split(".").pop()?.toLowerCase();
+    const expectedMimeType = ACCEPTED_RESUME_TYPES[extension];
+    const hasValidType =
+      Boolean(expectedMimeType) &&
+      (!selectedFile.type || selectedFile.type === expectedMimeType);
+
+    if (!hasValidType) {
+      setResume(null);
+      setApplicationError("Please choose a PDF or DOCX resume.");
+      event.target.value = "";
+      return;
+    }
+
+    if (selectedFile.size > MAX_RESUME_SIZE) {
+      setResume(null);
+      setApplicationError("Your resume must be 5 MB or smaller.");
+      event.target.value = "";
+      return;
+    }
+
+    setApplicationError("");
+    setResume(selectedFile);
+  };
+
+  const removeResume = () => {
+    setResume(null);
+    if (fileInputRef.current) {
+      fileInputRef.current.value = "";
     }
   };
 
@@ -220,6 +263,7 @@ function TaskDetails() {
   const deadlinePassed = Boolean(task.isDeadlinePassed);
   const isOpen = task.status === "open" && !deadlinePassed;
   const isApplicant = user?.role === "applicant";
+  const applicationMessageLength = message.trim().length;
 
   return (
     <main className="min-h-screen bg-[#f5f8fc]">
@@ -471,7 +515,8 @@ function TaskDetails() {
 
                   <Link
                     to="/login"
-                    className="mt-6 flex items-center justify-center gap-2 rounded-xl bg-[#121a2d] px-5 py-3.5 text-sm font-bold text-white transition hover:bg-blue-900"
+                    state={{ from: { pathname: "/tasks/" + id } }}
+                    className="tb-button mt-6 flex items-center justify-center gap-2 rounded-xl bg-brand px-5 py-3.5 text-sm font-bold text-white transition hover:bg-brand-hover"
                   >
                     Login to continue
                     <ChevronRight size={17} />
@@ -501,7 +546,18 @@ function TaskDetails() {
               ) : applicationStatusError ? (
                 <div role="alert" className="rounded-2xl border border-red-100 bg-red-50 p-5 text-center">
                   <p className="text-sm leading-6 text-red-700">{applicationStatusError}</p>
-                  <button type="button" onClick={() => window.location.reload()} className="mt-3 text-sm font-bold text-red-800 underline">Refresh and try again</button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setApplicationStatusError("");
+                      setIsCheckingApplication(true);
+                      setApplicationCheckVersion((version) => version + 1);
+                    }}
+                    className="tb-button mt-4 inline-flex items-center gap-2 rounded-xl border border-red-200 bg-white px-4 py-2.5 text-sm font-bold text-red-700 hover:bg-red-50"
+                  >
+                    <RefreshCw size={15} />
+                    Check again
+                  </button>
                 </div>
               ) : existingApplication ? (
                 <div className="rounded-2xl border border-blue-100 bg-blue-50/70 p-5">
@@ -514,7 +570,7 @@ function TaskDetails() {
                     <span className="text-xs font-semibold uppercase tracking-wide text-slate-500">Application status</span>
                     <span className={existingApplication.status === "accepted" ? "rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold capitalize text-emerald-700" : existingApplication.status === "rejected" ? "rounded-full bg-red-50 px-3 py-1 text-xs font-bold capitalize text-red-700" : "rounded-full bg-amber-50 px-3 py-1 text-xs font-bold capitalize text-amber-700"}>{existingApplication.status || "pending"}</span>
                   </div>
-                  <Link to="/applicant/dashboard" className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#121a2d] px-5 py-3 text-sm font-bold text-white transition hover:bg-blue-900">View my applications <ArrowUpRight size={16} /></Link>
+                  <Link to="/applicant/dashboard" className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#121a2d] px-5 py-3 text-sm font-bold text-white transition hover:bg-blue-900">Open applicant dashboard <ArrowUpRight size={16} /></Link>
                 </div>
               ) : applicationSuccess ? (
                 <div className="rounded-2xl border border-emerald-100 bg-emerald-50 p-5 text-center">
@@ -542,82 +598,140 @@ function TaskDetails() {
               ) : (
                 <form
                   onSubmit={handleApplicationSubmit}
-                  className="space-y-5"
+                  className="tb-stagger space-y-6"
                 >
                   <div>
-                    <label
-                      htmlFor="application-message"
-                      className="mb-2 block text-sm font-semibold text-slate-700"
-                    >
-                      Why are you a good fit?
-                    </label>
+                    <div className="mb-2 flex items-center justify-between gap-3">
+                      <label
+                        htmlFor="application-message"
+                        className="text-sm font-bold text-heading"
+                      >
+                        Why are you a good fit?
+                      </label>
+                      <span className="rounded-full bg-soft-blue px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wide text-brand">
+                        Required
+                      </span>
+                    </div>
+
+                    <p className="mb-3 text-xs leading-5 text-muted">
+                      Share relevant skills, experience, and how you would approach the challenge.
+                    </p>
 
                     <textarea
                       id="application-message"
                       value={message}
-                      onChange={(event) => setMessage(event.target.value)}
-                      rows={5}
+                      onChange={(event) => {
+                        setMessage(event.target.value);
+                        setApplicationError("");
+                      }}
+                      rows={6}
                       minLength={20}
                       maxLength={2000}
                       required
-                      placeholder="Introduce yourself and explain how you would approach this challenge..."
-                      className="tb-control w-full resize-y rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm leading-6 text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-blue-400 focus:bg-white focus:ring-4 focus:ring-blue-50"
+                      aria-describedby="application-message-help"
+                      placeholder="Hi, I'm interested in this challenge because..."
+                      className="tb-control w-full resize-y rounded-2xl border border-[#e2e9f5] bg-[#f9fbff] px-4 py-3.5 text-sm leading-7 text-heading outline-none transition placeholder:text-[#a0a9ba] focus:bg-white"
                     />
 
-                    <p className="mt-2 text-right text-xs text-slate-400">
-                      {message.length}/2000 characters
-                    </p>
+                    <div className="mt-2 flex items-center justify-between gap-3">
+                      <p id="application-message-help" className="text-[11px] leading-5 text-muted">
+                        Minimum 20 characters
+                      </p>
+                      <span className={applicationMessageLength >= 20 ? "text-xs font-bold text-emerald-600" : "text-xs font-semibold text-muted"}>
+                        {applicationMessageLength.toLocaleString("en-IN")} / 2,000
+                      </span>
+                    </div>
                   </div>
 
                   <div>
+                    <div className="mb-2 flex items-center justify-between gap-3">
+                      <label
+                        htmlFor="resume-upload"
+                        className="text-sm font-bold text-heading"
+                      >
+                        Your resume
+                      </label>
+                      <span className="text-[10px] font-extrabold uppercase tracking-wide text-muted">
+                        Required
+                      </span>
+                    </div>
+
                     <label
                       htmlFor="resume-upload"
-                      className="mb-2 block text-sm font-semibold text-slate-700"
+                      className="tb-application-upload group flex cursor-pointer flex-col items-center rounded-2xl border border-dashed border-blue-200 bg-[#f7f9ff] px-4 py-6 text-center transition hover:border-brand hover:bg-soft-blue/70"
                     >
-                      Upload your resume
+                      <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-brand shadow-sm transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-105">
+                        <Upload size={22} />
+                      </span>
+                      <span className="mt-3 text-sm font-bold text-heading">
+                        {resume ? "Replace selected resume" : "Choose a resume"}
+                      </span>
+                      <span className="mt-1 text-xs text-muted">
+                        PDF or DOCX · Maximum file size 5 MB
+                      </span>
+                      <span className="mt-3 rounded-full bg-white px-3 py-1.5 text-[11px] font-bold text-brand shadow-sm">
+                        Browse files
+                      </span>
                     </label>
 
-                    <label
-                      htmlFor="resume-upload"
-                      className="flex cursor-pointer flex-col items-center rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50 px-4 py-6 text-center transition hover:border-blue-300 hover:bg-blue-50/50"
-                    >
-                      <Upload size={25} className="text-blue-600" />
+                    <input
+                      ref={fileInputRef}
+                      id="resume-upload"
+                      type="file"
+                      accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                      required
+                      disabled={isSubmitting}
+                      onChange={handleResumeChange}
+                      aria-describedby="resume-upload-help"
+                      className="sr-only"
+                    />
 
-                      <span className="mt-3 text-sm font-semibold text-slate-700">
-                        {resume ? resume.name : "Choose your resume"}
-                      </span>
+                    <p id="resume-upload-help" className="mt-2 text-[11px] leading-5 text-muted">
+                      Upload the latest version of your resume so the poster can review your background.
+                    </p>
 
-                      <span className="mt-1 text-xs text-slate-400">
-                        Select a file from your device
-                      </span>
-
-                      <input
-                        id="resume-upload"
-                        type="file"
-                        required
-                        onChange={(event) =>
-                          setResume(event.target.files?.[0] || null)
-                        }
-                        className="sr-only"
-                      />
-                    </label>
+                    {resume && (
+                      <div className="tb-application-file-enter mt-3 flex items-center gap-3 rounded-2xl border border-blue-100 bg-blue-50/70 p-3">
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-brand shadow-sm">
+                          <FileText size={19} />
+                        </span>
+                        <div className="min-w-0 flex-1">
+                          <p className="truncate text-xs font-bold text-heading">
+                            {resume.name}
+                          </p>
+                          <p className="mt-1 text-[11px] font-medium text-muted">
+                            {(resume.size / 1024).toFixed(0)} KB · Ready to upload
+                          </p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={removeResume}
+                          disabled={isSubmitting}
+                          className="tb-icon-action rounded-lg px-2.5 py-2 text-xs font-bold text-[#68738a] hover:bg-white hover:text-red-600 disabled:opacity-50"
+                          aria-label="Remove selected resume"
+                        >
+                          Remove
+                        </button>
+                      </div>
+                    )}
                   </div>
 
                   {applicationError && (
-                    <div className="rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-sm leading-6 text-red-600">
-                      {applicationError}
+                    <div role="alert" className="flex items-start gap-2.5 rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-xs leading-5 text-red-700">
+                      <ShieldCheck size={16} className="mt-0.5 shrink-0" />
+                      <span>{applicationError}</span>
                     </div>
                   )}
 
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="tb-button flex w-full items-center justify-center gap-2 rounded-xl bg-[#315fea] px-5 py-4 text-sm font-bold text-white shadow-lg shadow-blue-600/15 transition hover:bg-[#244fd4] disabled:cursor-not-allowed disabled:opacity-60"
+                    className="tb-button flex w-full items-center justify-center gap-2.5 rounded-2xl bg-brand px-5 py-4 text-sm font-extrabold text-white shadow-lg shadow-blue-600/15 transition hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     {isSubmitting ? (
                       <>
                         <LoaderCircle size={18} className="animate-spin" />
-                        Submitting...
+                        Submitting your application...
                       </>
                     ) : (
                       <>
@@ -627,13 +741,9 @@ function TaskDetails() {
                     )}
                   </button>
 
-                  <div className="flex items-start gap-2 text-xs leading-5 text-slate-400">
-                    <ShieldCheck
-                      size={16}
-                      className="mt-0.5 shrink-0 text-emerald-600"
-                    />
-                    Your application and resume will be shared with the
-                    task poster.
+                  <div className="flex items-start gap-2.5 rounded-xl bg-[#f7f9fd] px-3.5 py-3 text-[11px] leading-5 text-muted">
+                    <ShieldCheck size={16} className="mt-0.5 shrink-0 text-emerald-600" />
+                    Your application and resume are shared securely with the task poster.
                   </div>
                 </form>
               )}
