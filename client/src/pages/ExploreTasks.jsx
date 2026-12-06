@@ -391,6 +391,7 @@ function ExploreTasks() {
                   <button
                     key={filter.value}
                     type="button"
+                    aria-pressed={isActive}
                     onClick={() => handleFilterChange(filter.value)}
                     className={[
                       "tb-marketplace-filter rounded-full px-3.5 py-2 text-xs font-bold transition",
