@@ -7,7 +7,7 @@ import {
   FileText,
   Trophy,
   XCircle,
-} from "lucide-react";
+} from "../../lib/icons";
 
 import {
   getNotifications,
@@ -116,7 +116,7 @@ function NotificationBell() {
       <button
         type="button"
         onClick={() => setIsOpen((open) => !open)}
-        className="tb-button relative inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-slate-600 transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700"
+        className="tb-button tb-notification-trigger relative inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#e5eaf2] text-[#69718a] transition hover:border-[#bfd1ff] hover:bg-[#eff4ff] hover:text-[#315fea]"
         aria-label={unreadCount > 0 ? `Notifications, ${unreadCount} unread` : "Notifications"}
         aria-expanded={isOpen}
         aria-haspopup="true"
@@ -130,7 +130,7 @@ function NotificationBell() {
       </button>
 
       {isOpen && (
-        <div className="tb-popover-enter absolute right-0 top-full z-50 mt-3 w-[min(92vw,390px)] overflow-hidden rounded-2xl border border-[#e5eaf2] bg-white shadow-2xl shadow-slate-950/15">
+        <div className="tb-popover-enter tb-notification-popover absolute right-0 top-full z-50 mt-3 w-[min(92vw,390px)] overflow-hidden rounded-2xl border border-[#e5eaf2] bg-white shadow-2xl shadow-slate-950/15">
           <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
             <div>
               <h2 className="text-sm font-extrabold text-slate-950">Notifications</h2>
@@ -178,8 +178,8 @@ function NotificationBell() {
                     onClick={() => handleMarkRead(notification)}
                     className={
                       unread
-                        ? "flex gap-3 border-b border-slate-100 bg-blue-50/60 px-4 py-4 transition hover:bg-blue-50"
-                        : "flex gap-3 border-b border-slate-100 px-4 py-4 transition hover:bg-slate-50"
+                        ? "tb-notification-popover-row flex gap-3 border-b border-[#e9eef8] bg-[#f3f7ff] px-4 py-4 transition hover:bg-[#eff4ff]"
+                        : "tb-notification-popover-row flex gap-3 border-b border-[#eff1f6] px-4 py-4 transition hover:bg-[#fbfcff]"
                     }
                   >
                     <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-600">
