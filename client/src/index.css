@@ -371,3 +371,130 @@ a:hover .tb-dashboard-brand-mark {
     transform: none;
   }
 }
+
+
+/* Final marketplace, task management, saved list and notification consistency */
+.tb-marketplace-page,
+.tb-my-tasks-page,
+.tb-saved-page,
+.tb-notifications-page {
+  background-image: radial-gradient(circle at 92% 0%, rgb(220 231 255 / 38%), transparent 26rem);
+  background-repeat: no-repeat;
+}
+.tb-marketplace-sidebar {
+  box-shadow: 0 12px 34px rgb(29 44 88 / 4%);
+}
+.tb-marketplace-heading {
+  animation: tb-rise-in 620ms cubic-bezier(.2,.75,.25,1) both;
+}
+.tb-marketplace-filter {
+  border: 1px solid transparent;
+}
+.tb-marketplace-filter[aria-pressed="true"],
+.tb-marketplace-filter:focus-visible {
+  border-color: rgb(49 95 234 / 18%);
+  box-shadow: 0 5px 14px rgb(49 95 234 / 8%);
+}
+.tb-marketplace-card {
+  animation: tb-rise-in 560ms cubic-bezier(.2,.75,.25,1) both;
+}
+.tb-marketplace-card:nth-child(2) { animation-delay: 55ms; }
+.tb-marketplace-card:nth-child(3) { animation-delay: 110ms; }
+.tb-marketplace-card:nth-child(4) { animation-delay: 165ms; }
+.tb-marketplace-card:nth-child(5) { animation-delay: 220ms; }
+.tb-marketplace-card:nth-child(6) { animation-delay: 275ms; }
+.tb-my-tasks-heading {
+  position: relative;
+  padding: 1.35rem 1.5rem;
+  border: 1px solid #e5eaf2;
+  border-radius: 1.35rem;
+  background: linear-gradient(110deg, #fff 0%, #f7faff 100%);
+  box-shadow: 0 10px 30px rgb(31 51 99 / 4%);
+}
+.tb-my-task-card {
+  position: relative;
+  overflow: hidden;
+  border-color: #e5eaf2;
+  background: linear-gradient(140deg, #fff 0%, #fff 75%, #fbfcff 100%);
+  box-shadow: 0 8px 28px rgb(31 51 99 / 4%);
+}
+.tb-my-task-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: linear-gradient(180deg, #315fea, #91b0ff);
+  opacity: 0;
+  transition: opacity 240ms ease;
+}
+.tb-my-task-card:hover::before { opacity: 1; }
+.tb-my-task-status {
+  border: 1px solid rgb(49 95 234 / 10%);
+}
+.tb-my-tasks-empty {
+  box-shadow: 0 12px 36px rgb(31 51 99 / 4%);
+}
+.tb-saved-heading,
+.tb-notifications-heading {
+  background-image: radial-gradient(circle at 88% 5%, rgb(220 231 255 / 54%), transparent 23rem);
+}
+.tb-saved-card {
+  box-shadow: 0 8px 26px rgb(31 51 99 / 4%);
+}
+.tb-saved-card:hover {
+  box-shadow: 0 20px 46px rgb(31 51 99 / 9%);
+}
+.tb-saved-empty-icon {
+  animation: tb-dashboard-empty-float 4s ease-in-out infinite;
+  box-shadow: 0 10px 24px rgb(49 95 234 / 10%);
+}
+.tb-saved-count,
+.tb-notifications-count {
+  min-height: 2.5rem;
+}
+.tb-notifications-unread {
+  border: 1px solid #dce7ff;
+}
+.tb-notification-row {
+  position: relative;
+  transition: border-color 220ms ease, box-shadow 220ms ease, transform 220ms ease;
+}
+.tb-notification-row:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgb(31 51 99 / 6%);
+}
+.tb-notification-row:focus-visible {
+  outline: 2px solid rgb(49 95 234 / 56%);
+  outline-offset: 3px;
+}
+.tb-notification-trigger {
+  box-shadow: 0 2px 8px rgb(31 51 99 / 3%);
+}
+.tb-notification-trigger:hover {
+  box-shadow: 0 8px 18px rgb(49 95 234 / 10%);
+}
+.tb-notification-popover {
+  box-shadow: 0 24px 70px rgb(17 22 42 / 16%);
+  transform-origin: top right;
+}
+.tb-notification-popover-row {
+  transition: background-color 180ms ease, padding-left 180ms ease;
+}
+.tb-notification-popover-row:hover {
+  padding-left: 1.15rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tb-marketplace-heading,
+  .tb-marketplace-card,
+  .tb-saved-empty-icon {
+    animation: none !important;
+  }
+  .tb-my-task-card::before,
+  .tb-notification-row,
+  .tb-notification-popover-row {
+    transition: none !important;
+  }
+  .tb-notification-row:hover {
+    transform: none;
+  }
+}
