@@ -320,7 +320,7 @@ function TaskDetails() {
 
               <span className="flex items-center gap-2">
                 <CalendarDays size={16} />
-                Posted {formatDate(task.createdAt)}
+                {isExternalOpportunity ? "Source checked" : "Posted"} {formatDate(isExternalOpportunity ? task.sourceVerifiedAt : task.createdAt)}
               </span>
             </div>
           </div>
