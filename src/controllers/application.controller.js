@@ -45,6 +45,14 @@ const createApplication = async(req, res, next)=>{
         });
     }
 
+    // Sample listings are read-only portfolio examples, not live opportunities.
+    if (task.isDemo) {
+        return res.status(409).json({
+            success: false,
+            message: "This is a sample listing. Applications are disabled for demo challenges.",
+        });
+    }
+
     // Only open task
     if(task.status !== 'open'){
         return res.status(400).json({
