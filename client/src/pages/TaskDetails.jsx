@@ -340,7 +340,7 @@ function TaskDetails() {
             <div className="relative flex items-center justify-between gap-4">
               <div>
                 <p className="text-sm font-medium text-blue-200">
-                  Challenge reward
+                  {isExternalOpportunity ? "Reward disclosure" : "Challenge reward"}
                 </p>
 
                 <p className="mt-3 text-4xl font-extrabold tracking-tight sm:text-5xl">
@@ -348,7 +348,9 @@ function TaskDetails() {
                 </p>
 
                 <p className="mt-3 text-sm text-blue-200">
-                  Reward offered by the task poster
+                  {isExternalOpportunity
+                    ? "No cash reward is listed in the upstream issue"
+                    : "Reward offered by the task poster"}
                 </p>
               </div>
 
