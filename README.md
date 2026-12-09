@@ -77,7 +77,7 @@ The application includes separate poster and applicant experiences, protected wo
 
 ## Demo marketplace data
 
-The repository includes an opt-in seeder for **12 fictional sample challenges** from six illustrative demo organizations. The listings cover Web Development, Mobile Development, AI / Machine Learning, Data Science, DevOps / Cloud, UI / UX, Cybersecurity, and Other.
+The repository includes an opt-in seeder for **13 fictional sample challenges** from six illustrative demo organizations. The listings cover Web Development, Mobile Development, AI / Machine Learning, Data Science, DevOps / Cloud, UI / UX, Cybersecurity, and Other.
 
 The dataset includes open, in-progress, completed, and closed examples so the marketplace can demonstrate its filters and status styles. Each seeded listing is labelled **Sample listing** in the interface. Applications to sample listings are disabled in both the frontend and backend.
 
@@ -107,7 +107,7 @@ The seeder is safe to rerun:
 
 4. Start the backend and frontend using the setup instructions below. Make sure the backend and seeder use the same demo database.
 
-Expected result: 12 sample tasks and up to six demo poster accounts. Running the command again skips existing demo tasks.
+Expected result: 13 sample tasks and up to six demo poster accounts. Running the command again skips existing demo tasks.
 
 > **Important:** Do not point local development at your production database. To intentionally seed sample listings into the public production database, run the command from a secured production shell after reviewing the dataset and confirming that you want public sample records:
 >
