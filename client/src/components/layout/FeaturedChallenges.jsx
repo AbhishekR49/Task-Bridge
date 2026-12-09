@@ -132,7 +132,7 @@ function FeaturedChallenges() {
                 key={task._id}
                 to={`/tasks/${task._id}`}
                 aria-label={`Open challenge: ${task.title}`}
-                className="group tb-card-hover block cursor-pointer rounded-sm outline-none transition-colors hover:bg-[#fcfdff] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#315fea] grid gap-5 px-5 py-6 sm:grid-cols-[minmax(0,1fr)_180px] sm:items-center sm:px-7"
+                className="group tb-card-hover cursor-pointer rounded-sm outline-none transition-colors hover:bg-[#fcfdff] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#315fea] grid gap-5 px-5 py-6 sm:grid-cols-[minmax(0,1fr)_180px] sm:items-center sm:px-7"
               >
                 <div className="flex min-w-0 gap-4">
                   <div className="tb-icon-hover flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#eff4ff] to-[#e4edff] text-[#315fea]">
