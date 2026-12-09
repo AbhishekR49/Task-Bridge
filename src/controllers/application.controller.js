@@ -45,6 +45,14 @@ const createApplication = async(req, res, next)=>{
         });
     }
 
+    // External source listings must be continued at their official project issue.
+    if (task.sourceType === "open_source") {
+        return res.status(409).json({
+            success: false,
+            message: "This is an external open-source opportunity. Continue through the original project issue instead of applying on TaskBridge.",
+        });
+    }
+
     // Only open task
     if(task.status !== 'open'){
         return res.status(400).json({
