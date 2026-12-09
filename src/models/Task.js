@@ -66,6 +66,10 @@ const taskSchema = new mongoose.Schema({
         default:"open",
         required:true,
     },
+    isDemo: {
+        type: Boolean,
+        default: false,
+    },
 },{
     timestamps:true
 });
