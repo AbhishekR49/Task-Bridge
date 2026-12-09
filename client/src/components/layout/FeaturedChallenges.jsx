@@ -128,9 +128,11 @@ function FeaturedChallenges() {
         {!isLoading && !error && tasks.length > 0 && (
           <div className="tb-stagger mt-7 divide-y divide-[#ececf4] overflow-hidden rounded-2xl border border-[#e8e9f2] bg-white shadow-[0_8px_32px_rgba(33,34,70,0.035)]">
             {tasks.map((task) => (
-              <article
+              <Link
                 key={task._id}
-                className="group tb-card-hover grid gap-5 px-5 py-6 transition-colors hover:bg-[#fcfdff] sm:grid-cols-[minmax(0,1fr)_180px] sm:items-center sm:px-7"
+                to={`/tasks/${task._id}`}
+                aria-label={`Open challenge: ${task.title}`}
+                className="group tb-card-hover block cursor-pointer rounded-sm outline-none transition-colors hover:bg-[#fcfdff] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#315fea] grid gap-5 px-5 py-6 sm:grid-cols-[minmax(0,1fr)_180px] sm:items-center sm:px-7"
               >
                 <div className="flex min-w-0 gap-4">
                   <div className="tb-icon-hover flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#eff4ff] to-[#e4edff] text-[#315fea]">
@@ -173,14 +175,11 @@ function FeaturedChallenges() {
                       <CalendarDays size={13} /> {formatDate(task.deadline)}
                     </p>
                   </div>
-                  <Link
-                    to={`/tasks/${task._id}`}
-                    className="inline-flex shrink-0 items-center gap-2 text-sm font-extrabold text-[#315fea] transition hover:gap-3 hover:text-[#4e32c9] sm:mt-3"
-                  >
+                  <span className="inline-flex shrink-0 items-center gap-2 text-sm font-extrabold text-[#315fea] transition group-hover:gap-3 group-hover:text-[#4e32c9] sm:mt-3">
                     View challenge <ArrowRight size={15} />
-                  </Link>
+                  </span>
                 </div>
-              </article>
+              </Link>
             ))}
           </div>
         )}
