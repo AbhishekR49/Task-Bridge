@@ -69,7 +69,7 @@ function Navbar() {
           <Link to="/#how-it-works" className="rounded-full px-3.5 py-2 text-[13px] font-semibold text-[#4f566e] transition-colors hover:bg-[#f5f8ff] hover:text-[#171b32]">
             How it Works
           </Link>
-          <Link to="/#audiences" className="rounded-full px-3.5 py-2 text-[13px] font-semibold text-[#4f566e] transition-colors hover:bg-[#f5f8ff] hover:text-[#171b32]">
+          <Link to="/#for-companies" className="rounded-full px-3.5 py-2 text-[13px] font-semibold text-[#4f566e] transition-colors hover:bg-[#f5f8ff] hover:text-[#171b32]">
             For Companies
           </Link>
         </nav>
@@ -148,7 +148,7 @@ function Navbar() {
             <Link to="/#how-it-works" onClick={closeMobileMenu} className="rounded-full px-3.5 py-2.5 text-sm font-semibold text-[#4f566e] hover:bg-[#f5f8ff]">
               How it Works
             </Link>
-            <Link to="/#audiences" onClick={closeMobileMenu} className="rounded-full px-3.5 py-2.5 text-sm font-semibold text-[#4f566e] hover:bg-[#f5f8ff]">
+            <Link to="/#for-companies" onClick={closeMobileMenu} className="rounded-full px-3.5 py-2.5 text-sm font-semibold text-[#4f566e] hover:bg-[#f5f8ff]">
               For Companies
             </Link>
 

@@ -46,7 +46,7 @@ function Hero() {
               <ArrowRight size={17} />
             </Link>
             <Link
-              to="/register"
+              to="/register?role=poster"
               className="tb-button inline-flex min-h-[50px] items-center justify-center gap-2 rounded-xl border border-[#d9d7e8] bg-white/90 px-6 py-3 text-sm font-extrabold text-[#20253d] hover:border-[#bfd1ff]"
             >
               Post a Challenge

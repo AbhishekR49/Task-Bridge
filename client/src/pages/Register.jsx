@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import {
   ArrowRight,
   Bridge,
@@ -26,9 +26,11 @@ const initialForm = {
 };
 
 function Register() {
+  const [searchParams] = useSearchParams();
+  const defaultRole = searchParams.get("role") === "poster" ? "poster" : "applicant";
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-  const [formData, setFormData] = useState(initialForm);
+  const [formData, setFormData] = useState(() => ({ ...initialForm, role: defaultRole }));
   const [errors, setErrors] = useState({});
   const [formError, setFormError] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
@@ -89,7 +91,7 @@ function Register() {
       setSuccessMessage(
         response.message || "Your TaskBridge account has been created."
       );
-      setFormData(initialForm);
+      setFormData({ ...initialForm, role: defaultRole });
       setErrors({});
     } catch (error) {
       const response = error.response?.data;

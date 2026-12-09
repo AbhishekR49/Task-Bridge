@@ -458,9 +458,14 @@ function ExploreTasks() {
                 filteredTasks.map((task) => (
                   <article
                     key={task._id}
-                    className="tb-marketplace-card tb-card-hover group rounded-2xl border border-[#e8e9f2] bg-white p-5 shadow-[0_5px_22px_rgba(36,38,79,0.025)] sm:p-6"
+                    className="tb-marketplace-card tb-card-hover group relative rounded-2xl border border-[#e8e9f2] bg-white p-5 shadow-[0_5px_22px_rgba(36,38,79,0.025)] transition hover:border-[#cbd8fa] hover:shadow-[0_10px_30px_rgba(36,38,79,0.07)] sm:p-6"
                   >
-                    <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_150px] sm:items-center">
+                    <Link
+                      to={`/tasks/${task._id}`}
+                      aria-label={`Open challenge: ${task.title}`}
+                      className="absolute inset-0 z-0 rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#315fea]"
+                    />
+                    <div className="pointer-events-none relative z-10 grid gap-4 sm:grid-cols-[minmax(0,1fr)_150px] sm:items-center">
                       <div className="flex min-w-0 gap-4">
                         <div className="tb-icon-hover flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#eff4ff] to-[#e4edff] text-[#315fea]">
                           <Code2 size={21} />
@@ -513,17 +518,14 @@ function ExploreTasks() {
                               disabled={savingTaskId === task._id}
                               aria-label={savedTaskIds.has(task._id) ? "Remove saved challenge" : "Save challenge"}
                               title={savedTaskIds.has(task._id) ? "Remove saved challenge" : "Save challenge"}
-                              className="flex h-9 w-9 items-center justify-center rounded-full border border-[#e6e5f0] bg-white text-[#777f98] transition hover:border-[#bfd1ff] hover:bg-[#eff4ff] hover:text-[#315fea] disabled:opacity-50"
+                              className="pointer-events-auto flex h-9 w-9 items-center justify-center rounded-full border border-[#e6e5f0] bg-white text-[#777f98] transition hover:border-[#bfd1ff] hover:bg-[#eff4ff] hover:text-[#315fea] disabled:opacity-50"
                             >
                               {savedTaskIds.has(task._id) ? <BookmarkCheck size={16} /> : <Bookmark size={16} />}
                             </button>
                           )}
-                          <Link
-                            to={`/tasks/${task._id}`}
-                            className="tb-button inline-flex items-center gap-2 rounded-xl bg-[#11162a] px-3.5 py-2.5 text-[11px] font-extrabold text-white"
-                          >
+                          <span className="inline-flex items-center gap-2 rounded-xl bg-[#11162a] px-3.5 py-2.5 text-[11px] font-extrabold text-white">
                             View <ArrowUpRight size={14} />
-                          </Link>
+                          </span>
                         </div>
                       </div>
                     </div>

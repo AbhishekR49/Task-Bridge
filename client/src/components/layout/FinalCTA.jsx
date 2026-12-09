@@ -23,7 +23,7 @@ function FinalCTA() {
           <Link to="/tasks" className="tb-button inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-extrabold text-[#171b32]">
             Explore challenges <ArrowRight size={16} />
           </Link>
-          <Link to="/register" className="tb-button inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/5 px-5 py-3 text-sm font-extrabold text-white hover:bg-white/10">
+          <Link to="/register?role=poster" className="tb-button inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/5 px-5 py-3 text-sm font-extrabold text-white hover:bg-white/10">
             Join as a company <ArrowUpRight size={16} />
           </Link>
         </div>
