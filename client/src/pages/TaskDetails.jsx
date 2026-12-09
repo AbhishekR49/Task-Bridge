@@ -261,7 +261,8 @@ function TaskDetails() {
   }
 
   const deadlinePassed = Boolean(task.isDeadlinePassed);
-  const isOpen = task.status === "open" && !deadlinePassed;
+  const isDemoTask = Boolean(task.isDemo);
+  const isOpen = task.status === "open" && !deadlinePassed && !isDemoTask;
   const isApplicant = user?.role === "applicant";
   const applicationMessageLength = message.trim().length;
 
@@ -298,6 +299,11 @@ function TaskDetails() {
               >
                 {deadlinePassed ? "deadline passed" : task.status?.replace("_", " ")}
               </span>
+              {isDemoTask && (
+                <span className="rounded-full border border-violet-300/20 bg-violet-300/10 px-3 py-1.5 text-xs font-semibold text-violet-200">
+                  Sample listing
+                </span>
+              )}
             </div>
 
             <h1 className="mt-6 min-w-0 break-words [overflow-wrap:anywhere] text-3xl font-bold leading-tight tracking-tight text-white sm:text-5xl">
@@ -305,8 +311,9 @@ function TaskDetails() {
             </h1>
 
             <p className="mt-5 max-w-2xl text-base leading-8 text-slate-300">
-              Review the challenge requirements, understand the reward,
-              and submit your application to get started.
+              {isDemoTask
+                ? "Explore this illustrative brief and see how TaskBridge presents an engineering challenge. Applications are disabled for sample listings."
+                : "Review the challenge requirements, understand the reward, and submit your application to get started."}
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3 text-sm text-slate-400">
@@ -452,9 +459,9 @@ function TaskDetails() {
             </div>
 
             <p className="mt-5 text-sm leading-7 text-slate-500">
-              This challenge was published on {formatDate(task.createdAt)}.
-              Review the requirements carefully before submitting your
-              application.
+              {isDemoTask
+                ? "This is an illustrative TaskBridge sample listing from a fictional demo organization. It is not a live employer opportunity."
+                : <>This challenge was published on {formatDate(task.createdAt)}. Review the requirements carefully before submitting your application.</>}
             </p>
           </article>
         </div>
@@ -466,18 +473,20 @@ function TaskDetails() {
             <div className="bg-[#121a2d] p-6 text-white">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold uppercase tracking-widest text-emerald-300">
-                  Take the next step
+                  {isDemoTask ? "Demo preview" : "Take the next step"}
                 </span>
 
                 <ArrowUpRight size={20} className="text-emerald-300" />
               </div>
 
               <h2 className="mt-4 text-2xl font-bold">
-                Ready to take on this challenge?
+                {isDemoTask ? "Explore this sample challenge" : "Ready to take on this challenge?"}
               </h2>
 
               <p className="mt-3 text-sm leading-6 text-slate-300">
-                Introduce yourself and explain why you're a good fit.
+                {isDemoTask
+                  ? "This read-only example demonstrates the challenge details and reward experience."
+                  : "Introduce yourself and explain why you're a good fit."}
               </p>
             </div>
 
@@ -495,7 +504,11 @@ function TaskDetails() {
                   </h3>
 
                   <p className="mt-2 text-sm leading-6 text-slate-500">
-                    {deadlinePassed ? "The application deadline has passed." : "This challenge is no longer accepting applications."}
+                    {isDemoTask
+                      ? "This is a fictional sample listing. Applications are disabled for demo challenges."
+                      : deadlinePassed
+                        ? "The application deadline has passed."
+                        : "This challenge is no longer accepting applications."}
                   </p>
                 </div>
               ) : !isAuthenticated ? (
