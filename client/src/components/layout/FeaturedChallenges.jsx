@@ -71,7 +71,7 @@ function FeaturedChallenges() {
               Work worth putting your name on.
             </h2>
             <p className="mt-3 text-sm leading-7 text-[#717991] sm:text-base">
-              Explore real opportunities posted by teams looking for practical engineering talent.
+              Explore engineering briefs from teams, including clearly labelled sample challenges.
             </p>
           </div>
           <Link
@@ -143,6 +143,11 @@ function FeaturedChallenges() {
                       <span>{task.category || "Engineering challenge"}</span>
                       <span className="h-1 w-1 rounded-full bg-[#c8c9d5]" />
                       <span className="text-[#0d946b]">{task.status?.replace("_", " ") || "Open"}</span>
+                      {task.isDemo && (
+                        <span className="rounded-full bg-violet-50 px-2 py-0.5 text-[9px] font-extrabold tracking-[0.08em] text-violet-700">
+                          SAMPLE
+                        </span>
+                      )}
                     </div>
                     <h3 className="mt-2 break-words text-lg font-extrabold tracking-[-0.035em] text-[#171c34] transition-colors group-hover:text-[#244fd4] sm:text-xl">
                       {task.title}
@@ -185,7 +190,7 @@ function FeaturedChallenges() {
         )}
 
         <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-[#9298aa]">
-          <span className="inline-flex items-center gap-1.5"><Code2 size={13} /> Live marketplace listings</span>
+          <span className="inline-flex items-center gap-1.5"><Code2 size={13} /> Marketplace listings</span>
           <span>Opportunity details are provided by each poster</span>
         </div>
       </div>
