@@ -37,7 +37,7 @@ const audiences = [
       "Manage application decisions and notifications",
     ],
     action: "Create a company account",
-    href: "/register",
+    href: "/register?role=poster",
     Icon: Building2,
     tint: "from-[#effaf6] to-[#fbfefd]",
   },
@@ -63,7 +63,8 @@ function WhoItsFor() {
           {audiences.map(({ index, label, title, description, benefits, action, href, Icon, tint }, position) => (
             <article
               key={index}
-              className={`tb-card-hover rounded-[26px] border border-[#e8e8f2] bg-gradient-to-br ${tint} p-6 sm:p-9`}
+              id={position === 1 ? "for-companies" : undefined}
+              className={`tb-card-hover scroll-mt-24 rounded-[26px] border border-[#e8e8f2] bg-gradient-to-br ${tint} p-6 sm:p-9`}
             >
               <div className="flex items-center justify-between">
                 <span className="font-mono text-xs font-bold text-[#9298aa]">{index}</span>
