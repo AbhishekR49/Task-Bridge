@@ -475,6 +475,14 @@ function ExploreTasks() {
                             <span>{task.posterId?.name || "Task poster"}</span>
                             <span className="h-1 w-1 rounded-full bg-[#c8cad7]" />
                             <span>{task.category || "Engineering"}</span>
+                            {task.isDemo && (
+                              <>
+                                <span className="h-1 w-1 rounded-full bg-[#c8cad7]" />
+                                <span className="rounded-full bg-violet-50 px-2 py-0.5 text-[9px] font-extrabold tracking-[0.08em] text-violet-700">
+                                  SAMPLE
+                                </span>
+                              </>
+                            )}
                           </div>
                           <h2 className="mt-1.5 break-words text-[16px] font-extrabold leading-6 tracking-[-0.025em] text-[#171c34] transition-colors group-hover:text-[#244fd4] sm:text-[18px]">
                             {task.title}
