@@ -307,8 +307,9 @@ function TaskDetails() {
             </h1>
 
             <p className="mt-5 max-w-2xl text-base leading-8 text-slate-300">
-              Review the challenge requirements, understand the reward,
-              and submit your application to get started.
+              {isExternalOpportunity
+                ? "Explore this publicly listed engineering issue and continue to the original project repository for contribution instructions."
+                : "Review the challenge requirements, understand the reward, and submit your application to get started."}
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3 text-sm text-slate-400">
@@ -444,7 +445,7 @@ function TaskDetails() {
 
               <div>
                 <p className="text-xs font-bold uppercase tracking-wider text-emerald-700">
-                  Opportunity posted by
+                  {isExternalOpportunity ? "Original project" : "Opportunity posted by"}
                 </p>
 
                 <h2 className="mt-1 text-xl font-bold text-[#121a2d]">
@@ -478,18 +479,20 @@ function TaskDetails() {
             <div className="bg-[#121a2d] p-6 text-white">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold uppercase tracking-widest text-emerald-300">
-                  Take the next step
+                  {isExternalOpportunity ? "External contribution" : "Take the next step"}
                 </span>
 
                 <ArrowUpRight size={20} className="text-emerald-300" />
               </div>
 
               <h2 className="mt-4 text-2xl font-bold">
-                Ready to take on this challenge?
+                {isExternalOpportunity ? "Continue to the project" : "Ready to take on this challenge?"}
               </h2>
 
               <p className="mt-3 text-sm leading-6 text-slate-300">
-                Introduce yourself and explain why you're a good fit.
+                {isExternalOpportunity
+                  ? "Contribution instructions, review, and acceptance are managed by the original maintainers."
+                  : "Introduce yourself and explain why you're a good fit."}
               </p>
             </div>
 
