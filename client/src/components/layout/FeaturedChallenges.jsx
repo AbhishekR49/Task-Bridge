@@ -15,7 +15,7 @@ const formatReward = (task) => {
   if (!Number.isFinite(value)) return "Not specified";
 
   const formatted = value.toLocaleString("en-IN", { maximumFractionDigits: 0 });
-  return currency === "INR"
+  return task.currency === "INR"
     ? `₹${formatted}`
     : task.currency
       ? `${task.currency} ${formatted}`
@@ -142,6 +142,12 @@ function FeaturedChallenges() {
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[10px] font-extrabold uppercase tracking-[0.13em] text-[#9298aa]">
                       <span>{task.sourceOrganization || task.category || "Engineering challenge"}</span>
+                      {task.sourceOrganization && (
+                        <>
+                          <span className="h-1 w-1 rounded-full bg-[#c8c9d5]" />
+                          <span>{task.category}</span>
+                        </>
+                      )}
                       <span className="h-1 w-1 rounded-full bg-[#c8c9d5]" />
                       <span className="text-[#0d946b]">{task.status?.replace("_", " ") || "Open"}</span>
                       {task.sourceType === "open_source" && (
