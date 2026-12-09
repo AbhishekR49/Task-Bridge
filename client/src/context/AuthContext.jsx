@@ -1,10 +1,5 @@
-
-import {
-  createContext,
-  useContext,
-  useState,
-  useEffect,
-} from "react";
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 import {
   loginUser,
@@ -17,39 +12,28 @@ import apiClient, {
   registerAuthFailureHandler,
 } from "../services/apiClient";
 
-const AuthContext = createContext(null);
+import { AuthContext } from "./authContext";
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
+  const navigate = useNavigate();
 
-  // Restore session when the application loads.
   useEffect(() => {
     let isMounted = true;
 
     const restoreSession = async () => {
       try {
-        // Refresh token is automatically sent via HttpOnly cookie.
         const response = await apiClient.post("/auth/refresh");
-
         setAccessToken(response.data.accessToken);
 
-        // Request interceptor attaches the new access token.
         const userResponse = await getCurrentUser();
-
-        if (isMounted) {
-          setUser(userResponse.user);
-        }
-      } catch (error) {
+        if (isMounted) setUser(userResponse.user);
+      } catch {
         setAccessToken(null);
-
-        if (isMounted) {
-          setUser(null);
-        }
+        if (isMounted) setUser(null);
       } finally {
-        if (isMounted) {
-          setIsLoading(false);
-        }
+        if (isMounted) setIsLoading(false);
       }
     };
 
@@ -60,35 +44,39 @@ export const AuthProvider = ({ children }) => {
     };
   }, []);
 
-  // Handle authentication failure from response interceptor.
   useEffect(() => {
     registerAuthFailureHandler(() => {
       setAccessToken(null);
       setUser(null);
-
-      window.location.href = "/login";
+      navigate("/login", { replace: true });
     });
-  }, []);
 
-  // LOGIN
+    return () => registerAuthFailureHandler(() => {});
+  }, [navigate]);
+
   const login = async (credentials) => {
     const response = await loginUser(credentials);
-
     setAccessToken(response.accessToken);
     setUser(response.user);
-
     return response;
   };
 
-  // LOGOUT
   const logout = async () => {
+    let logoutNotice = "You have been signed out successfully.";
+
     try {
       await logoutUser();
+    } catch (error) {
+      console.error("Server sign-out could not be confirmed:", error);
+      logoutNotice =
+        "You have been signed out on this device, but the server could not confirm the session was closed. Check your connection before signing in again.";
     } finally {
       setAccessToken(null);
       setUser(null);
-
-      window.location.href = "/login";
+      navigate("/login", {
+        replace: true,
+        state: { logoutNotice },
+      });
     }
   };
 
@@ -100,11 +88,5 @@ export const AuthProvider = ({ children }) => {
     logout,
   };
 
-  return (
-    <AuthContext.Provider value={value}>
-      {children}
-    </AuthContext.Provider>
-  );
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 };
-
-export const useAuth = () => useContext(AuthContext);

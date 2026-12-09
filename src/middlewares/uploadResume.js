@@ -14,13 +14,18 @@ const uploadResume = multer({
 
     limits:{
         fileSize:5*1024*1024,  //5 Mb
-        files:1
+        files:1,
+        fields:1,
+        fieldSize:2000,
+        fieldNameSize:64,
+        parts:2
     },
 
     fileFilter: (req, file, cb)=>{
         if(!alloweTypes.includes(file.mimetype)){
-           return cb(
-            new Error("Resume accept only in pdf and docx") );
+           const error = new Error("Resume must be a PDF or DOCX file");
+           error.statusCode = 400;
+           return cb(error);
         }
         cb(null, true);
     }

@@ -1,4 +1,5 @@
 const { default: mongoose } = require("mongoose");
+const { TASK_CATEGORIES, TASK_DIFFICULTIES } = require("../constants/task.constants");
 
 const taskSchema = new mongoose.Schema({
     posterId:{
@@ -31,6 +32,34 @@ const taskSchema = new mongoose.Schema({
         default:"INR",
         enum:["INR"]
     },
+    category: {
+        type: String,
+        enum: TASK_CATEGORIES,
+        default: "Web Development",
+        required: true,
+    },
+    difficulty: {
+        type: String,
+        enum: TASK_DIFFICULTIES,
+        default: "Intermediate",
+        required: true,
+    },
+    requiredSkills: {
+        type: [{
+            type: String,
+            trim: true,
+            maxlength: 30,
+        }],
+        default: [],
+        validate: {
+            validator: (skills) => skills.length <= 10,
+            message: "A task can have at most 10 required skills",
+        },
+    },
+    deadline: {
+        type: Date,
+        default: null,
+    },
     status:{
         type:String,
         enum:["open", "in_progress", "completed", "closed"],
@@ -43,6 +72,8 @@ const taskSchema = new mongoose.Schema({
 
 taskSchema.index({posterId: 1, createdAt: -1});
 taskSchema.index({status: 1, createdAt: -1});
+taskSchema.index({category: 1, status: 1, createdAt: -1});
+taskSchema.index({difficulty: 1, status: 1, createdAt: -1});
 
 
 const Task = mongoose.model("Task", taskSchema);

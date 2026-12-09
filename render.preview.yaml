@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: task-bridge-preview-api
+    runtime: node
+    plan: free
+    region: oregon
+    repo: https://github.com/AbhishekR49/Task-Bridge
+    branch: taskbridge-2.0
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: ACCESS_TOKEN_TTL
+        value: 15m
+      - key: REFRESH_TOKEN_DAYS
+        value: "7"
+      - key: CLIENT_ORIGINS
+        value: https://task-bridge-git-taskbridge-20-abhishekr49.vercel.app
+      - key: IK_RESUME_FOLDER
+        value: /task-bridge-preview/resumes
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: MONGODB_URI
+        sync: false
+      - key: IK_URL
+        sync: false
+      - key: IK_PUBLIC_KEY
+        sync: false
+      - key: IK_PRIVATE_KEY
+        sync: false

@@ -1,25 +1,26 @@
-
-import { Navigate, Outlet } from "react-router-dom";
-import { useAuth } from "../../context/AuthContext";
+import { Navigate, Outlet, useLocation } from "react-router-dom";
+import { LoaderCircle } from "../../lib/icons";
+import { useAuth } from "../../context/authContext";
 
 function ProtectedRoute() {
   const { isAuthenticated, isLoading } = useAuth();
+  const location = useLocation();
 
-  // Wait until authentication restoration finishes
   if (isLoading) {
     return (
-      <div className="flex min-h-screen items-center justify-center">
-        <p className="text-gray-500">Checking authentication...</p>
+      <div className="flex min-h-[65vh] items-center justify-center bg-page">
+        <div className="text-center">
+          <LoaderCircle size={30} className="mx-auto animate-spin text-brand" />
+          <p className="mt-4 text-sm font-semibold text-muted">Restoring your session...</p>
+        </div>
       </div>
     );
   }
 
-  // Redirect unauthenticated users to login
   if (!isAuthenticated) {
-    return <Navigate to="/login" replace />;
+    return <Navigate to="/login" replace state={{ from: location }} />;
   }
 
-  // Render the protected child route
   return <Outlet />;
 }
 
