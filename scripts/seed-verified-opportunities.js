@@ -172,7 +172,12 @@ function toTaskDocument(opportunity, verification, posterId) {
     difficulty: opportunity.difficulty,
     requiredSkills: opportunity.skills,
     deadline: null,
-    status: verification.isOpen && verification.isUnassigned ? "open" : "closed",
+    status:
+      verification.isOpen &&
+      verification.isUnassigned &&
+      verification.requiredLabelsPresent
+        ? "open"
+        : "closed",
     sourceType: "open_source",
     sourceOrganization: opportunity.organization,
     sourceRepository: opportunity.repository,
