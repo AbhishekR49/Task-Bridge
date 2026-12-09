@@ -10,7 +10,7 @@ import {
 import { getTasks } from "../../services/authService";
 
 const formatReward = (task) => {
-  if (task.sourceType === "open_source") return "Open-source contribution";
+  if (task.sourceType === "open_source") return "No cash reward listed";
   const value = Number(task.paymentAmount);
   if (!Number.isFinite(value)) return "Not specified";
 
