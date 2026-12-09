@@ -188,6 +188,11 @@ function SavedTasks() {
                     <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-[#566178]">
                       {task.difficulty || "Intermediate"}
                     </span>
+                    {task.sourceType === "open_source" && (
+                      <span className="rounded-full bg-violet-50 px-2.5 py-1 text-xs font-bold text-violet-700">
+                        Open source
+                      </span>
+                    )}
                     {task.deadline && (
                       <span className="rounded-full bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-700">
                         Due {new Date(task.deadline).toLocaleDateString("en-IN")}
@@ -218,8 +223,9 @@ function SavedTasks() {
                         Reward
                       </p>
                       <p className="mt-1 text-xl font-extrabold text-[#121a2d]">
-                        {task.currency === "INR" ? "₹" : ""}
-                        {Number(task.paymentAmount).toLocaleString("en-IN")}
+                        {task.sourceType === "open_source"
+                          ? "No cash reward listed"
+                          : `${task.currency === "INR" ? "₹" : ""}${Number(task.paymentAmount).toLocaleString("en-IN")}`}
                       </p>
                     </div>
                     <CircleDollarSign size={22} className="text-emerald-600" />
@@ -227,7 +233,7 @@ function SavedTasks() {
 
                   <div className="mt-4 flex items-center justify-between gap-3 border-t border-slate-100 pt-4 text-xs text-[#69758d]">
                     <span className="truncate font-semibold text-[#344057]">
-                      {task.posterId?.name || "Task poster"}
+                      {task.sourceOrganization || task.posterId?.name || "Task poster"}
                     </span>
                     <span className="inline-flex shrink-0 items-center gap-1">
                       <CalendarDays size={13} />

@@ -24,7 +24,7 @@ const taskSchema = new mongoose.Schema({
     paymentAmount:{
         type:Number,
         required:true,
-        min:0.01
+        min:0
     },
     currency:{
         type:String,
@@ -57,6 +57,46 @@ const taskSchema = new mongoose.Schema({
         },
     },
     deadline: {
+        type: Date,
+        default: null,
+    },
+    sourceType: {
+        type: String,
+        enum: ["platform", "open_source"],
+        default: "platform",
+        index: true,
+    },
+    sourceOrganization: {
+        type: String,
+        trim: true,
+        maxlength: 120,
+        default: null,
+    },
+    sourceRepository: {
+        type: String,
+        trim: true,
+        maxlength: 160,
+        default: null,
+    },
+    sourceUrl: {
+        type: String,
+        trim: true,
+        maxlength: 500,
+        default: null,
+    },
+    sourceLabel: {
+        type: String,
+        trim: true,
+        maxlength: 160,
+        default: null,
+    },
+    rewardNote: {
+        type: String,
+        trim: true,
+        maxlength: 300,
+        default: null,
+    },
+    sourceVerifiedAt: {
         type: Date,
         default: null,
     },

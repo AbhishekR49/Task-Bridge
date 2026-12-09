@@ -30,12 +30,13 @@ const ACCEPTED_RESUME_TYPES = {
   docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
 };
 
-const formatAmount = (amount, currency) => {
-  const value = Number(amount).toLocaleString("en-IN");
+const formatAmount = (task) => {
+  if (task.sourceType === "open_source") return "No cash reward listed";
+  const value = Number(task.paymentAmount).toLocaleString("en-IN");
 
-  return currency === "INR"
+  return task.currency === "INR"
     ? `₹${value}`
-    : `${currency} ${value}`;
+    : `${task.currency} ${value}`;
 };
 
 const formatDate = (date) => {
@@ -261,7 +262,8 @@ function TaskDetails() {
   }
 
   const deadlinePassed = Boolean(task.isDeadlinePassed);
-  const isOpen = task.status === "open" && !deadlinePassed;
+  const isExternalOpportunity = task.sourceType === "open_source";
+  const isOpen = task.status === "open" && !deadlinePassed && !isExternalOpportunity;
   const isApplicant = user?.role === "applicant";
   const applicationMessageLength = message.trim().length;
 
@@ -286,7 +288,7 @@ function TaskDetails() {
             <div className="flex flex-wrap items-center gap-3">
               <span className="inline-flex items-center gap-2 rounded-full border border-blue-300/20 bg-blue-300/10 px-3 py-1.5 text-xs font-semibold text-blue-200">
                 <Code2 size={14} />
-                Engineering challenge
+                {isExternalOpportunity ? "Verified public project issue" : "Engineering challenge"}
               </span>
 
               <span
@@ -305,19 +307,20 @@ function TaskDetails() {
             </h1>
 
             <p className="mt-5 max-w-2xl text-base leading-8 text-slate-300">
-              Review the challenge requirements, understand the reward,
-              and submit your application to get started.
+              {isExternalOpportunity
+                ? "Explore this publicly listed engineering issue and continue to the original project repository for contribution instructions."
+                : "Review the challenge requirements, understand the reward, and submit your application to get started."}
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3 text-sm text-slate-400">
               <span className="flex items-center gap-2">
                 <BriefcaseBusiness size={16} />
-                {task.posterId?.name || "Task poster"}
+                {task.sourceOrganization || task.posterId?.name || "Task poster"}
               </span>
 
               <span className="flex items-center gap-2">
                 <CalendarDays size={16} />
-                Posted {formatDate(task.createdAt)}
+                {isExternalOpportunity ? "Source checked" : "Posted"} {formatDate(isExternalOpportunity ? task.sourceVerifiedAt : task.createdAt)}
               </span>
             </div>
           </div>
@@ -337,15 +340,17 @@ function TaskDetails() {
             <div className="relative flex items-center justify-between gap-4">
               <div>
                 <p className="text-sm font-medium text-blue-200">
-                  Challenge reward
+                  {isExternalOpportunity ? "Reward disclosure" : "Challenge reward"}
                 </p>
 
                 <p className="mt-3 text-4xl font-extrabold tracking-tight sm:text-5xl">
-                  {formatAmount(task.paymentAmount, task.currency)}
+                  {formatAmount(task)}
                 </p>
 
                 <p className="mt-3 text-sm text-blue-200">
-                  Reward offered by the task poster
+                  {isExternalOpportunity
+                    ? "No cash reward is listed in the upstream issue"
+                    : "Reward offered by the task poster"}
                 </p>
               </div>
 
@@ -442,20 +447,30 @@ function TaskDetails() {
 
               <div>
                 <p className="text-xs font-bold uppercase tracking-wider text-emerald-700">
-                  Opportunity posted by
+                  {isExternalOpportunity ? "Original project" : "Opportunity posted by"}
                 </p>
 
                 <h2 className="mt-1 text-xl font-bold text-[#121a2d]">
-                  {task.posterId?.name || "Task poster"}
+                  {task.sourceOrganization || task.posterId?.name || "Task poster"}
                 </h2>
               </div>
             </div>
 
             <p className="mt-5 text-sm leading-7 text-slate-500">
-              This challenge was published on {formatDate(task.createdAt)}.
-              Review the requirements carefully before submitting your
-              application.
+              {isExternalOpportunity
+                ? "This opportunity is sourced from a public issue in the project's official repository. TaskBridge is an independent discovery platform and is not affiliated with or endorsed by the organization."
+                : <>This challenge was published on {formatDate(task.createdAt)}. Review the requirements carefully before submitting your application.</>}
             </p>
+            {isExternalOpportunity && task.sourceUrl && (
+              <a
+                href={task.sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-5 inline-flex items-center gap-2 rounded-xl border border-blue-100 bg-blue-50 px-4 py-2.5 text-sm font-bold text-blue-700 transition hover:bg-blue-100"
+              >
+                View original issue <ArrowUpRight size={15} />
+              </a>
+            )}
           </article>
         </div>
 
@@ -466,24 +481,58 @@ function TaskDetails() {
             <div className="bg-[#121a2d] p-6 text-white">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold uppercase tracking-widest text-emerald-300">
-                  Take the next step
+                  {isExternalOpportunity ? "External contribution" : "Take the next step"}
                 </span>
 
                 <ArrowUpRight size={20} className="text-emerald-300" />
               </div>
 
               <h2 className="mt-4 text-2xl font-bold">
-                Ready to take on this challenge?
+                {isExternalOpportunity ? "Continue to the project" : "Ready to take on this challenge?"}
               </h2>
 
               <p className="mt-3 text-sm leading-6 text-slate-300">
-                Introduce yourself and explain why you're a good fit.
+                {isExternalOpportunity
+                  ? "Contribution instructions, review, and acceptance are managed by the original maintainers."
+                  : "Introduce yourself and explain why you're a good fit."}
               </p>
             </div>
 
             <div className="p-6">
 
-              {!isOpen ? (
+              {isExternalOpportunity ? (
+                <div className="rounded-2xl border border-violet-100 bg-violet-50/70 p-5">
+                  <p className="text-xs font-extrabold uppercase tracking-wide text-violet-700">
+                    External open-source contribution
+                  </p>
+                  <h3 className="mt-2 font-bold text-[#121a2d]">
+                    Contribute to {task.sourceOrganization}
+                  </h3>
+                  <p className="mt-2 text-sm leading-6 text-slate-600">
+                    {task.rewardNote || "No cash reward is listed on the original issue. Contribution review and acceptance are handled by the upstream maintainers."}
+                  </p>
+                  {task.sourceRepository && (
+                    <p className="mt-3 text-xs font-semibold text-slate-500">
+                      Repository: {task.sourceRepository}
+                    </p>
+                  )}
+                  {task.sourceUrl && (
+                    <a
+                      href={task.sourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="tb-button mt-5 flex items-center justify-center gap-2 rounded-xl bg-[#121a2d] px-5 py-3.5 text-sm font-bold text-white transition hover:bg-blue-900"
+                    >
+                      Continue to official issue <ArrowUpRight size={16} />
+                    </a>
+                  )}
+                  {task.sourceVerifiedAt && (
+                    <p className="mt-3 text-[10px] leading-5 text-slate-500">
+                      Source last verified {formatDate(task.sourceVerifiedAt)}. Check the original issue for current status and contribution rules.
+                    </p>
+                  )}
+                </div>
+              ) : !isOpen ? (
                 <div className="rounded-2xl bg-slate-50 p-5 text-center">
                   <LockKeyhole
                     size={25}

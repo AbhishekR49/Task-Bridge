@@ -9,15 +9,16 @@ import {
 } from "lucide-react";
 import { getTasks } from "../../services/authService";
 
-const formatReward = (amount, currency) => {
-  const value = Number(amount);
+const formatReward = (task) => {
+  if (task.sourceType === "open_source") return "No cash reward listed";
+  const value = Number(task.paymentAmount);
   if (!Number.isFinite(value)) return "Not specified";
 
   const formatted = value.toLocaleString("en-IN", { maximumFractionDigits: 0 });
-  return currency === "INR"
+  return task.currency === "INR"
     ? `₹${formatted}`
-    : currency
-      ? `${currency} ${formatted}`
+    : task.currency
+      ? `${task.currency} ${formatted}`
       : formatted;
 };
 
@@ -71,7 +72,7 @@ function FeaturedChallenges() {
               Work worth putting your name on.
             </h2>
             <p className="mt-3 text-sm leading-7 text-[#717991] sm:text-base">
-              Explore real opportunities posted by teams looking for practical engineering talent.
+              Explore verified public engineering issues and challenges linked to their original project sources.
             </p>
           </div>
           <Link
@@ -140,9 +141,20 @@ function FeaturedChallenges() {
                   </div>
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[10px] font-extrabold uppercase tracking-[0.13em] text-[#9298aa]">
-                      <span>{task.category || "Engineering challenge"}</span>
+                      <span>{task.sourceOrganization || task.category || "Engineering challenge"}</span>
+                      {task.sourceOrganization && (
+                        <>
+                          <span className="h-1 w-1 rounded-full bg-[#c8c9d5]" />
+                          <span>{task.category}</span>
+                        </>
+                      )}
                       <span className="h-1 w-1 rounded-full bg-[#c8c9d5]" />
                       <span className="text-[#0d946b]">{task.status?.replace("_", " ") || "Open"}</span>
+                      {task.sourceType === "open_source" && (
+                        <span className="rounded-full bg-violet-50 px-2 py-0.5 text-[9px] font-extrabold tracking-[0.08em] text-violet-700">
+                          OPEN SOURCE
+                        </span>
+                      )}
                     </div>
                     <h3 className="mt-2 break-words text-lg font-extrabold tracking-[-0.035em] text-[#171c34] transition-colors group-hover:text-[#244fd4] sm:text-xl">
                       {task.title}
@@ -169,7 +181,7 @@ function FeaturedChallenges() {
                       Reward
                     </p>
                     <p className="mt-1 text-xl font-extrabold tracking-[-0.03em] text-[#087a58]">
-                      {formatReward(task.paymentAmount, task.currency)}
+                      {formatReward(task)}
                     </p>
                     <p className="mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-[#858ba1] sm:justify-end">
                       <CalendarDays size={13} /> {formatDate(task.deadline)}
