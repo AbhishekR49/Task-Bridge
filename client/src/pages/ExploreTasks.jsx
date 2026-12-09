@@ -1,6 +1,6 @@
 
 import { useCallback, useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import {
   ArrowUpRight,
   Bookmark,
@@ -69,6 +69,7 @@ const formatStatus = (status) =>
 
 function ExploreTasks() {
   const { user, isAuthenticated, isLoading: isAuthLoading } = useAuth();
+  const navigate = useNavigate();
   const [tasks, setTasks] = useState([]);
   const [savedTaskIds, setSavedTaskIds] = useState(() => new Set());
   const [savingTaskId, setSavingTaskId] = useState(null);
@@ -215,6 +216,21 @@ function ExploreTasks() {
   };
 
   const filteredTasks = tasks;
+
+  const openTask = (taskId) => navigate(`/tasks/${taskId}`);
+
+  const handleTaskCardClick = (event, taskId) => {
+    if (event.target.closest?.("a, button, input, select, textarea, label")) return;
+    openTask(taskId);
+  };
+
+  const handleTaskCardKeyDown = (event, taskId) => {
+    if (event.target !== event.currentTarget) return;
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      openTask(taskId);
+    }
+  };
 
   const handleFilterChange = (value) => {
     setActiveFilter(value);
@@ -458,7 +474,12 @@ function ExploreTasks() {
                 filteredTasks.map((task) => (
                   <article
                     key={task._id}
-                    className="tb-marketplace-card tb-card-hover group rounded-2xl border border-[#e8e9f2] bg-white p-5 shadow-[0_5px_22px_rgba(36,38,79,0.025)] sm:p-6"
+                    role="link"
+                    tabIndex={0}
+                    aria-label={`Open challenge: ${task.title}`}
+                    onClick={(event) => handleTaskCardClick(event, task._id)}
+                    onKeyDown={(event) => handleTaskCardKeyDown(event, task._id)}
+                    className="tb-marketplace-card tb-card-hover group cursor-pointer rounded-2xl border border-[#e8e9f2] bg-white p-5 shadow-[0_5px_22px_rgba(36,38,79,0.025)] outline-none transition focus-visible:ring-2 focus-visible:ring-[#315fea] sm:p-6"
                   >
                     <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_150px] sm:items-center">
                       <div className="flex min-w-0 gap-4">
