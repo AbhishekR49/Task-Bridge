@@ -482,6 +482,11 @@ function ExploreTasks() {
                                 <span className="rounded-full bg-violet-50 px-2 py-0.5 text-[9px] font-extrabold tracking-[0.08em] text-violet-700">
                                   OPEN SOURCE
                                 </span>
+                                {task.sourceLabel && (
+                                  <span className="text-[9px] font-semibold normal-case tracking-normal text-[#858ba1]">
+                                    {task.sourceLabel}
+                                  </span>
+                                )}
                               </>
                             )}
                           </div>
