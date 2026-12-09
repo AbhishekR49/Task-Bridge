@@ -38,12 +38,13 @@ const SORT_OPTIONS = [
   { label: "Reward: high to low", value: "reward_high" },
 ];
 
-const formatAmount = (amount, currency) => {
-  const formatted = Number(amount).toLocaleString("en-IN");
+const formatAmount = (task) => {
+  if (task.sourceType === "open_source") return "No cash reward listed";
+  const formatted = Number(task.paymentAmount).toLocaleString("en-IN");
 
-  return currency === "INR"
+  return task.currency === "INR"
     ? `₹${formatted}`
-    : `${currency} ${formatted}`;
+    : `${task.currency} ${formatted}`;
 };
 
 const formatDate = (date) => {
@@ -472,9 +473,17 @@ function ExploreTasks() {
                         </div>
                         <div className="min-w-0">
                           <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[10px] font-extrabold uppercase tracking-[0.13em] text-[#9197aa]">
-                            <span>{task.posterId?.name || "Task poster"}</span>
+                            <span>{task.sourceOrganization || task.posterId?.name || "Task poster"}</span>
                             <span className="h-1 w-1 rounded-full bg-[#c8cad7]" />
                             <span>{task.category || "Engineering"}</span>
+                            {task.sourceType === "open_source" && (
+                              <>
+                                <span className="h-1 w-1 rounded-full bg-[#c8cad7]" />
+                                <span className="rounded-full bg-violet-50 px-2 py-0.5 text-[9px] font-extrabold tracking-[0.08em] text-violet-700">
+                                  OPEN SOURCE
+                                </span>
+                              </>
+                            )}
                           </div>
                           <h2 className="mt-1.5 break-words text-[16px] font-extrabold leading-6 tracking-[-0.025em] text-[#171c34] transition-colors group-hover:text-[#244fd4] sm:text-[18px]">
                             {task.title}
@@ -499,7 +508,7 @@ function ExploreTasks() {
                         <div>
                           <p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#969caf]">Reward</p>
                           <p className="mt-1 text-[21px] font-extrabold tracking-[-0.035em] text-[#087a58]">
-                            {formatAmount(task.paymentAmount, task.currency)}
+                            {formatAmount(task)}
                           </p>
                           <span className={`mt-2 inline-flex rounded-full px-3 py-1 text-[10px] font-extrabold capitalize ${
                             statusStyles[task.isDeadlinePassed ? "expired" : task.status] || "bg-slate-100 text-slate-600"
