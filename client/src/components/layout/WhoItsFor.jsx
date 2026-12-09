@@ -45,8 +45,8 @@ const audiences = [
 
 function WhoItsFor() {
   return (
-    <section id="how-it-works" className="bg-[#f8f8fd] py-20 sm:py-24">
-      <div id="audiences" className="mx-auto max-w-[1280px] px-5 sm:px-8">
+    <section id="audiences" className="bg-[#f8f8fd] py-20 sm:py-24">
+      <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
         <div className="tb-scroll-reveal mx-auto max-w-3xl text-center">
           <span className="inline-flex items-center gap-2 rounded-full border border-[#dce7ff] bg-white px-4 py-2 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#315fea]">
             <Sparkles size={13} /> One platform, two perspectives
